@@ -109,7 +109,7 @@ export default function Home() {
               </div>
 
               {/* Main Headline - EXTREMELY LARGE */}
-              <h1 className="text-9xl font-black leading-tight mb-16 text-gray-900 tracking-tight" style={{fontSize: '90px'}}>
+              <h1 className="text-9xl font-black leading-tight mb-16 text-gray-900 tracking-tight" style={{fontSize: '90px', fontSize: '90px'}}>
                 Your AI Partner for Pilots & PoCs
               </h1>
 
@@ -119,7 +119,7 @@ export default function Home() {
                   {/* Outlined number */}
                   <span className="text-8xl font-light text-gray-300 tracking-tighter" style={{
                     WebkitTextStroke: "2px #999",
-                    paintOrder: "stroke fill"
+                    paintOrder: "stroke fill", fontSize: '170px'
                   }}>
                     $9,402
                   </span>
