@@ -109,8 +109,8 @@ export default function Home() {
               </div>
 
               {/* Main Headline - EXTREMELY LARGE */}
-              <h1 className="text-9xl font-black leading-tight mb-16 text-gray-900 tracking-tight">
-                YOUR AI PARTNER FOR SOLUTION MVPS.
+              <h1 className="text-9xl font-black leading-tight mb-16 text-gray-900 tracking-tight" style={{fontSize: '90px'}}>
+                Your AI Partner for Pilots & PoCs
               </h1>
 
               {/* Large Number with Description */}
