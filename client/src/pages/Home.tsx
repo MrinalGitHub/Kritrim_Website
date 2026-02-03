@@ -64,16 +64,10 @@ export default function Home() {
       {/* HEADER */}
       <header className="bg-gray-50 border-b border-gray-300">
         <div className="max-w-7xl mx-auto px-12 py-8">
-            {/* Top Row: Logo and Brand Name */}
+            {/* Top Row: Brand Name */}
           <div className="flex justify-between items-center mb-8">
-            <div className="flex items-center gap-4">
-              {/* Kritrim Logo - Larger, 2x size */}
-              <div className="w-20 h-20 flex items-center justify-center flex-shrink-0">
-                <img src="/kritrim-logo.png" alt="Kritrim.ai" className="w-20 h-20 object-contain" />
-              </div>
-              <div className="text-xs font-bold tracking-widest text-gray-900">
-                KRITRIM.AI ©
-              </div>
+            <div className="text-xs font-bold tracking-widest text-gray-900">
+              KRITRIM.AI ©
             </div>
             {/* Empty space for balance */}
             <div></div>
