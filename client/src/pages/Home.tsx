@@ -98,18 +98,8 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-16">
             {/* Left Column - Main Content (2/3 width) */}
             <div className="col-span-2">
-              {/* Top Labels */}
-              <div className="flex justify-between items-start mb-16">
-                <span className="text-xs font-bold tracking-widest text-gray-600">
-                  BASED ON 100+ MSME TRANSFORMATIONS
-                </span>
-                <span className="text-xs font-bold tracking-widest text-gray-600">
-                  AVERAGE MVP SAVINGS
-                </span>
-              </div>
-
               {/* Main Headline - EXTREMELY LARGE */}
-              <h1 className="text-9xl font-black leading-tight mb-16 text-gray-900 tracking-tight" style={{fontSize: '90px', fontSize: '90px'}}>
+              <h1 className="text-9xl font-black leading-tight mb-16 text-gray-900 tracking-tight" style={{fontSize: '90px'}}>
                 Your AI Partner for Pilots & PoCs
               </h1>
 
@@ -128,6 +118,17 @@ export default function Home() {
                     .52
                   </span>
                 </div>
+
+                {/* Bottom Labels - Below the Large Number */}
+                <div className="flex justify-between items-start mb-8">
+                  <span className="text-xs font-bold tracking-widest text-gray-600">
+                    BASED ON 100+ MSME TRANSFORMATIONS
+                  </span>
+                  <span className="text-xs font-bold tracking-widest text-gray-600">
+                    AVERAGE MVP SAVINGS
+                  </span>
+                </div>
+
                 <p className="text-sm text-gray-700 leading-relaxed max-w-md">
                   Kritrim.ai rationalises your AI effort for best productive use of experimentation currency.
                 </p>
