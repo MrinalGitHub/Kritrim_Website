@@ -1,0 +1,24 @@
+# Kritrim.ai Website TODO
+
+## Completed
+- [x] Initial project setup
+- [x] Minimalist homepage design
+- [x] Hero section with headline and metrics
+- [x] Three service cards (CONSULT, ACCELERATE, VISION)
+- [x] Bottom CTA section layout
+- [x] Logo design and integration
+- [x] Upgrade to web-db-user for backend functionality
+
+## Pending
+- [x] Create database schema for form submissions table
+- [x] Create backend API endpoint for form submissions
+- [x] Set up email notifications to mrinal.ai@protonmail.com
+- [x] Update frontend form to collect: Name, Email, Phone (optional), Requirement-Brief
+- [x] Add form validation
+- [x] Add success/error messaging
+- [x] Add WhatsApp contact button (+91 902 901 9991)
+- [x] Test form submission flow
+- [x] Test email notifications
+- [x] Add WhatsApp logo and phone number (+91 902 901 9991) below submit button
+- [x] Implement WhatsApp web link that opens chat window with pre-filled message
+- [ ] Create final checkpoint
