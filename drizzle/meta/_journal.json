@@ -15,6 +15,13 @@
       "when": 1770083029784,
       "tag": "0001_dark_omega_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1770215008700,
+      "tag": "0002_nebulous_punisher",
+      "breakpoints": true
     }
   ]
 }

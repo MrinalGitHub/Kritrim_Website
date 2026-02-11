@@ -30,6 +30,7 @@ export const appRouter = router({
           email: z.string().email("Invalid email address"),
           phone: z.string().optional(),
           requirementBrief: z.string().min(1, "Requirement brief is required"),
+          originationCard: z.string().optional(), // CONSULT, ACCELERATE, VISION, or undefined
         })
       )
       .mutation(async ({ input }) => {
@@ -44,6 +45,7 @@ export const appRouter = router({
           email: input.email,
           phone: input.phone || null,
           requirementBrief: input.requirementBrief,
+          originationCard: input.originationCard || null,
         });
 
         // Send email notification to owner
@@ -54,6 +56,7 @@ New Form Submission from Kritrim.ai Website
 **Email:** ${input.email}
 **Phone:** ${input.phone || "Not provided"}
 **Requirement Brief:** ${input.requirementBrief}
+**Interested Service:** ${input.originationCard || "General Inquiry (from bottom form)"}
 **Timestamp:** ${new Date().toLocaleString()}
         `;
 

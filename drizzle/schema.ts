@@ -32,6 +32,7 @@ export const formSubmissions = mysqlTable("formSubmissions", {
   email: varchar("email", { length: 320 }).notNull(),
   phone: varchar("phone", { length: 20 }),
   requirementBrief: text("requirementBrief").notNull(),
+  originationCard: varchar("originationCard", { length: 50 }), // Tracks which service card generated the lead: CONSULT, ACCELERATE, VISION, or null
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

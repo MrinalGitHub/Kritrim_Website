@@ -31,4 +31,14 @@
 - [x] Implement ACCELERATE card content in modal
 - [x] Implement VISION card content in modal
 - [x] Test card expansion and content display
-- [ ] Save checkpoint with completed service cards
+- [x] Save checkpoint with completed service cards
+
+## Context-Aware CTA & Lead Tracking
+- [x] Add originationCard field to database schema
+- [x] Run database migration (pnpm db:push)
+- [x] Add "Get Your Free AI Assessment" WhatsApp CTA to CONSULT modal
+- [x] Add "Get Your Free AI Assessment" WhatsApp CTA to ACCELERATE modal
+- [x] Add "Get Your Free AI Assessment" WhatsApp CTA to VISION modal
+- [x] Update form submission to track origination card
+- [x] Test WhatsApp links with service-specific messages
+- [ ] Save checkpoint with CTA implementation

@@ -1,0 +1,1 @@
+ALTER TABLE `formSubmissions` ADD `originationCard` varchar(50);
