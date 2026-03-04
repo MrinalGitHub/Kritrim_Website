@@ -1,0 +1,274 @@
+import { Link } from "wouter";
+import { ArrowLeft } from "lucide-react";
+
+export default function About() {
+  return (
+    <div className="min-h-screen bg-white text-gray-900 font-sans">
+      {/* HEADER */}
+      <header className="bg-gray-50 border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
+          {/* Top Row: Brand Name */}
+          <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
+            <Link href="/" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
+              KRITRIM.AI ©
+            </Link>
+            <div></div>
+          </div>
+
+          {/* Navigation Row */}
+          <div className="flex justify-between items-center">
+            <nav className="flex gap-6 sm:gap-8 lg:gap-12">
+              <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600 underline underline-offset-4">
+                ABOUT US
+              </Link>
+              <a href="#" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
+                RESOURCES
+              </a>
+            </nav>
+            <Link href="/" className="flex items-center gap-2 text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
+              <ArrowLeft className="w-4 h-4" />
+              HOME
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="bg-gray-50 border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
+          <div className="max-w-4xl">
+            <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
+              ABOUT KRITRIM.AI
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight mb-8 sm:mb-12 text-gray-900 tracking-tight">
+              Rationalising AI for the Enterprise
+            </h1>
+            <p className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl">
+              Kritrim.ai stands at the intersection of strategic AI consulting and hands-on implementation, delivering innovative, enterprise-grade solutions that drive meaningful business transformation across industries.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* OUR STORY */}
+      <section className="bg-white border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            <div>
+              <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
+                OUR STORY
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-6">
+                Born from a Simple Belief
+              </h2>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
+                Every enterprise deserves access to world-class AI capabilities, regardless of size or budget. Too many organisations waste experimentation currency on AI initiatives that never reach production. Kritrim was founded to change that equation.
+              </p>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                We work as strategic partners with our clients, co-creating powerful AI solutions that are precisely tailored to address their unique business challenges and opportunities. Our approach is rooted in pragmatism: we focus on pilots and proofs-of-concept that deliver measurable value, not theoretical frameworks that gather dust.
+              </p>
+            </div>
+            <div>
+              <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
+                OUR APPROACH
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-6">
+                The KRI Framework
+              </h2>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
+                Our proprietary KRI (Kritrim Rationalisation Index) framework quantifies the true cost and value of AI experimentation. Based on 100+ MSME transformations, we've established that the average MVP savings through our approach is <strong>$9,402.52</strong> per engagement.
+              </p>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                This isn't just about cost savings. It's about ensuring every rupee of your AI investment generates maximum productive output. We rationalise your AI effort for the best productive use of experimentation currency, turning pilots into production systems and PoCs into competitive advantages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE DO - 4 Pillars */}
+      <section className="bg-gray-50 border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+          <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
+            WHAT WE DO
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-10 sm:mb-16">
+            Four Pillars of Enterprise AI
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
+            {/* Pillar 1 */}
+            <div className="bg-yellow-100 p-6 sm:p-8 lg:p-10 border-b sm:border-r border-gray-300">
+              <span className="text-xs font-bold tracking-widest text-gray-600 block mb-3">01</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">AI Strategy & Consulting</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Comprehensive, bespoke consulting designed to create a clear, actionable AI landscape and roadmap for your enterprise. Through an intensive 4-6 week deep-dive, we assess your current state, identify high-impact use cases, and deliver a phased strategic implementation roadmap.
+              </p>
+            </div>
+            {/* Pillar 2 */}
+            <div className="bg-blue-200 p-6 sm:p-8 lg:p-10 border-b border-gray-300">
+              <span className="text-xs font-bold tracking-widest text-gray-600 block mb-3">02</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Sovereign AI & LCNC Accelerators</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Enterprise-grade AI deployed entirely within your infrastructure with complete data sovereignty. Combined with pre-built, production-ready AI components for leading LCNC platforms including Pega, OutSystems, Mendix, and Camunda.
+              </p>
+            </div>
+            {/* Pillar 3 */}
+            <div className="bg-red-200 p-6 sm:p-8 lg:p-10 sm:border-r border-gray-300 border-b sm:border-b-0">
+              <span className="text-xs font-bold tracking-widest text-gray-600 block mb-3">03</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">AI-Powered Visual Inspection</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Cutting-edge computer vision and deep learning integrated directly into production lines. Automates defect detection in real-time with exceptional accuracy, seamlessly integrating with existing Manufacturing Execution Systems.
+              </p>
+            </div>
+            {/* Pillar 4 */}
+            <div className="bg-emerald-100 p-6 sm:p-8 lg:p-10">
+              <span className="text-xs font-bold tracking-widest text-gray-600 block mb-3">04</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Agentic Process Automation</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Intelligent AI agents that handle complex, multi-step business processes with minimal human intervention. From document processing to cross-system reconciliation, our agents drive operational efficiency at scale.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LEADERSHIP */}
+      <section className="bg-white border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+          <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
+            LEADERSHIP
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-10 sm:mb-16">
+            The Team Behind Kritrim
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            {/* Mrinal Chakraborty */}
+            <div className="bg-gray-50 p-6 sm:p-8 lg:p-10 rounded-lg">
+              <div className="mb-6">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gray-900 rounded-full flex items-center justify-center mb-4">
+                  <span className="text-2xl sm:text-3xl font-black text-white">MC</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">Mrinal Chakraborty</h3>
+                <p className="text-sm font-bold tracking-widest text-gray-600">FOUNDER & HEAD OF AI PRACTICE</p>
+              </div>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-4">
+                A seasoned AI strategist and practitioner with deep expertise in enterprise AI transformation. Mrinal brings a unique combination of strategic vision and hands-on technical leadership, having guided numerous organisations through their AI adoption journey.
+              </p>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                His approach centres on pragmatic, value-driven AI implementation that delivers measurable business outcomes. Under his leadership, Kritrim has established the KRI framework and delivered 100+ successful MSME transformations.
+              </p>
+            </div>
+
+            {/* Company Values */}
+            <div className="bg-gray-900 text-white p-6 sm:p-8 lg:p-10 rounded-lg">
+              <h3 className="text-xl sm:text-2xl font-bold mb-6">Our Principles</h3>
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-sm font-bold tracking-widest text-gray-400 mb-2">VALUE-FIRST</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Every engagement starts with a clear understanding of the business value we aim to deliver. No vanity projects, no technology for technology's sake.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold tracking-widest text-gray-400 mb-2">SOVEREIGNTY & TRUST</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Your data stays under your control. We build solutions that respect data sovereignty, regulatory compliance, and organisational governance.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold tracking-widest text-gray-400 mb-2">CO-CREATION</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    We don't build for you; we build with you. Our collaborative approach ensures knowledge transfer and long-term organisational capability.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold tracking-widest text-gray-400 mb-2">RAPID EXPERIMENTATION</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Fail fast, learn faster. Our accelerators and frameworks compress the experimentation cycle, turning months into weeks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INDUSTRIES WE SERVE */}
+      <section className="bg-gray-50 border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+          <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
+            INDUSTRIES
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-10 sm:mb-16">
+            Sectors We Transform
+          </h2>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {[
+              { name: "BFSI", desc: "Claims, compliance, KYC automation" },
+              { name: "Healthcare", desc: "Patient intake, billing, regulatory" },
+              { name: "Manufacturing", desc: "Quality control, supply chain" },
+              { name: "Retail", desc: "Fulfillment, returns, inventory" },
+              { name: "Government", desc: "Sovereign AI, secure workflows" },
+              { name: "Financial Services", desc: "Risk assessment, fraud detection" },
+              { name: "Logistics", desc: "Route optimization, tracking" },
+              { name: "Energy", desc: "Predictive maintenance, monitoring" },
+            ].map((industry) => (
+              <div key={industry.name} className="bg-white p-4 sm:p-6 border border-gray-300 rounded-lg">
+                <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-2">{industry.name}</h3>
+                <p className="text-xs text-gray-600 leading-relaxed">{industry.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA SECTION */}
+      <section className="bg-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-6">
+                Ready to Rationalise Your AI Investment?
+              </h2>
+              <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                Start with a free consultation. We'll assess your current state, identify high-impact opportunities, and show you exactly how Kritrim can accelerate your AI journey.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/" className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-white text-gray-900 font-bold tracking-wide hover:bg-gray-100 transition-colors rounded-lg text-center">
+                Get Started
+              </Link>
+              <a
+                href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-gray-900 border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h3 className="text-xs font-bold tracking-widest text-white mb-2">KRITRIM.AI</h3>
+              <p className="text-xs text-gray-500">Kalinga Block, RV Avaneendra, Hyderabad</p>
+            </div>
+            <p className="text-xs text-gray-500">© 2026 Kritrim.ai. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
