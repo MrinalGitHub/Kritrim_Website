@@ -6,13 +6,18 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Resources from "./pages/Resources";
+import ResourceDetail from "./pages/ResourceDetail";
+import AdminResources from "./pages/AdminResources";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/about"} component={About} />
+      <Route path={"/resources"} component={Resources} />
+      <Route path={"/resources/:slug"} component={ResourceDetail} />
+      <Route path={"/admin/resources"} component={AdminResources} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

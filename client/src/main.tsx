@@ -43,9 +43,16 @@ const trpcClient = trpc.createClient({
       url: "/api/trpc",
       transformer: superjson,
       fetch(input, init) {
+        const headers = new Headers((init as RequestInit)?.headers);
+        // Inject admin token if available
+        const adminToken = sessionStorage.getItem("kritrim_admin_token");
+        if (adminToken) {
+          headers.set("x-admin-token", adminToken);
+        }
         return globalThis.fetch(input, {
           ...(init ?? {}),
           credentials: "include",
+          headers,
         });
       },
     }),

@@ -38,3 +38,42 @@ export const formSubmissions = mysqlTable("formSubmissions", {
 
 export type FormSubmission = typeof formSubmissions.$inferSelect;
 export type InsertFormSubmission = typeof formSubmissions.$inferInsert;
+
+// Resources table for blog posts, whitepapers, case studies, guides
+export const resources = mysqlTable("resources", {
+  id: int("id").autoincrement().primaryKey(),
+  /** URL-friendly slug for shareable public URLs (e.g., /resources/ai-strategy-whitepaper) */
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 500 }).notNull(),
+  description: text("description").notNull(),
+  /** Rich text content body (HTML or markdown) */
+  content: text("content"),
+  category: mysqlEnum("category", ["whitepaper", "case_study", "guide", "blog_post"]).notNull(),
+  /** Content type determines how the resource is rendered and previewed */
+  contentType: mysqlEnum("contentType", ["writeup", "post", "demo", "video", "infographic", "whitepaper"]).default("writeup").notNull(),
+  /** Publication status */
+  status: mysqlEnum("status", ["draft", "published"]).default("draft").notNull(),
+  /** Supabase storage URL for the main file (PDF, video, etc.) */
+  fileUrl: text("fileUrl"),
+  /** Original filename for display */
+  fileName: varchar("fileName", { length: 500 }),
+  /** MIME type of the uploaded file */
+  fileMimeType: varchar("fileMimeType", { length: 100 }),
+  /** Supabase storage URL for thumbnail image */
+  thumbnailUrl: text("thumbnailUrl"),
+  /** Author name */
+  author: varchar("author", { length: 255 }),
+  /** Tags for filtering (comma-separated) */
+  tags: text("tags"),
+  /** View count for analytics */
+  viewCount: int("viewCount").default(0).notNull(),
+  /** Download count for analytics */
+  downloadCount: int("downloadCount").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  /** When the resource was published */
+  publishedAt: timestamp("publishedAt"),
+});
+
+export type Resource = typeof resources.$inferSelect;
+export type InsertResource = typeof resources.$inferInsert;

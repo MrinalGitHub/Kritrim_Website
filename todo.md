@@ -83,3 +83,38 @@
 - [x] Test video playback in all card modals
 - [x] Run backend tests (5/5 passing)
 - [x] Save checkpoint
+
+## Phase 5 - Resources Page & Supabase Integration
+- [x] Configure Supabase credentials as environment variables
+- [x] Create Supabase storage bucket for resources
+- [x] Migrate 4 service card videos from S3 to Supabase
+- [x] Update video URLs in Home.tsx to Supabase URLs
+- [x] Design resources database schema (title, description, category, file URL, thumbnail, status)
+- [x] Run database migration
+- [x] Build Supabase storage helper (upload, get public URL)
+- [x] Build tRPC procedures for resource CRUD (create, read, update, delete)
+- [x] Build tRPC procedure for file upload to Supabase
+- [x] Build admin dashboard page for resource management
+- [x] Build public-facing Resources page with category filtering
+- [x] Add download functionality for resources
+- [x] Update navigation links and routing
+- [x] Write vitest tests for resource CRUD
+- [x] Build individual resource detail page with unique shareable URL (/resources/:slug)
+- [x] Add Open Graph meta tags per resource for LinkedIn rich previews
+- [x] Add share/copy URL button on each resource
+- [x] Test full admin + public flow
+- [x] Implement dedicated admin login for resource management (userid/password)
+- [x] Store admin credentials securely as environment variables
+- [ ] Save checkpoint
+
+## Phase 6 - Enhanced Content Types
+- [x] Update schema to add contentType field (writeup, post, demo, video, infographic, whitepaper)
+- [x] Update backend router for new content types
+- [x] Enhance admin dashboard with content-type selector and inline previews
+- [x] Add video player preview for demo/video types
+- [x] Add image viewer preview for infographic types
+- [x] Add PDF viewer preview for whitepaper types
+- [x] Add markdown preview for writeup/post types
+- [x] Update public Resources page for all content types
+- [x] Update ResourceDetail page with type-specific rendering
+- [x] Test full flow and save checkpoint

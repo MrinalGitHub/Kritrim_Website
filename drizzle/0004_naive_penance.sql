@@ -1,0 +1,1 @@
+ALTER TABLE `resources` ADD `contentType` enum('writeup','post','demo','video','infographic','whitepaper') DEFAULT 'writeup' NOT NULL;

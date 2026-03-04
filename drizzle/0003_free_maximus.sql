@@ -1,0 +1,22 @@
+CREATE TABLE `resources` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`slug` varchar(255) NOT NULL,
+	`title` varchar(500) NOT NULL,
+	`description` text NOT NULL,
+	`content` text,
+	`category` enum('whitepaper','case_study','guide','blog_post') NOT NULL,
+	`status` enum('draft','published') NOT NULL DEFAULT 'draft',
+	`fileUrl` text,
+	`fileName` varchar(500),
+	`fileMimeType` varchar(100),
+	`thumbnailUrl` text,
+	`author` varchar(255),
+	`tags` text,
+	`viewCount` int NOT NULL DEFAULT 0,
+	`downloadCount` int NOT NULL DEFAULT 0,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`publishedAt` timestamp,
+	CONSTRAINT `resources_id` PRIMARY KEY(`id`),
+	CONSTRAINT `resources_slug_unique` UNIQUE(`slug`)
+);

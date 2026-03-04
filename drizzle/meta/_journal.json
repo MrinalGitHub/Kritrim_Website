@@ -22,6 +22,20 @@
       "when": 1770215008700,
       "tag": "0002_nebulous_punisher",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1772624983384,
+      "tag": "0003_free_maximus",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1772625532577,
+      "tag": "0004_naive_penance",
+      "breakpoints": true
     }
   ]
 }
