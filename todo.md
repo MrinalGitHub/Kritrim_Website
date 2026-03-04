@@ -71,4 +71,15 @@
 - [x] Update navigation links (About Us, Resources)
 - [x] Register About Us route in App.tsx
 - [x] Run backend tests
-- [ ] Save checkpoint
+- [x] Save checkpoint
+
+## Phase 4 - Service Card Videos
+- [x] Create CONSULT video (AI Strategy & Consulting) - 2:27
+- [x] Create ACCELERATE video (Sovereign AI & LCNC Accelerators) - 2:23
+- [x] Create VISION video (AI-Powered Visual Inspection) - 2:10
+- [x] Create AUTOMATE video (Agentic Process Automation) - 2:32
+- [x] Upload all videos to S3 CDN
+- [x] Replace video placeholders in Home.tsx with actual video players
+- [x] Test video playback in all card modals
+- [x] Run backend tests (5/5 passing)
+- [x] Save checkpoint
