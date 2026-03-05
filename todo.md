@@ -159,3 +159,15 @@
 - [x] Upload reworked videos to Supabase storage
 - [x] Update video URLs in website code
 - [x] Test video playback and save checkpoint
+
+## Phase 10 - v3 MSME-Obsessed Video Rework (Every Sentence MSME-Centric)
+- [x] Review v2 scripts and identify weak MSME focus areas
+- [x] Rewrite CONSULT v3 script — MSME owner is the hero of every sentence
+- [x] Rewrite ACCELERATE v3 script — MSME owner is the hero of every sentence
+- [x] Rewrite VISION v3 script — MSME owner is the hero of every sentence
+- [x] Rewrite AUTOMATE v3 script — MSME owner is the hero of every sentence
+- [x] Generate new feminine narration audio for all 4 v3 scripts
+- [x] Assemble 4 v3 MP4 videos (white bg, splash screens, WhatsApp CTA, 2-2.5 min)
+- [x] Upload v3 videos to Supabase storage
+- [x] Update video URLs in website code
+- [x] Test and save checkpoint
