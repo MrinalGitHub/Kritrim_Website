@@ -57,10 +57,10 @@ const cards: Card[] = [
 ];
 
 const cardVideos: Record<number, string> = {
-  1: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/consult-video.mp4",
-  2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-video.mp4",
-  3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-video.mp4",
-  4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-video.mp4",
+  1: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/consult-v2.mp4",
+  2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v2.mp4",
+  3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v2.mp4",
+  4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v2.mp4",
 };
 
 const whatsappSvg = (

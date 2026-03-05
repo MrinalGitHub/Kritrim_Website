@@ -71,6 +71,37 @@ export function getPublicUrl(filePath: string): string {
 }
 
 /**
+ * Insert a lead into the Supabase 'leads' table for data ownership independence.
+ * The table is created via Supabase SQL editor with columns:
+ * id (uuid, PK), name, email, phone, requirement_brief, origination_card, created_at
+ */
+export async function insertLeadToSupabase(lead: {
+  name: string;
+  email: string;
+  phone?: string | null;
+  requirementBrief: string;
+  originationCard?: string | null;
+}): Promise<boolean> {
+  try {
+    const { error } = await supabase.from("leads").insert({
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone || null,
+      requirement_brief: lead.requirementBrief,
+      origination_card: lead.originationCard || null,
+    });
+    if (error) {
+      console.error("Supabase leads insert error:", error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("Supabase leads insert exception:", err);
+    return false;
+  }
+}
+
+/**
  * Test connection to Supabase
  */
 export async function testConnection(): Promise<boolean> {

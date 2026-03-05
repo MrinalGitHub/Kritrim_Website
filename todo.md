@@ -105,7 +105,7 @@
 - [x] Test full admin + public flow
 - [x] Implement dedicated admin login for resource management (userid/password)
 - [x] Store admin credentials securely as environment variables
-- [ ] Save checkpoint
+- [x] Save checkpoint
 
 ## Phase 6 - Enhanced Content Types
 - [x] Update schema to add contentType field (writeup, post, demo, video, infographic, whitepaper)
@@ -118,3 +118,44 @@
 - [x] Update public Resources page for all content types
 - [x] Update ResourceDetail page with type-specific rendering
 - [x] Test full flow and save checkpoint
+
+## Phase 7 - Footer Block Enhancement
+- [ ] Add "Telangana, India 500049" after Hyderabad in dark footer block
+- [ ] Add WhatsApp direct connect button with pre-filled message
+- [ ] Add emphatic phone number +91 902 901 9991
+- [ ] Add creative elements to fill empty space
+- [ ] Fix "START YOUR DISCUSSION FOR AI OPTIMISATION" to sentence case with AI caps
+- [ ] Save checkpoint
+
+## Phase 7 - Supabase Leads & Footer Enhancement
+- [ ] Create leads table in Supabase DB
+- [ ] Integrate contact form submission with Supabase leads table
+- [ ] Fix heading to sentence case: "Start your discussion for AI optimisation."
+- [ ] Add "Telangana, India 500049" after Hyderabad in dark footer block
+- [ ] Add WhatsApp direct connect with pre-filled message to footer block
+- [ ] Add emphatic phone number +91 902 901 9991 to footer block
+- [ ] Add creative elements to fill footer space
+- [ ] Test full flow and save checkpoint
+
+## Phase 8 - MSME-Focused Video Regeneration
+- [x] Write MSME-centric narration script for CONSULT video
+- [x] Write MSME-centric narration script for ACCELERATE video
+- [x] Write MSME-centric narration script for VISION video
+- [x] Write MSME-centric narration script for AUTOMATE video
+- [x] Generate new narration audio for all 4 videos
+- [x] Assemble updated MP4 videos with MSME messaging
+- [x] Upload new videos to Supabase
+- [x] Update video URLs in website code
+- [ ] Test video playback
+- [ ] Save checkpoint
+
+## Phase 9 - Deep MSME-Hero Video Rework
+- [x] Rewrite CONSULT script — MSMEs as absolute hero, small investment emphasis, pizza-size teams
+- [x] Rewrite ACCELERATE script — MSMEs as absolute hero, small investment emphasis, pizza-size teams
+- [x] Rewrite VISION script — MSMEs as absolute hero, small investment emphasis, pizza-size teams
+- [x] Rewrite AUTOMATE script — MSMEs as absolute hero, small investment emphasis, pizza-size teams
+- [x] Generate new feminine narration audio for all 4 reworked scripts
+- [x] Assemble 4 updated MP4 videos (white bg, splash screens, WhatsApp CTA, 2-2.5 min)
+- [x] Upload reworked videos to Supabase storage
+- [x] Update video URLs in website code
+- [x] Test video playback and save checkpoint
