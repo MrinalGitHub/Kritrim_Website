@@ -4,6 +4,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Link } from "wouter";
+import { getLoginUrl } from "@/const";
 
 /**
  * DESIGN PHILOSOPHY: Minimalist, Clean, Professional
@@ -57,10 +58,10 @@ const cards: Card[] = [
 ];
 
 const cardVideos: Record<number, string> = {
-  1: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/consult-v3.mp4",
-  2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v3.mp4",
-  3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v3.mp4",
-  4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v3.mp4",
+  1: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/consult-hd.mp4",
+  2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-hd.mp4",
+  3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-hd.mp4",
+  4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-hd.mp4",
 };
 
 const whatsappSvg = (
@@ -122,13 +123,19 @@ export default function Home() {
               <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
                 ABOUT US
               </Link>
-              <a href="#" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={(e) => { e.preventDefault(); toast.info("Resources section coming soon"); }}>
+              <Link href="/resources" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
                 RESOURCES
-              </a>
+              </Link>
             </nav>
-            <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={() => toast.info("Login feature coming soon")}>
-              LOGIN
-            </button>
+            {isAuthenticated ? (
+              <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={() => logout()}>
+                LOGOUT
+              </button>
+            ) : (
+              <a href={getLoginUrl()} className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
+                LOGIN
+              </a>
+            )}
           </div>
         </div>
       </header>
@@ -290,17 +297,48 @@ export default function Home() {
             </div>
 
             {/* Right Column - Company Info */}
-            <div className="bg-gray-900 text-white p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[200px]">
+            <div className="bg-gray-900 text-white p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[300px]">
               <div>
                 <h3 className="text-xs font-bold tracking-widest mb-6 sm:mb-8">
                   KRITRIM.AI
                 </h3>
                 <div className="text-sm space-y-2 leading-relaxed">
                   <p>Kalinga Block, RV Avaneendra</p>
-                  <p>Hyderabad</p>
+                  <p>Manikonda, Hyderabad</p>
+                  <p>Telangana 500089, India</p>
+                </div>
+
+                {/* Phone */}
+                <div className="mt-6 space-y-3">
+                  <a href="tel:+919029019991" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    <span>+91 902 901 9991</span>
+                  </a>
+                  <a href="mailto:hello@kritrim.ai" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    <span>hello@kritrim.ai</span>
+                  </a>
+                </div>
+
+                {/* WhatsApp CTA */}
+                <a
+                  href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20discuss%20AI%20solutions%20for%20my%20MSME."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-bold rounded-lg hover:bg-green-700 transition-colors"
+                >
+                  {whatsappSvg}
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              <div className="mt-8 pt-4 border-t border-gray-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <p className="text-xs text-gray-500">© 2026 Kritrim.ai — AI Solutions for MSMEs</p>
+                <div className="flex gap-4">
+                  <Link href="/about" className="text-xs text-gray-500 hover:text-gray-300">About</Link>
+                  <Link href="/resources" className="text-xs text-gray-500 hover:text-gray-300">Resources</Link>
                 </div>
               </div>
-              <p className="text-xs text-gray-500 mt-8">© 2026</p>
             </div>
           </div>
         </div>

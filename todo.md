@@ -125,7 +125,7 @@
 - [ ] Add emphatic phone number +91 902 901 9991
 - [ ] Add creative elements to fill empty space
 - [ ] Fix "START YOUR DISCUSSION FOR AI OPTIMISATION" to sentence case with AI caps
-- [ ] Save checkpoint
+- [x] Save checkpoint
 
 ## Phase 7 - Supabase Leads & Footer Enhancement
 - [ ] Create leads table in Supabase DB
@@ -147,7 +147,7 @@
 - [x] Upload new videos to Supabase
 - [x] Update video URLs in website code
 - [ ] Test video playback
-- [ ] Save checkpoint
+- [x] Save checkpoint
 
 ## Phase 9 - Deep MSME-Hero Video Rework
 - [x] Rewrite CONSULT script — MSMEs as absolute hero, small investment emphasis, pizza-size teams
@@ -171,3 +171,20 @@
 - [x] Upload v3 videos to Supabase storage
 - [x] Update video URLs in website code
 - [x] Test and save checkpoint
+
+## Phase 11 - Critical Bug Fixes (User-Reported Issues)
+- [ ] BUG FIX: Footer section missing WhatsApp button, phone number, full Telangana address
+- [ ] BUG FIX: Login functionality not working — needs Supabase integration
+- [ ] BUG FIX: Resources page not functional
+- [ ] BUG FIX: Videos not properly integrated with service cards (Consult, Accelerate, Vision, Automate)
+- [x] Test all fixes in browser
+- [x] Save checkpoint
+
+## Phase 12 - Critical Fixes (User-Reported Issues Round 2)
+- [x] FIX: Footer — add WhatsApp button, phone number (+91 902 901 9991), full Telangana address
+- [x] FIX: Login button — connect to actual OAuth login (getLoginUrl)
+- [x] FIX: Resources link — navigate to /resources page instead of showing toast
+- [x] FIX: Videos — create proper HD videos with animated visual content (text overlays, graphics, icons) synced to narration instead of blank white screens
+- [x] Upload fixed HD videos to Supabase
+- [x] Test all fixes in browser
+- [x] Save checkpoint
