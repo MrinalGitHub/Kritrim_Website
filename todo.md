@@ -188,3 +188,12 @@
 - [x] Upload fixed HD videos to Supabase
 - [x] Test all fixes in browser
 - [x] Save checkpoint
+
+## Phase 13 - Video Sync & Quality Fix
+- [x] Analyze narration audio to get precise word-level timestamps for each slide transition
+- [x] Redesign slide layouts to eliminate white space — use full frame, larger text, more visual elements
+- [x] Rewrite video generation with precise audio-synced slide transitions (no fixed timing)
+- [x] Generate all 4 videos with proper sync and improved slide quality
+- [x] Verify sync by extracting frames at key timestamps and comparing to narration
+- [x] Upload fixed videos to Supabase
+- [x] Test in browser and save checkpoint
