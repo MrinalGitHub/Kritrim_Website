@@ -372,9 +372,11 @@ export default function Home() {
                     <video
                       key={expandedCard}
                       controls
+                      controlsList="nodownload"
                       playsInline
                       className="w-full h-full object-contain bg-white"
                       poster=""
+                      onContextMenu={(e) => e.preventDefault()}
                     >
                       <source src={cardVideos[expandedCard]} type="video/mp4" />
                       Your browser does not support the video tag.

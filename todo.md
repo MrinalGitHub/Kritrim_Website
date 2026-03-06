@@ -209,3 +209,8 @@
 - [x] Upload new videos to Supabase
 - [x] Update video URLs in website code
 - [x] Test and save checkpoint
+
+## Phase 15 - Video Player Enhancements
+- [x] Enable fullscreen button on all service card videos
+- [x] Disable download button on all service card videos
+- [x] Test and save checkpoint
