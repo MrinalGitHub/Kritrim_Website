@@ -197,3 +197,15 @@
 - [x] Verify sync by extracting frames at key timestamps and comparing to narration
 - [x] Upload fixed videos to Supabase
 - [x] Test in browser and save checkpoint
+
+## Phase 14 - USD & US/Europe Audience Narration Rework
+- [x] Review v3 scripts and identify all lakhs/crores/India references
+- [x] Rewrite CONSULT script for US/Europe MSMEs, Research Labs, Startups with USD
+- [x] Rewrite ACCELERATE script for US/Europe MSMEs, Research Labs, Startups with USD
+- [x] Rewrite VISION script for US/Europe MSMEs, Research Labs, Startups with USD
+- [x] Rewrite AUTOMATE script for US/Europe MSMEs, Research Labs, Startups with USD
+- [x] Generate feminine narration audio for all 4 rewritten scripts
+- [x] Rebuild synced HD videos with new audio and updated slide content (USD references)
+- [x] Upload new videos to Supabase
+- [x] Update video URLs in website code
+- [x] Test and save checkpoint
