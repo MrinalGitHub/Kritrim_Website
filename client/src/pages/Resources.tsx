@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
+import { LOGO_URL } from "@/lib/logo";
 import {
   FileText,
   BookOpen,
@@ -90,8 +91,9 @@ export default function Resources() {
       <header className="bg-gray-50 border-b border-gray-300">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
           <div className="flex justify-between items-center mb-6 sm:mb-8">
-            <Link href="/" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-              KRITRIM.AI ©
+            <Link href="/" className="flex items-center gap-3">
+              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
+              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
             </Link>
             <nav className="flex gap-6 sm:gap-12">
               <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link, useLocation } from "wouter";
+import { LOGO_URL } from "@/lib/logo";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -40,8 +41,9 @@ export default function Login() {
       <header className="bg-gray-50 border-b border-gray-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
           <div className="flex justify-between items-center">
-            <Link href="/" className="text-xs font-bold tracking-widest text-gray-900">
-              KRITRIM.AI ©
+            <Link href="/" className="flex items-center gap-3">
+              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
+              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
             </Link>
             <Link href="/" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
               BACK TO HOME
@@ -54,7 +56,7 @@ export default function Login() {
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-md">
           <div className="text-center mb-10">
-            <h1 className="text-xs font-bold tracking-widest text-gray-500 mb-4">KRITRIM.AI</h1>
+            <img src={LOGO_URL} alt="KriTrim-ai" className="h-20 w-20 object-contain mx-auto mb-4" />
             <h2 className="text-3xl font-black text-gray-900 mb-2">Welcome Back</h2>
             <p className="text-sm text-gray-500">Sign in to access your account</p>
           </div>
@@ -107,12 +109,12 @@ export default function Login() {
             <p className="text-xs text-gray-400">
               Need access? Contact us at{" "}
               <a
-                href="https://wa.me/919029019991?text=Hi%20Kritrim.ai%2C%20I%20need%20access%20to%20the%20platform."
+                href="https://wa.me/916281145889?text=Hi%20Kritrim.ai%2C%20I%20need%20access%20to%20the%20platform."
                 className="text-gray-900 font-bold hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                +91 902 901 9991
+                +91 628 114 5889
               </a>
             </p>
           </div>

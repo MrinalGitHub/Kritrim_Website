@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Link } from "wouter";
+import { LOGO_URL } from "@/lib/logo";
 import { Streamdown } from "streamdown";
 import {
   Plus,
@@ -384,7 +385,7 @@ export default function AdminResources() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="bg-white rounded-lg border border-gray-200 p-8 w-full max-w-sm">
           <div className="text-center mb-8">
-            <h1 className="text-xs font-bold tracking-widest text-gray-900 mb-4">KRITRIM.AI</h1>
+            <img src={LOGO_URL} alt="KriTrim-ai" className="h-16 w-16 object-contain mx-auto mb-4" />
             <h2 className="text-xl font-bold text-gray-900">Admin Login</h2>
             <p className="text-sm text-gray-500 mt-2">Resource Management Dashboard</p>
           </div>

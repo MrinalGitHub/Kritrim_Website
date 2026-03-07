@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link, useParams } from "wouter";
+import { LOGO_URL } from "@/lib/logo";
 import { Streamdown } from "streamdown";
 import {
   ArrowLeft,
@@ -188,11 +189,9 @@ export default function ResourceDetail() {
       <header className="bg-gray-50 border-b border-gray-300">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
           <div className="flex justify-between items-center">
-            <Link
-              href="/"
-              className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600"
-            >
-              KRITRIM.AI ©
+            <Link href="/" className="flex items-center gap-3">
+              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
+              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
             </Link>
             <nav className="flex gap-6 sm:gap-12">
               <Link
@@ -411,7 +410,7 @@ export default function ResourceDetail() {
             Connect with our team directly on WhatsApp for a personalized conversation.
           </p>
           <a
-            href={`https://wa.me/919029019991?text=${encodeURIComponent(`Hello Kritrim.ai, I just read "${resource.title}" on your Resources page and would like to discuss it further.`)}`}
+            href={`https://wa.me/916281145889?text=${encodeURIComponent(`Hello Kritrim.ai, I just read "${resource.title}" on your Resources page and would like to discuss it further.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-green-600 text-white text-sm font-bold tracking-wide rounded-md hover:bg-green-700 transition-colors"
@@ -429,7 +428,10 @@ export default function ResourceDetail() {
         <div className="max-w-7xl mx-auto px-6 sm:px-12">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
-              <h3 className="text-xs font-bold tracking-widest mb-2">KRITRIM.AI</h3>
+              <div className="flex items-center gap-2 mb-2">
+                <img src={LOGO_URL} alt="KriTrim-ai" className="h-6 w-6 object-contain" />
+                <h3 className="text-xs font-bold tracking-widest">KRITRIM.AI</h3>
+              </div>
               <p className="text-xs text-gray-500">Your AI Partner for Pilots & PoCs</p>
             </div>
             <p className="text-xs text-gray-500">© 2026 Kritrim.ai. All rights reserved.</p>

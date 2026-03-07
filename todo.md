@@ -222,3 +222,36 @@
 - [x] Show logged-in state in header when authenticated
 - [x] Test login flow in browser
 - [x] Save checkpoint
+
+## Phase 17 - KriTrim-ai Logo Integration Across Website & Videos
+- [x] Upload logo to CDN for website use
+- [x] Integrate logo in website header (replace text-only branding)
+- [x] Update favicon with K logo
+- [x] Add logo to hero section
+- [x] Add logo to footer section
+- [x] Add logo to login page
+- [x] Add logo to About Us page
+- [x] Add logo to Resources page header
+- [x] Overlay K logo on CONSULT video (top-right corner)
+- [x] Overlay K logo on ACCELERATE video (top-right corner)
+- [x] Overlay K logo on VISION video (top-right corner)
+- [x] Overlay K logo on AUTOMATE video (top-right corner)
+- [x] Upload updated videos to Supabase
+- [x] Update video URLs in website code
+- [x] Test all pages and videos
+- [ ] Save checkpoint
+- [x] Move hero logo to top-right corner position
+- [x] Make logo more prominent in footer/company info dark tile
+
+## Phase 18 - Phone/WhatsApp Number Update (+91 9029019991 → +91 6281145889)
+- [x] Find all occurrences of old number (9029019991) in codebase
+- [x] Update phone number in Home.tsx (header, footer, WhatsApp links, contact form)
+- [x] Update phone number in Login.tsx
+- [x] Update phone number in About.tsx
+- [x] Update phone number in Resources.tsx / ResourceDetail.tsx
+- [x] Update phone number in any other files
+- [x] Re-encode all 4 video splash screens with new WhatsApp number
+- [x] Upload updated videos to Supabase
+- [x] Update video URLs in code
+- [x] Test all pages and videos
+- [ ] Save checkpoint

@@ -4,6 +4,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
+import { LOGO_URL, LOGO_URL_TRANSPARENT } from "@/lib/logo";
 
 /**
  * DESIGN PHILOSOPHY: Minimalist, Clean, Professional
@@ -57,10 +58,10 @@ const cards: Card[] = [
 ];
 
 const cardVideos: Record<number, string> = {
-  1: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/consult-v4.mp4",
-  2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v4.mp4",
-  3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v4.mp4",
-  4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v4.mp4",
+  1: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/consult-v6-phone.mp4",
+  2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v6-phone.mp4",
+  3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v6-phone.mp4",
+  4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v6-phone.mp4",
 };
 
 const whatsappSvg = (
@@ -127,10 +128,11 @@ export default function Home() {
       {/* HEADER */}
       <header className="bg-gray-50 border-b border-gray-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
-          {/* Top Row: Brand Name */}
+          {/* Top Row: Brand + Logo */}
           <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
-            <div className="text-xs font-bold tracking-widest text-gray-900">
-              KRITRIM.AI ©
+            <div className="flex items-center gap-3">
+              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
+              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
             </div>
             <div></div>
           </div>
@@ -200,8 +202,10 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column - Whitespace (hidden on mobile) */}
-            <div className="hidden lg:block col-span-1 bg-white rounded-sm"></div>
+            {/* Right Column - Logo Display (top-right aligned) */}
+            <div className="hidden lg:flex col-span-1 justify-end items-start">
+              <img src={LOGO_URL} alt="KriTrim-ai" className="w-48 h-48 xl:w-56 xl:h-56 object-contain opacity-90 drop-shadow-lg" />
+            </div>
           </div>
         </div>
       </section>
@@ -302,13 +306,13 @@ export default function Home() {
                 <div className="pt-4 border-t border-gray-300">
                   <p className="text-xs text-gray-600 mb-3 text-center">OR CONNECT DIRECTLY</p>
                   <a
-                    href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
+                    href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-3 text-gray-900 hover:text-green-600 transition-colors"
                   >
                     {whatsappSvg}
-                    <span className="text-sm font-bold">+91 902 901 9991</span>
+                    <span className="text-sm font-bold">+91 628 114 5889</span>
                   </a>
                 </div>
               </form>
@@ -317,37 +321,43 @@ export default function Home() {
             {/* Right Column - Company Info */}
             <div className="bg-gray-900 text-white p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[300px]">
               <div>
-                <h3 className="text-xs font-bold tracking-widest mb-6 sm:mb-8">
-                  KRITRIM.AI
-                </h3>
-                <div className="text-sm space-y-2 leading-relaxed">
-                  <p>Kalinga Block, RV Avaneendra</p>
-                  <p>Manikonda, Hyderabad</p>
-                  <p>Telangana 500089, India</p>
+                {/* Prominent Logo */}
+                <div className="flex flex-col items-center mb-8">
+                  <img src={LOGO_URL_TRANSPARENT} alt="KriTrim-ai" className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 object-contain mb-3 drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]" />
+                  <h3 className="text-sm sm:text-base font-bold tracking-widest text-white">KRITRIM.AI</h3>
+                  <p className="text-xs text-gray-400 mt-1">Your AI Partner for Pilots & PoCs</p>
                 </div>
 
-                {/* Phone */}
-                <div className="mt-6 space-y-3">
-                  <a href="tel:+919029019991" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                    <span>+91 902 901 9991</span>
-                  </a>
-                  <a href="mailto:hello@kritrim.ai" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                    <span>hello@kritrim.ai</span>
+                <div className="border-t border-gray-700 pt-6">
+                  <div className="text-sm space-y-2 leading-relaxed">
+                    <p>Kalinga Block, RV Avaneendra</p>
+                    <p>Manikonda, Hyderabad</p>
+                    <p>Telangana 500089, India</p>
+                  </div>
+
+                  {/* Phone */}
+                  <div className="mt-6 space-y-3">
+                    <a href="tel:+916281145889" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                      <span>+91 628 114 5889</span>
+                    </a>
+                    <a href="mailto:hello@kritrim.ai" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                      <span>hello@kritrim.ai</span>
+                    </a>
+                  </div>
+
+                  {/* WhatsApp CTA */}
+                  <a
+                    href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20discuss%20AI%20solutions%20for%20my%20MSME."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-bold rounded-lg hover:bg-green-700 transition-colors"
+                  >
+                    {whatsappSvg}
+                    <span>Chat on WhatsApp</span>
                   </a>
                 </div>
-
-                {/* WhatsApp CTA */}
-                <a
-                  href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20discuss%20AI%20solutions%20for%20my%20MSME."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-bold rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  {whatsappSvg}
-                  <span>Chat on WhatsApp</span>
-                </a>
               </div>
 
               <div className="mt-8 pt-4 border-t border-gray-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
@@ -460,7 +470,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%27m%20interested%20in%20your%20AI%20Strategy%20%26%20Consulting%20services.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27m%20interested%20in%20your%20AI%20Strategy%20%26%20Consulting%20services.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
@@ -540,7 +550,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20Sovereign%20AI%20%26%20LCNC%20Accelerators.%20I%27m%20interested%20in%20getting%20a%20free%20AI%20assessment%20for%20my%20organization."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20Sovereign%20AI%20%26%20LCNC%20Accelerators.%20I%27m%20interested%20in%20getting%20a%20free%20AI%20assessment%20for%20my%20organization."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
@@ -624,7 +634,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%20want%20to%20discuss%20AI-Powered%20Visual%20Inspection%20for%20my%20manufacturing%20operations.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%20want%20to%20discuss%20AI-Powered%20Visual%20Inspection%20for%20my%20manufacturing%20operations.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
@@ -713,7 +723,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%27m%20interested%20in%20your%20Agentic%20Process%20Automation%20solutions.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business%20processes."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27m%20interested%20in%20your%20Agentic%20Process%20Automation%20solutions.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business%20processes."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
+import { LOGO_URL } from "@/lib/logo";
 
 export default function About() {
   return (
@@ -9,8 +10,9 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
           {/* Top Row: Brand Name */}
           <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
-            <Link href="/" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-              KRITRIM.AI ©
+            <Link href="/" className="flex items-center gap-3">
+              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
+              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
             </Link>
             <div></div>
           </div>
@@ -242,7 +244,7 @@ export default function About() {
                 Get Started
               </Link>
               <a
-                href="https://wa.me/919029019991?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
+                href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg"
