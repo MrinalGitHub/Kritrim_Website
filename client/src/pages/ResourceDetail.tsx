@@ -410,7 +410,7 @@ export default function ResourceDetail() {
             Connect with our team directly on WhatsApp for a personalized conversation.
           </p>
           <a
-            href={`https://wa.me/916281145889?text=${encodeURIComponent(`Hello Kritrim.ai, I just read "${resource.title}" on your Resources page and would like to discuss it further.`)}`}
+            href={`https://wa.me/916281145889?text=${encodeURIComponent(`Hello Kritrim-ai, I just read "${resource.title}" on your Resources page and would like to discuss it further.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-green-600 text-white text-sm font-bold tracking-wide rounded-md hover:bg-green-700 transition-colors"
@@ -434,7 +434,7 @@ export default function ResourceDetail() {
               </div>
               <p className="text-xs text-gray-500">Your AI Partner for Pilots & PoCs</p>
             </div>
-            <p className="text-xs text-gray-500">© 2026 Kritrim.ai. All rights reserved.</p>
+            <p className="text-xs text-gray-500">© Copyrights 2026 Kritrim-ai. All rights reserved.</p>
           </div>
         </div>
       </footer>

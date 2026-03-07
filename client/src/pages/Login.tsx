@@ -109,7 +109,7 @@ export default function Login() {
             <p className="text-xs text-gray-400">
               Need access? Contact us at{" "}
               <a
-                href="https://wa.me/916281145889?text=Hi%20Kritrim.ai%2C%20I%20need%20access%20to%20the%20platform."
+                href="https://wa.me/916281145889?text=Hi%20Kritrim-ai%2C%20I%20need%20access%20to%20the%20platform."
                 className="text-gray-900 font-bold hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"

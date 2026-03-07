@@ -244,7 +244,7 @@ export default function About() {
                 Get Started
               </Link>
               <a
-                href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
+                href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg"
@@ -267,7 +267,7 @@ export default function About() {
               <h3 className="text-xs font-bold tracking-widest text-white mb-2">KRITRIM.AI</h3>
               <p className="text-xs text-gray-500">Kalinga Block, RV Avaneendra, Hyderabad</p>
             </div>
-            <p className="text-xs text-gray-500">© 2026 Kritrim.ai. All rights reserved.</p>
+            <p className="text-xs text-gray-500">© Copyrights 2026 Kritrim-ai. All rights reserved.</p>
           </div>
         </div>
       </footer>

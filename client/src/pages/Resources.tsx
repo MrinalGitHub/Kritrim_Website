@@ -286,7 +286,7 @@ export default function Resources() {
               <h3 className="text-xs font-bold tracking-widest mb-2">KRITRIM.AI</h3>
               <p className="text-xs text-gray-500">Your AI Partner for Pilots & PoCs</p>
             </div>
-            <p className="text-xs text-gray-500">© 2026 Kritrim.ai. All rights reserved.</p>
+            <p className="text-xs text-gray-500">© Copyrights 2026 Kritrim-ai. All rights reserved.</p>
           </div>
         </div>
       </footer>

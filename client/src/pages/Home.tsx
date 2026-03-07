@@ -305,7 +305,7 @@ export default function Home() {
                 <div className="pt-4 border-t border-gray-300">
                   <p className="text-xs text-gray-600 mb-3 text-center">OR CONNECT DIRECTLY</p>
                   <a
-                    href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
+                    href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-3 text-gray-900 hover:text-green-600 transition-colors"
@@ -342,15 +342,15 @@ export default function Home() {
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                       <span>+91 628 114 5889</span>
                     </a>
-                    <a href="mailto:hello@kritrim.ai" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
+                    <a href="mailto:hello@kritrim-ai.com" className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                      <span>hello@kritrim.ai</span>
+                      <span>hello@kritrim-ai.com</span>
                     </a>
                   </div>
 
                   {/* WhatsApp CTA */}
                   <a
-                    href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20discuss%20AI%20solutions%20for%20my%20MSME."
+                    href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27d%20like%20to%20discuss%20AI%20solutions%20for%20my%20MSME."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-bold rounded-lg hover:bg-green-700 transition-colors"
@@ -362,7 +362,7 @@ export default function Home() {
               </div>
 
               <div className="mt-8 pt-4 border-t border-gray-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <p className="text-xs text-gray-500">© 2026 Kritrim.ai — AI Solutions for MSMEs</p>
+                <p className="text-xs text-gray-500">© Copyrights 2026 Kritrim-ai. All rights reserved.</p>
                 <div className="flex gap-4">
                   <Link href="/about" className="text-xs text-gray-500 hover:text-gray-300">About</Link>
                   <Link href="/resources" className="text-xs text-gray-500 hover:text-gray-300">Resources</Link>
@@ -471,7 +471,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27m%20interested%20in%20your%20AI%20Strategy%20%26%20Consulting%20services.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27m%20interested%20in%20your%20AI%20Strategy%20%26%20Consulting%20services.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
@@ -551,7 +551,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20Sovereign%20AI%20%26%20LCNC%20Accelerators.%20I%27m%20interested%20in%20getting%20a%20free%20AI%20assessment%20for%20my%20organization."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20Sovereign%20AI%20%26%20LCNC%20Accelerators.%20I%27m%20interested%20in%20getting%20a%20free%20AI%20assessment%20for%20my%20organization."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
@@ -635,7 +635,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%20want%20to%20discuss%20AI-Powered%20Visual%20Inspection%20for%20my%20manufacturing%20operations.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%20want%20to%20discuss%20AI-Powered%20Visual%20Inspection%20for%20my%20manufacturing%20operations.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
@@ -724,7 +724,7 @@ export default function Home() {
                       {/* CTA */}
                       <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
                         <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim.ai%2C%20I%27m%20interested%20in%20your%20Agentic%20Process%20Automation%20solutions.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business%20processes."
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27m%20interested%20in%20your%20Agentic%20Process%20Automation%20solutions.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business%20processes."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"

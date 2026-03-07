@@ -265,3 +265,9 @@
 ## Phase 20 - Logo Readability Fix
 - [x] Fix KriTrim-ai logo contrast/readability against background
 - [x] Save checkpoint
+
+## Phase 21 - WhatsApp Pre-filled Text Fix
+- [x] Replace all "Kritrim.ai" with "Kritrim-ai" in WhatsApp pre-filled messages across all pages
+- [ ] Save checkpoint
+- [x] Update email from hello@kritrim.ai to hello@kritrim-ai.com across all pages
+- [x] Update footer copyright to © Copyrights 2026 format across all pages
