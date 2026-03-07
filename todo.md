@@ -239,9 +239,10 @@
 - [x] Upload updated videos to Supabase
 - [x] Update video URLs in website code
 - [x] Test all pages and videos
-- [ ] Save checkpoint
+- [x] Save checkpoint
 - [x] Move hero logo to top-right corner position
 - [x] Make logo more prominent in footer/company info dark tile
+- [x] Save checkpoint
 
 ## Phase 18 - Phone/WhatsApp Number Update (+91 9029019991 → +91 6281145889)
 - [x] Find all occurrences of old number (9029019991) in codebase
@@ -254,4 +255,9 @@
 - [x] Upload updated videos to Supabase
 - [x] Update video URLs in code
 - [x] Test all pages and videos
-- [ ] Save checkpoint
+- [x] Save checkpoint
+
+## Phase 19 - Header & Hero Logo Adjustments
+- [x] Remove K logo from header top-left corner (keep text only)
+- [x] Switch hero right-side logo to transparent version (no white background)
+- [x] Save checkpoint

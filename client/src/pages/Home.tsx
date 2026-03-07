@@ -131,8 +131,7 @@ export default function Home() {
           {/* Top Row: Brand + Logo */}
           <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
             <div className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
-              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
+              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI ©</span>
             </div>
             <div></div>
           </div>
@@ -204,7 +203,7 @@ export default function Home() {
 
             {/* Right Column - Logo Display (top-right aligned) */}
             <div className="hidden lg:flex col-span-1 justify-end items-start">
-              <img src={LOGO_URL} alt="KriTrim-ai" className="w-48 h-48 xl:w-56 xl:h-56 object-contain opacity-90 drop-shadow-lg" />
+              <img src={LOGO_URL_TRANSPARENT} alt="KriTrim-ai" className="w-48 h-48 xl:w-56 xl:h-56 object-contain opacity-90 drop-shadow-lg" />
             </div>
           </div>
         </div>
