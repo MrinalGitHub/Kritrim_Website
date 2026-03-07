@@ -214,3 +214,11 @@
 - [x] Enable fullscreen button on all service card videos
 - [x] Disable download button on all service card videos
 - [x] Test and save checkpoint
+
+## Phase 16 - Simple Login (No OAuth)
+- [x] Replace OAuth LOGIN button on homepage with simple username/password login
+- [x] Create simple login page at /login with username and password fields
+- [x] Use ADMIN_USERNAME and ADMIN_PASSWORD for authentication (same as admin panel)
+- [x] Show logged-in state in header when authenticated
+- [x] Test login flow in browser
+- [x] Save checkpoint

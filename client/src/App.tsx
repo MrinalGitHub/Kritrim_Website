@@ -9,6 +9,7 @@ import About from "./pages/About";
 import Resources from "./pages/Resources";
 import ResourceDetail from "./pages/ResourceDetail";
 import AdminResources from "./pages/AdminResources";
+import Login from "./pages/Login";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path={"/resources"} component={Resources} />
       <Route path={"/resources/:slug"} component={ResourceDetail} />
       <Route path={"/admin/resources"} component={AdminResources} />
+      <Route path={"/login"} component={Login} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

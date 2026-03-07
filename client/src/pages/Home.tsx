@@ -3,8 +3,7 @@ import { X } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import { Link } from "wouter";
-import { getLoginUrl } from "@/const";
+import { Link, useLocation } from "wouter";
 
 /**
  * DESIGN PHILOSOPHY: Minimalist, Clean, Professional
@@ -71,7 +70,26 @@ const whatsappSvg = (
 );
 
 export default function Home() {
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
+  let { user, loading, error, isAuthenticated: oauthAuth, logout: oauthLogout } = useAuth();
+  const [, setLocation] = useLocation();
+
+  // Simple login state from sessionStorage (non-OAuth)
+  const [simpleAuth, setSimpleAuth] = useState(() => {
+    return !!sessionStorage.getItem("kritrim_admin_token");
+  });
+  const simpleUser = sessionStorage.getItem("kritrim_user");
+
+  const isAuthenticated = oauthAuth || simpleAuth;
+
+  const handleLogout = () => {
+    if (simpleAuth) {
+      sessionStorage.removeItem("kritrim_admin_token");
+      sessionStorage.removeItem("kritrim_user");
+      setSimpleAuth(false);
+    } else {
+      oauthLogout();
+    }
+  };
 
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
   const [formData, setFormData] = useState({
@@ -128,13 +146,13 @@ export default function Home() {
               </Link>
             </nav>
             {isAuthenticated ? (
-              <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={() => logout()}>
+              <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={handleLogout}>
                 LOGOUT
               </button>
             ) : (
-              <a href={getLoginUrl()} className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
+              <Link href="/login" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
                 LOGIN
-              </a>
+              </Link>
             )}
           </div>
         </div>
