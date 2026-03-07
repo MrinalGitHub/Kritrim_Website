@@ -322,7 +322,9 @@ export default function Home() {
               <div>
                 {/* Prominent Logo */}
                 <div className="flex flex-col items-center mb-8">
-                  <img src={LOGO_URL_TRANSPARENT} alt="KriTrim-ai" className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 object-contain mb-3 drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]" />
+                  <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 mb-3">
+                    <img src={LOGO_URL} alt="KriTrim-ai" className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 object-contain" />
+                  </div>
                   <h3 className="text-sm sm:text-base font-bold tracking-widest text-white">KRITRIM.AI</h3>
                   <p className="text-xs text-gray-400 mt-1">Your AI Partner for Pilots & PoCs</p>
                 </div>

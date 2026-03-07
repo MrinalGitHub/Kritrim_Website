@@ -261,3 +261,7 @@
 - [x] Remove K logo from header top-left corner (keep text only)
 - [x] Switch hero right-side logo to transparent version (no white background)
 - [x] Save checkpoint
+
+## Phase 20 - Logo Readability Fix
+- [x] Fix KriTrim-ai logo contrast/readability against background
+- [x] Save checkpoint
