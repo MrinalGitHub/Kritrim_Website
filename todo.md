@@ -320,9 +320,26 @@
 - [x] Audit remaining 4 tile videos — Supabase URLs not accessible from sandbox, user to verify in browser
 - [x] Upload all fixed videos and update website (v10: clawbot-v10-raw_3f7ea3d0.mp4)
 - [x] Verify video player: controlsList=nodownload, no disablePictureInPicture, fullscreen enabled
-- [ ] Save checkpoint (pending)
+- [x] Save checkpoint (1dab27e8)
 - [x] FIX: Expanded card modal enlarged from max-w-3xl to max-w-5xl (20-30% larger)
 - [x] Generate 5 animated GIFs with NO white background for all ClawBot video slides
 - [x] Rebuild ClawBot video using animated GIF frames (no static images)
 - [x] Ensure every video frame is filled — quote boxes fill remaining space
 - [x] FIX: Video player must have download DISABLED but fullscreen ENABLED (controlsList="nodownload" + onContextMenu disabled)
+
+## Phase 26 - Rebuild All 4 Tile Videos (Matching ClawBot v10 Style)
+- [x] Write new narration scripts for all 4 tiles (MSME-focused, USD, US/Europe audience)
+- [x] Generate narration audio for all 4 tiles (Consult 91s, Accelerate 106s, Vision 100s, Automate 109s)
+- [x] Transcribe all 4 narrations with Whisper for precise slide timing
+- [x] Generate animated GIF graphics for Consult tile
+- [x] Generate animated GIF graphics for Accelerate tile
+- [x] Generate animated GIF graphics for Vision tile
+- [x] Generate animated GIF graphics for Automate tile
+- [x] Build Consult video with v10-style layout (4.9 MB)
+- [x] Build Accelerate video with v10-style layout (5.2 MB)
+- [x] Build Vision video with v10-style layout (6.2 MB)
+- [x] Build Automate video with v10-style layout (5.9 MB)
+- [x] Upload all 4 videos to CDN (all HTTP 200 verified)
+- [x] Update Home.tsx with new CDN video URLs
+- [x] Verify all 5 CDN URLs accessible (all HTTP 200)
+- [ ] Save checkpoint
