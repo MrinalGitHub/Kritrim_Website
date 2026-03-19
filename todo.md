@@ -268,6 +268,19 @@
 
 ## Phase 21 - WhatsApp Pre-filled Text Fix
 - [x] Replace all "Kritrim.ai" with "Kritrim-ai" in WhatsApp pre-filled messages across all pages
-- [ ] Save checkpoint
+- [x] Save checkpoint
 - [x] Update email from hello@kritrim.ai to hello@kritrim-ai.com across all pages
 - [x] Update footer copyright to © Copyrights 2026 format across all pages
+
+## Phase 22 - 5th Card: AI-ClawBot Strategy & Development
+- [x] Research ClawBot content from LinkedIn posts
+- [x] Create 5th card on homepage matching existing card style
+- [x] Create expanded modal content with detailed description
+- [x] Update grid from 4 to 5 columns
+- [x] Add WhatsApp CTA in modal
+- [x] Create ~2 minute ClawBot video (white bg, feminine voice, splash screens, MSME focus, USD currency)
+- [x] Overlay KriTrim-ai logo on video (top-right corner)
+- [x] Upload video to CDN via Forge storage API
+- [x] Wire up video and modal in Home.tsx
+- [x] Test all 5 cards
+- [ ] Save checkpoint

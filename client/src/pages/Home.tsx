@@ -55,6 +55,14 @@ const cards: Card[] = [
     backgroundColor: "bg-emerald-100",
     textColor: "text-gray-900",
   },
+  {
+    id: 5,
+    label: "AI-CLAWBOT",
+    title: "ClawBot Strategy & Development",
+    description: "Deploy autonomous AI agents on your own infrastructure — self-hosted, privacy-first, multi-channel ClawBot systems that work 24/7 while you sleep.",
+    backgroundColor: "bg-purple-100",
+    textColor: "text-gray-900",
+  },
 ];
 
 const cardVideos: Record<number, string> = {
@@ -62,6 +70,7 @@ const cardVideos: Record<number, string> = {
   2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v6-phone.mp4",
   3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v6-phone.mp4",
   4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v6-phone.mp4",
+  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/videos/clawbot-v3-logo.mp4"
 };
 
 const whatsappSvg = (
@@ -209,10 +218,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOUR CARDS SECTION */}
+      {/* FIVE CARDS SECTION */}
       <section className="bg-white border-b border-gray-300">
         <div className="max-w-7xl mx-auto px-0">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-0">
             {cards.map((card, index) => (
               <div
                 key={card.id}
@@ -731,6 +740,97 @@ export default function Home() {
                         >
                           {whatsappSvg}
                           <span>Get Your Free AI Assessment</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* CARD 5: AI-CLAWBOT */}
+                  {expandedCard === 5 && (
+                    <div className="space-y-6 sm:space-y-8">
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Purpose of the Accelerator</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                          Kritrim-ai's ClawBot Strategy & Development offering helps MSMEs and enterprises deploy autonomous AI agents on their own infrastructure. Inspired by the open-source ClawBot/OpenClaw movement, we design, build, and deploy self-hosted AI agent systems that operate 24/7 across multiple communication channels — WhatsApp, Slack, Telegram, Discord — executing real tasks autonomously while maintaining complete data sovereignty and privacy.
+                        </p>
+                      </div>
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Business Problem It Solves</h3>
+                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
+                          <li><strong>Cloud Dependency Trap:</strong> Sensitive business data flowing through third-party AI servers with no control</li>
+                          <li><strong>Reactive AI Limitations:</strong> Current chatbots only respond to questions — they cannot initiate, monitor, or execute autonomously</li>
+                          <li><strong>Fragmented Communication:</strong> AI assistants locked to single platforms, forcing context-switching</li>
+                          <li><strong>Scaling Knowledge Work:</strong> Inability to automate complex, multi-step workflows that require judgment</li>
+                          <li><strong>AI Talent Shortage:</strong> Difficulty building and maintaining autonomous agent infrastructure in-house</li>
+                          <li><strong>Vendor Lock-in:</strong> Dependence on proprietary AI platforms with unpredictable pricing and terms</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Possible Benefits</h3>
+                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
+                          <li><strong>Complete Data Sovereignty:</strong> Every conversation, file, and workflow stays on infrastructure you own — no corporate servers mining your interactions</li>
+                          <li><strong>Genuine Task Execution:</strong> Unlike chatbots that merely suggest actions, ClawBot directly executes — shell commands, code, browser control, file management, and system orchestration</li>
+                          <li><strong>Unified Multi-Channel Presence:</strong> Communicate through WhatsApp during commutes, Telegram at your desk, Slack at work — with seamless conversation continuity</li>
+                          <li><strong>24/7 Autonomous Operations:</strong> AI agents that work while you sleep — monitoring, processing, and executing without human prompting</li>
+                          <li><strong>Model-Agnostic Freedom:</strong> Choose your AI backbone — Claude, GPT-4, or completely free local models via Ollama — switch providers without reconfiguring</li>
+                          <li><strong>Extensible Skills Ecosystem:</strong> Access 565+ community-developed skills or build custom integrations for your unique requirements</li>
+                          <li><strong>Defense-Grade Security:</strong> Sandboxed execution, granular permissions, and user-defined trust boundaries — open-source and fully auditable</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How It Accelerates IP Creation & Revenue Streams</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>Autonomous Agent Development:</strong></p>
+                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed mb-4 text-sm sm:text-base">
+                          <li>Build proprietary ClawBot agents trained on your unique business processes and domain expertise</li>
+                          <li>Create custom skill libraries that become competitive differentiators in your industry</li>
+                          <li>Develop multi-agent orchestration systems where specialized agents collaborate on complex workflows</li>
+                          <li>Generate proprietary workflow intelligence that compounds value over time</li>
+                        </ul>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>New Revenue Opportunities:</strong></p>
+                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
+                          <li><strong>Agent-as-a-Service:</strong> Package proven ClawBot configurations for industry peers and partners</li>
+                          <li><strong>Operational Excellence:</strong> Freed-up teams focus on revenue-generating innovation while agents handle routine execution</li>
+                          <li><strong>Faster Engineering Cycles:</strong> Engineers start their day with code already written, tested, and security-scanned by AI agents</li>
+                          <li><strong>Privacy-Premium Markets:</strong> Serve government, healthcare, and finance clients who demand on-premise AI</li>
+                          <li><strong>Consulting Revenue:</strong> Internal ClawBot expertise becomes external consulting and implementation services</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Key Capabilities</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Core ClawBot Functions:</strong></p>
+                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed mb-4 text-sm sm:text-base">
+                          <li>Autonomous code generation, testing, and deployment (Crab Agents)</li>
+                          <li>Multi-channel communication orchestration (WhatsApp, Slack, Telegram, Discord, 15+ platforms)</li>
+                          <li>Intelligent inbox management — email categorization, context-aware drafting, and automated responses</li>
+                          <li>DevOps automation — PR reviews, deployments, system monitoring, and troubleshooting</li>
+                          <li>Data analysis — spreadsheet processing, visual reports, and insight extraction</li>
+                          <li>Temporal orchestration — natural language scheduling, conditional reminders, timezone coordination</li>
+                        </ul>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Enterprise Architecture:</strong></p>
+                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed text-sm sm:text-base">
+                          <li>Gateway-centric control plane with distributed node system</li>
+                          <li>Docker containerization for secure, isolated deployment</li>
+                          <li>WebSocket-based real-time communication</li>
+                          <li>Markdown-backed persistent memory across sessions</li>
+                          <li>Tailscale integration for secure remote access</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Engagement Approach</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                          Our ClawBot engagements follow a proven three-phase approach. We begin with a <strong>Discovery Sprint</strong> (2 weeks) to assess your communication workflows, identify high-impact automation opportunities, and design your agent architecture. Next, we execute a <strong>Build & Deploy Phase</strong> (4-6 weeks) where our pizza-size team deploys your self-hosted ClawBot infrastructure, develops custom skills, and integrates with your existing systems. Finally, we provide <strong>Optimization & Scale</strong> support to fine-tune agent performance, expand capabilities, and train your team to manage and extend the system independently. The target operating model: humans design, critique, and decide; AI writes the syntax and stitches systems together.
+                        </p>
+                      </div>
+                      {/* CTA */}
+                      <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
+                        <a
+                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27m%20interested%20in%20your%20AI-ClawBot%20Strategy%20%26%20Development%20services.%20I%27d%20like%20to%20discuss%20deploying%20autonomous%20AI%20agents%20for%20my%20business."
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
+                        >
+                          {whatsappSvg}
+                          <span>Get Your Free ClawBot Assessment</span>
                         </a>
                       </div>
                     </div>
