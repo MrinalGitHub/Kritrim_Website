@@ -70,7 +70,7 @@ const cardVideos: Record<number, string> = {
   2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v6-phone.mp4",
   3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v6-phone.mp4",
   4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v6-phone.mp4",
-  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/clawbot-v8-final_c64af2f9.mp4"
+  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/clawbot-v10-raw_3f7ea3d0.mp4"
 };
 
 const whatsappSvg = (
@@ -385,7 +385,7 @@ export default function Home() {
       {/* EXPANDED CARD MODAL */}
       {expandedCard !== null && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-white rounded-lg max-w-3xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto relative">
+          <div className="bg-white rounded-lg max-w-5xl w-full max-h-[95vh] sm:max-h-[92vh] overflow-y-auto relative">
             {/* Close Button */}
             <button
               onClick={handleCloseExpanded}
@@ -413,7 +413,7 @@ export default function Home() {
                       controlsList="nodownload"
                       playsInline
                       className="w-full h-full object-contain bg-white"
-                      poster=""
+                      style={{ minHeight: '300px' }}
                       onContextMenu={(e) => e.preventDefault()}
                     >
                       <source src={cardVideos[expandedCard]} type="video/mp4" />
