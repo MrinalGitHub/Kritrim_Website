@@ -66,11 +66,11 @@ const cards: Card[] = [
 ];
 
 const cardVideos: Record<number, string> = {
-  1: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/tile-consult-final_03555d2f.mp4",
-  2: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/tile-accelerate-final_f1565031.mp4",
-  3: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/tile-vision-final_d59cde7c.mp4",
-  4: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/tile-automate-final_d4db3773.mp4",
-  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/clawbot-v10-raw_3f7ea3d0.mp4"
+  1: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-consult-final_02fe1d61.mp4",
+  2: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-accelerate-final_13ff6e65.mp4",
+  3: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-vision-final_6e775ca7.mp4",
+  4: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-automate-final_6bd6840a.mp4",
+  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-clawbot-final_f1c76c03.mp4"
 };
 
 const whatsappSvg = (

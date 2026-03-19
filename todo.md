@@ -342,4 +342,19 @@
 - [x] Upload all 4 videos to CDN (all HTTP 200 verified)
 - [x] Update Home.tsx with new CDN video URLs
 - [x] Verify all 5 CDN URLs accessible (all HTTP 200)
+- [x] Save checkpoint (e8b6d540)
+
+## Phase 27 - Professional Video Redesign (All 5 Tiles)
+- [x] Design professional slide templates (6 layout types: splash, hero, split-right, split-left, stats, icon-grid)
+- [x] Generate 20 unique isometric corporate graphics (4 per video, no repeats)
+- [x] Consult video: 4 unique graphics, Inter font, footer bar, vertically centered
+- [x] Accelerate video: 4 unique graphics, Inter font, footer bar, vertically centered
+- [x] Vision video: 4 unique graphics, Inter font, footer bar, vertically centered
+- [x] Automate video: 4 unique graphics, Inter font, footer bar, vertically centered
+- [x] ClawBot video: 4 unique graphics, Inter font, footer bar, vertically centered
+- [x] Build professional rendering engine (white bg, navy footer, accent stripes, card-style items)
+- [x] Render all 5 videos (Consult 91s, Accelerate 106s, Vision 100s, Automate 109s, ClawBot 146s)
+- [x] Upload all 5 videos to CDN (all HTTP 200)
+- [x] Update Home.tsx with new CDN video URLs
+- [x] Verify all videos compile and render correctly
 - [ ] Save checkpoint
