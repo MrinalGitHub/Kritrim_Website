@@ -283,4 +283,16 @@
 - [x] Upload video to CDN via Forge storage API
 - [x] Wire up video and modal in Home.tsx
 - [x] Test all 5 cards
-- [ ] Save checkpoint
+- [x] Save checkpoint
+
+## Phase 23 - ClawBot Video Redesign (Dynamic + NVIDIA GTC Reference)
+- [x] Watch NVIDIA GTC keynote segment (1:46:02-1:58:00) and extract key messaging
+- [x] Research NVIDIA GTC 2026 keynote for latest AI agent vision
+- [x] Generate dynamic AI agent graphics (ClawBots working with files, apps, humans)
+- [x] Redesign video slides with rich visuals, no white space
+- [x] Rewrite script incorporating Jensen Huang's vision and NVIDIA references
+- [x] Generate faster, more energetic narration
+- [x] Assemble dynamic video with graphics and narration
+- [x] Overlay KriTrim-ai logo on video
+- [x] Upload to storage and update website
+- [x] Save checkpoint

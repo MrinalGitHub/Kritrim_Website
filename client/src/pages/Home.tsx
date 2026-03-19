@@ -70,7 +70,7 @@ const cardVideos: Record<number, string> = {
   2: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/accelerate-v6-phone.mp4",
   3: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/vision-v6-phone.mp4",
   4: "https://pcqkgvxfivdmroyxczeh.supabase.co/storage/v1/object/public/kritrim-resources/videos/automate-v6-phone.mp4",
-  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/videos/clawbot-v3-logo.mp4"
+  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/clawbot-v7-trimmed_b05e0e31.mp4"
 };
 
 const whatsappSvg = (
