@@ -296,3 +296,13 @@
 - [x] Overlay KriTrim-ai logo on video
 - [x] Upload to storage and update website
 - [x] Save checkpoint
+
+## Phase 24 - ClawBot Video Quality Fixes (User-Reported Issues)
+- [x] FIX: Fullscreen mode not working on video players — controlsList="nodownload" only (no nofullscreen)
+- [x] FIX: Voice-slide sync — used Whisper transcription timestamps for precise paragraph-level sync
+- [x] FIX: AI graphics have non-transparent backgrounds — regenerated 5 graphics with transparent PNGs
+- [x] FIX: Font and design quality — switched to Inter font family, refined color palette and layout
+- [x] Rebuild ClawBot video with all fixes applied (v8)
+- [x] Verify all 5 tile videos play correctly with fullscreen
+- [x] Upload and update website (CDN: clawbot-v8-final_c64af2f9.mp4)
+- [ ] Save checkpoint
