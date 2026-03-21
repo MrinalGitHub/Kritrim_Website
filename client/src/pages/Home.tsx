@@ -218,15 +218,6 @@ export default function Home() {
                 RESOURCES
               </Link>
             </nav>
-            {isAuthenticated ? (
-              <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={handleLogout}>
-                LOGOUT
-              </button>
-            ) : (
-              <Link href="/login" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-                LOGIN
-              </Link>
-            )}
           </div>
         </div>
       </header>

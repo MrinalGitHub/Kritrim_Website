@@ -419,3 +419,10 @@
 ## Phase 33 - Restore Original Hero Description
 - [x] Restore original hero description text (remove the rewritten empathetic version)
 - [x] Save checkpoint
+
+## Phase 34 - Move Login/Logout to Resources Page Only
+- [x] Remove Login/Logout from homepage header
+- [x] Keep Login/Logout only on Resources page
+- [x] Preserve hardcoded admin credentials (admin / P@gguKunju1)
+- [x] Test login flow on Resources page
+- [x] Save checkpoint

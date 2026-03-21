@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { LOGO_URL } from "@/lib/logo";
+import { useAuth } from "@/_core/hooks/useAuth";
 import {
   FileText,
   BookOpen,
@@ -50,6 +51,26 @@ const contentTypeLabels: Record<string, string> = {
 };
 
 export default function Resources() {
+  const { isAuthenticated: oauthAuth, logout: oauthLogout } = useAuth();
+  const [, setLocation] = useLocation();
+
+  // Simple login state from sessionStorage (non-OAuth)
+  const [simpleAuth, setSimpleAuth] = useState(() => {
+    return !!sessionStorage.getItem("kritrim_admin_token");
+  });
+
+  const isAuthenticated = oauthAuth || simpleAuth;
+
+  const handleLogout = () => {
+    if (simpleAuth) {
+      sessionStorage.removeItem("kritrim_admin_token");
+      sessionStorage.removeItem("kritrim_user");
+      setSimpleAuth(false);
+    } else {
+      oauthLogout();
+    }
+  };
+
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -95,13 +116,22 @@ export default function Resources() {
               <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
               <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
             </Link>
-            <nav className="flex gap-6 sm:gap-12">
+            <nav className="flex gap-6 sm:gap-12 items-center">
               <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
                 ABOUT US
               </Link>
               <Link href="/resources" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600 border-b-2 border-gray-900 pb-1">
                 RESOURCES
               </Link>
+              {isAuthenticated ? (
+                <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={handleLogout}>
+                  LOGOUT
+                </button>
+              ) : (
+                <Link href="/login" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
+                  LOGIN
+                </Link>
+              )}
             </nav>
           </div>
         </div>
