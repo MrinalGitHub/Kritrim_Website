@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useState, useRef, useCallback, useEffect } from "react";
+import { X, Maximize, Minimize, Download, Phone } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -11,6 +11,7 @@ import { LOGO_URL, LOGO_URL_TRANSPARENT } from "@/lib/logo";
  * - Bold, large typography for hierarchy
  * - Minimal color accents (only when necessary)
  * - Fully responsive across mobile, tablet, desktop
+ * - Empathetic, suggestive tone throughout — no accusatory language
  */
 
 interface Card {
@@ -27,7 +28,7 @@ const cards: Card[] = [
     id: 1,
     label: "CONSULT",
     title: "AI Strategy & Consulting",
-    description: "Strategic AI roadmap and consulting to identify high-ROI use cases and accelerate your digital transformation journey.",
+    description: "A thoughtful companion on your journey from exploring AI possibilities to a clear, confident action plan.",
     backgroundColor: "bg-yellow-100",
     textColor: "text-gray-900",
   },
@@ -35,7 +36,7 @@ const cards: Card[] = [
     id: 2,
     label: "ACCELERATE",
     title: "Sovereign AI & LCNC Accelerators",
-    description: "Deploy enterprise-grade AI within your infrastructure with complete data sovereignty and pre-built accelerators for rapid development.",
+    description: "Build AI capabilities that remain firmly within your control — with data sovereignty, compliance, and team independence.",
     backgroundColor: "bg-blue-200",
     textColor: "text-gray-900",
   },
@@ -43,7 +44,7 @@ const cards: Card[] = [
     id: 3,
     label: "VISION",
     title: "AI-Powered Visual Inspection",
-    description: "Transform manufacturing quality control with computer vision and deep learning for real-time defect detection.",
+    description: "Give your quality team a tireless assistant that catches the subtle defects even experienced eyes might miss.",
     backgroundColor: "bg-red-200",
     textColor: "text-gray-900",
   },
@@ -51,7 +52,7 @@ const cards: Card[] = [
     id: 4,
     label: "AUTOMATE",
     title: "Agentic Process Automation",
-    description: "Intelligent AI agents that handle complex, multi-step business processes with minimal human intervention and maximum accuracy.",
+    description: "Digital colleagues that handle the repetitive work reliably, so your talented team can focus on what truly matters.",
     backgroundColor: "bg-emerald-100",
     textColor: "text-gray-900",
   },
@@ -59,22 +60,44 @@ const cards: Card[] = [
     id: 5,
     label: "AI-CLAWBOT",
     title: "ClawBot Strategy & Development",
-    description: "Deploy autonomous AI agents on your own infrastructure — self-hosted, privacy-first, multi-channel ClawBot systems that work 24/7 while you sleep.",
+    description: "Your first autonomous AI team member — a digital employee that works alongside your people, 24/7.",
     backgroundColor: "bg-purple-100",
     textColor: "text-gray-900",
   },
 ];
 
 const cardVideos: Record<number, string> = {
-  1: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-consult-final_02fe1d61.mp4",
-  2: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-accelerate-final_13ff6e65.mp4",
-  3: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-vision-final_6e775ca7.mp4",
-  4: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-automate-final_6bd6840a.mp4",
-  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-clawbot-final_f1c76c03.mp4"
+  1: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-consult-v13_cfeccc4a.mp4",
+  2: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-accelerate-v13_d15609c5.mp4",
+  3: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-vision-v13_9b21798b.mp4",
+  4: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-automate-v13_8924babb.mp4",
+  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/pro-clawbot-v13_db9e8b8e.mp4"
+};
+
+const cardFactsheets: Record<number, string> = {
+  1: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/kritrim-factsheet-consult_ceba64b3.pdf",
+  2: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/kritrim-factsheet-accelerate_a1e59187.pdf",
+  3: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/kritrim-factsheet-vision_f3c32896.pdf",
+  4: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/kritrim-factsheet-automate_14cf78fa.pdf",
+  5: "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/kritrim-factsheet-clawbot_ce13f0c6.pdf",
+};
+
+const cardFactsheetNames: Record<number, string> = {
+  1: "Kritrim-ai-Consult-Factsheet.pdf",
+  2: "Kritrim-ai-Accelerate-Factsheet.pdf",
+  3: "Kritrim-ai-Vision-Factsheet.pdf",
+  4: "Kritrim-ai-Automate-Factsheet.pdf",
+  5: "Kritrim-ai-ClawBot-Factsheet.pdf",
 };
 
 const whatsappSvg = (
   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+);
+
+const whatsappSmallSvg = (
+  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
   </svg>
 );
@@ -102,6 +125,46 @@ export default function Home() {
   };
 
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Listen for fullscreen changes
+  useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    document.addEventListener('webkitfullscreenchange', handleFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      document.removeEventListener('webkitfullscreenchange', handleFsChange);
+    };
+  }, []);
+
+  const handleFullscreen = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    
+    if (!document.fullscreenElement) {
+      // Try container first, then video element
+      const requestFs = el.requestFullscreen || (el as any).webkitRequestFullscreen || (el as any).mozRequestFullScreen || (el as any).msRequestFullscreen;
+      if (requestFs) {
+        requestFs.call(el).catch(() => {
+          // Fallback: try video element directly
+          const video = videoRef.current;
+          if (video) {
+            const vReq = (video as any).webkitEnterFullscreen || video.requestFullscreen;
+            if (vReq) vReq.call(video);
+          }
+        });
+      }
+    } else {
+      const exitFs = document.exitFullscreen || (document as any).webkitExitFullscreen || (document as any).mozCancelFullScreen || (document as any).msExitFullscreen;
+      if (exitFs) exitFs.call(document);
+    }
+  }, []);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -205,7 +268,7 @@ export default function Home() {
                 </div>
 
                 <p className="text-sm text-gray-700 leading-relaxed max-w-md">
-                  Kritrim.ai rationalises your AI effort for best productive use of experimentation currency.
+                  Kritrim-ai walks alongside MSMEs, Research Labs, and Startups — helping you navigate the AI landscape with clarity and confidence, at a pace that feels right for your business.
                 </p>
               </div>
             </div>
@@ -258,10 +321,10 @@ export default function Home() {
             <div className="bg-white p-6 sm:p-8 lg:p-12 md:border-r border-gray-300 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
-                  GET STARTED
+                  LET'S EXPLORE TOGETHER
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-8 sm:mb-12 text-gray-900 leading-tight">
-                  START YOUR DISCUSSION FOR AI OPTIMISATION.
+                  Share your goals — we'd love to listen.
                 </h2>
               </div>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -296,7 +359,7 @@ export default function Home() {
                 </div>
                 <div className="border-b-2 border-gray-300 pb-2">
                   <textarea
-                    placeholder="Requirement Brief *"
+                    placeholder="Tell us about your goals *"
                     value={formData.requirementBrief}
                     onChange={(e) => setFormData({ ...formData, requirementBrief: e.target.value })}
                     required
@@ -307,7 +370,7 @@ export default function Home() {
                 <button
                   type="submit"
                   disabled={submitMutation.isPending}
-                  className="w-full py-4 bg-gray-900 text-white font-bold tracking-wide hover:bg-gray-800 transition-colors disabled:opacity-50"
+                  className="w-full py-4 bg-gray-900 text-white font-bold tracking-wide hover:bg-gray-800 transition-colors"
                 >
                   {submitMutation.isPending ? "SUBMITTING..." : "SUBMIT"}
                 </button>
@@ -405,12 +468,14 @@ export default function Home() {
                     {cards[expandedCard - 1].title}
                   </h2>
 
-                  {/* Service Video */}
-                  <div className="rounded-lg overflow-hidden aspect-video mb-8 sm:mb-12 bg-gray-100">
+                  {/* Service Video with Custom Fullscreen */}
+                  <div ref={containerRef} className="rounded-lg overflow-hidden aspect-video mb-4 sm:mb-6 bg-gray-100 relative group" id="video-container">
                     <video
                       key={expandedCard}
+                      ref={videoRef}
                       controls
                       controlsList="nodownload"
+                      disablePictureInPicture={false}
                       playsInline
                       className="w-full h-full object-contain bg-white"
                       style={{ minHeight: '300px' }}
@@ -419,75 +484,65 @@ export default function Home() {
                       <source src={cardVideos[expandedCard]} type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
+                    {/* Custom Fullscreen Button */}
+                    <button
+                      onClick={handleFullscreen}
+                      className="absolute top-3 right-3 z-20 bg-black/70 hover:bg-black/90 text-white p-2 rounded-lg transition-all shadow-lg"
+                      title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                    >
+                      {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+                    </button>
+                  </div>
+
+                  {/* Factsheet Download Button */}
+                  <div className="mb-8 sm:mb-12">
+                    <a
+                      href={cardFactsheets[expandedCard]}
+                      download={cardFactsheetNames[expandedCard]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-semibold rounded-lg transition-colors border border-gray-300"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download Factsheet (PDF)</span>
+                    </a>
                   </div>
 
                   {/* CARD 1: CONSULT */}
                   {expandedCard === 1 && (
                     <div className="space-y-6 sm:space-y-8">
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Purpose of the Accelerator</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How We Walk Alongside You</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          Kritrim serves as your trusted strategic advisor on the journey to successful AI adoption and digital transformation. Our comprehensive consulting framework creates a clear, actionable AI landscape and roadmap for your enterprise, aligned with your business objectives and organizational capabilities.
+                          At Kritrim-ai, we understand that stepping into AI can feel like navigating a vast landscape of possibilities. We come in not as consultants who hand you a generic playbook, but as a dedicated partner who sits with your team, learns your business, and co-creates a roadmap that fits your reality. Our pizza-size technical team blends seamlessly with your domain expertise.
                         </p>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Business Problem It Solves</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Where MSMEs Often Find Themselves</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">If any of these resonate, you are not alone — and you are already thinking in the right direction:</p>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li>Lack of clarity on where to start with AI initiatives</li>
-                          <li>Difficulty identifying high-ROI AI use cases</li>
-                          <li>Uncertainty about technical feasibility and resource requirements</li>
-                          <li>Misalignment between business goals and AI strategy</li>
-                          <li>Risk of investing in AI projects without clear outcomes</li>
+                          <li><strong>Exploring among many choices</strong> — The AI landscape is rich with options, and finding the right fit takes time</li>
+                          <li><strong>Being thoughtful with budgets</strong> — You want to be sure your AI spend delivers tangible returns</li>
+                          <li><strong>Working with a lean team</strong> — Specialised AI guidance can complement your team's strengths beautifully</li>
+                          <li><strong>Seeking confidence before committing</strong> — You want to move forward with clarity</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Possible Benefits</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">What You Receive</h3>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Strategic Clarity:</strong> Detailed AI roadmap with phased implementation plan</li>
-                          <li><strong>Risk Mitigation:</strong> Comprehensive feasibility assessment before major investments</li>
-                          <li><strong>Stakeholder Alignment:</strong> C-level to technical team buy-in on AI strategy</li>
-                          <li><strong>ROI Focus:</strong> Prioritized use cases with clear business value</li>
-                          <li><strong>Faster Time-to-Value:</strong> Seamless transition from strategy to execution</li>
+                          <li><strong>Current State Assessment:</strong> A clear picture of your IT landscape, data readiness, and team capabilities</li>
+                          <li><strong>Use Case Portfolio:</strong> AI opportunities ranked by impact and effort, tailored to your business</li>
+                          <li><strong>Technical Architecture:</strong> A recommended approach that fits your scale and budget</li>
+                          <li><strong>Implementation Roadmap:</strong> Step-by-step plan with realistic timelines and milestones</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How It Accelerates IP Creation & Revenue Streams</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-4">
-                          Through our intensive 4-6 week engagement, we identify proprietary AI opportunities unique to your business that can become competitive differentiators. We help you:
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How We Work Together</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                          <strong>Duration:</strong> A focused 4–6 week engagement<br/>
+                          <strong>Your Team + Ours:</strong> A pizza-size squad of 2–3 AI specialists paired with your domain lead<br/>
+                          <strong>Investment:</strong> Thoughtfully priced for MSME realities — a fraction of traditional consulting
                         </p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li>Discover AI applications that create new product/service offerings</li>
-                          <li>Identify automation opportunities that reduce costs and improve margins</li>
-                          <li>Build internal AI capabilities that become organizational assets</li>
-                          <li>Create data-driven decision frameworks that compound value over time</li>
-                          <li>Establish governance structures that enable rapid, compliant innovation</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Engagement Model</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">
-                          <strong>Duration:</strong> 4-6 weeks intensive deep-dive
-                        </p>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Deliverables:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li>Current state assessment (IT landscape, data maturity, organizational readiness)</li>
-                          <li>Prioritized use case portfolio with ROI projections</li>
-                          <li>Technical architecture recommendations</li>
-                          <li>Phased implementation roadmap</li>
-                          <li>Resource requirements and risk mitigation strategies</li>
-                        </ul>
-                      </div>
-                      {/* CTA */}
-                      <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
-                        <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27m%20interested%20in%20your%20AI%20Strategy%20%26%20Consulting%20services.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
-                        >
-                          {whatsappSvg}
-                          <span>Get Your Free AI Assessment</span>
-                        </a>
                       </div>
                     </div>
                   )}
@@ -496,78 +551,37 @@ export default function Home() {
                   {expandedCard === 2 && (
                     <div className="space-y-6 sm:space-y-8">
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Purpose of the Accelerator</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Why Sovereign AI Matters for Your Business</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          Kritrim's Sovereign AI solutions provide robust security, complete data sovereignty, and regulatory compliance while our LCNC accelerators dramatically reduce development time for AI-powered applications. We deploy enterprise-grade AI entirely within your infrastructure, ensuring sensitive data never leaves your control.
+                          In a world where data regulations are evolving rapidly and customer trust is paramount, having AI solutions that respect your data boundaries is a competitive advantage. We help MSMEs build AI capabilities that keep sensitive data within your chosen infrastructure. Our pizza-size team works alongside yours to set up accelerators your team can own and evolve independently.
                         </p>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Business Problem It Solves</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Where MSMEs Often Find Themselves</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">These are common crossroads — and navigating them thoughtfully is a sign of maturity:</p>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Data Privacy Concerns:</strong> Stringent regulations (GDPR, CCPA, HIPAA) limiting cloud AI adoption</li>
-                          <li><strong>Security Requirements:</strong> Need for on-premise or private cloud AI deployment</li>
-                          <li><strong>Development Speed:</strong> Long timelines for building AI features from scratch</li>
-                          <li><strong>Technical Complexity:</strong> Shortage of AI expertise for custom development</li>
-                          <li><strong>Compliance Risk:</strong> Potential violations from using third-party AI services with sensitive data</li>
+                          <li><strong>Weighing data privacy considerations</strong> — You want to leverage AI but are mindful about where your data travels</li>
+                          <li><strong>Exploring low-code options</strong> — Your team is capable and curious, seeking tools that amplify their abilities</li>
+                          <li><strong>Considering compliance requirements</strong> — GDPR, DPDPA, or industry standards are part of your landscape</li>
+                          <li><strong>Seeking independence from vendor lock-in</strong> — You value the freedom to choose and adapt</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Possible Benefits</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">What You Receive</h3>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Complete Data Control:</strong> AI models run entirely within your infrastructure</li>
-                          <li><strong>Regulatory Compliance:</strong> Full adherence to GDPR, CCPA, HIPAA, and regional laws</li>
-                          <li><strong>Faster Development:</strong> Pre-built AI components reduce time-to-market by 60-70%</li>
-                          <li><strong>Cost Efficiency:</strong> Reusable accelerators lower development costs significantly</li>
-                          <li><strong>Transparency:</strong> Open-source based solutions that are fully auditable</li>
-                          <li><strong>Customization:</strong> Fine-tuned models optimized for your specific domain</li>
+                          <li><strong>Sovereign AI Setup:</strong> AI models deployed within your infrastructure — your data never leaves your control</li>
+                          <li><strong>Low-Code/No-Code Platform:</strong> Pre-configured tools for building AI workflows without complex code</li>
+                          <li><strong>Compliance Framework:</strong> Practical guide ensuring regulatory requirements are met from day one</li>
+                          <li><strong>Knowledge Transfer:</strong> Hands-on training so your team can manage and extend independently</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How It Accelerates IP Creation & Revenue Streams</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>Sovereign AI Component:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Build proprietary AI models trained on your confidential data without privacy concerns</li>
-                          <li>Create competitive moats through domain-specific AI that competitors cannot replicate</li>
-                          <li>Enable new service offerings for privacy-conscious markets (government, healthcare, finance)</li>
-                          <li>Develop internal AI platforms that become strategic organizational assets</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>LCNC Accelerators Component:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li>Rapid prototyping of AI-powered MVPs for new revenue streams</li>
-                          <li>Quick integration of intelligent features (sentiment analysis, predictive modeling, NLP) into existing products</li>
-                          <li>Empower citizen developers to build AI applications, multiplying innovation capacity</li>
-                          <li>Reduce dependency on scarce AI talent, lowering operational costs</li>
-                          <li>Create reusable AI components that compound value across multiple projects</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Key Capabilities</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Sovereign AI:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Secure document intelligence and extraction</li>
-                          <li>Private internal chatbots and knowledge management</li>
-                          <li>Compliant agentic workflows</li>
-                          <li>Automated decision support systems</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>LCNC Accelerators:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed text-sm sm:text-base">
-                          <li>Pre-built AI components for Pega, OutSystems, Mendix, Camunda</li>
-                          <li>Sentiment analysis, anomaly detection, recommendation engines</li>
-                          <li>Natural language understanding and intelligent document processing</li>
-                          <li>Professional model fine-tuning services</li>
-                        </ul>
-                      </div>
-                      {/* CTA */}
-                      <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
-                        <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20Sovereign%20AI%20%26%20LCNC%20Accelerators.%20I%27m%20interested%20in%20getting%20a%20free%20AI%20assessment%20for%20my%20organization."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
-                        >
-                          {whatsappSvg}
-                          <span>Get Your Free AI Assessment</span>
-                        </a>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How We Work Together</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                          <strong>Duration:</strong> A focused 6–8 week engagement<br/>
+                          <strong>Your Team + Ours:</strong> A pizza-size squad of 2–3 AI engineers paired with your IT and domain leads<br/>
+                          <strong>Investment:</strong> Phased delivery so you see value at every milestone
+                        </p>
                       </div>
                     </div>
                   )}
@@ -576,82 +590,37 @@ export default function Home() {
                   {expandedCard === 3 && (
                     <div className="space-y-6 sm:space-y-8">
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Purpose of the Accelerator</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Why Vision AI Complements Your Quality Teams</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          Kritrim transforms manufacturing quality control by integrating cutting-edge computer vision and deep learning directly into production lines. Our intelligent platform automates defect detection in real-time with exceptional accuracy, seamlessly integrating with existing Manufacturing Execution Systems (MES).
+                          Your quality inspectors are skilled professionals who take pride in their work. Vision AI gives them a tireless assistant that catches subtle defects even the most experienced eyes might miss after hours on the line. Our pizza-size team works with your quality leads to train models on your specific products, defect types, and standards.
                         </p>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Business Problem It Solves</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Where MSMEs Often Find Themselves</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">If these sound familiar, you are in good company — and there are practical paths forward:</p>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Manual Inspection Bottlenecks:</strong> Slow, labor-intensive quality control processes</li>
-                          <li><strong>Inconsistent Quality:</strong> Human error and fatigue leading to missed defects</li>
-                          <li><strong>High Scrap Rates:</strong> Late detection of defects causing material waste</li>
-                          <li><strong>Warranty Claims:</strong> Defective products reaching customers</li>
-                          <li><strong>Production Downtime:</strong> Delays from manual inspection processes</li>
-                          <li><strong>Limited Traceability:</strong> Difficulty tracking defect patterns and root causes</li>
+                          <li><strong>Balancing speed with thoroughness</strong> — Your team does their best to inspect every piece while keeping up with volume</li>
+                          <li><strong>Managing consistency across shifts</strong> — Maintaining uniform inspection across different shifts is an ongoing effort</li>
+                          <li><strong>Documenting for compliance</strong> — Automating quality records would free your team for higher-value judgement calls</li>
+                          <li><strong>Exploring predictive approaches</strong> — Catching defects earlier could save significant rework costs</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Possible Benefits</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">What You Receive</h3>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Dramatic Time Savings:</strong> 70-90% reduction in manual inspection time</li>
-                          <li><strong>Superior Accuracy:</strong> 95%+ defect detection rate (vs. 80-85% human accuracy)</li>
-                          <li><strong>Cost Reduction:</strong> Lower scrap rates, reduced warranty claims, decreased labor costs</li>
-                          <li><strong>Real-Time Quality:</strong> Immediate corrective actions prevent defect propagation</li>
-                          <li><strong>Enhanced Reputation:</strong> Consistent product quality strengthens brand value</li>
-                          <li><strong>Continuous Improvement:</strong> Actionable insights through intuitive dashboards</li>
-                          <li><strong>Scalability:</strong> Easily replicate across multiple production lines and facilities</li>
+                          <li><strong>Custom Vision Model:</strong> AI trained on your products and quality standards — not a generic solution</li>
+                          <li><strong>Edge Deployment:</strong> Models that run on-site with real-time results — no cloud dependency</li>
+                          <li><strong>Quality Dashboard:</strong> Visual interface showing inspection results, trends, and insights</li>
+                          <li><strong>Team Training:</strong> Hands-on sessions so your quality team can manage and retrain models</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How It Accelerates IP Creation & Revenue Streams</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>Internal IP Development:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Build proprietary defect detection models trained on your unique products</li>
-                          <li>Create competitive advantage through superior quality control capabilities</li>
-                          <li>Develop domain expertise in vision AI that becomes organizational knowledge</li>
-                          <li>Generate valuable datasets that improve models over time (data moat)</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>New Revenue Opportunities:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Quality-as-a-Service:</strong> Offer premium quality tiers with vision-verified products</li>
-                          <li><strong>Reduced Costs = Better Margins:</strong> Lower scrap and rework costs directly improve profitability</li>
-                          <li><strong>Faster Time-to-Market:</strong> Accelerated inspection enables higher production throughput</li>
-                          <li><strong>New Market Entry:</strong> Meet stringent quality requirements for premium markets</li>
-                          <li><strong>Licensing Potential:</strong> Proprietary inspection models can be licensed to partners/suppliers</li>
-                          <li><strong>Consulting Revenue:</strong> Internal expertise can become external consulting services</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Technical Capabilities</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Defect Detection Range:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Microscopic cracks and surface imperfections</li>
-                          <li>Incorrect assembly sequences</li>
-                          <li>Packaging errors and label defects</li>
-                          <li>Dimensional variations</li>
-                          <li>Color and texture anomalies</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Integration:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed text-sm sm:text-base">
-                          <li>Seamless MES integration</li>
-                          <li>Real-time production line deployment</li>
-                          <li>Intuitive dashboard for immediate action</li>
-                          <li>Comprehensive quality analytics and reporting</li>
-                        </ul>
-                      </div>
-                      {/* CTA */}
-                      <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
-                        <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%20want%20to%20discuss%20AI-Powered%20Visual%20Inspection%20for%20my%20manufacturing%20operations.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
-                        >
-                          {whatsappSvg}
-                          <span>Get Your Free AI Assessment</span>
-                        </a>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How We Work Together</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                          <strong>Duration:</strong> A focused 8–12 week engagement<br/>
+                          <strong>Your Team + Ours:</strong> A pizza-size squad of 2–3 vision AI specialists paired with your quality leads<br/>
+                          <strong>Investment:</strong> Starting with a focused pilot on one product line, with clear metrics to justify expansion
+                        </p>
                       </div>
                     </div>
                   )}
@@ -660,87 +629,37 @@ export default function Home() {
                   {expandedCard === 4 && (
                     <div className="space-y-6 sm:space-y-8">
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Purpose of the Accelerator</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Why AI Agents Are a Natural Next Step</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          Kritrim's intelligent AI agents represent the next generation of business process automation, designed to handle complex, multi-step business processes with minimal human intervention while maintaining high accuracy and reliability. These sophisticated agents drive significant operational efficiencies, reduce processing times, lower operational costs, and free up your valuable team members to focus on strategic, high-value work that requires human creativity and judgment.
+                          Your team is resourceful and hardworking. But when skilled people spend hours on data entry, document processing, or routine follow-ups, that is talent being underutilised. AI agents are not about replacing your team — they are about giving them digital colleagues that handle the repetitive work reliably, around the clock. Our pizza-size team integrates these agents into your existing workflows naturally.
                         </p>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Business Problem It Solves</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Where MSMEs Often Find Themselves</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">If these resonate, you are already thinking about the right solutions:</p>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Manual Process Overload:</strong> Repetitive, time-consuming tasks draining team productivity</li>
-                          <li><strong>Human Error in Complex Workflows:</strong> Multi-step processes prone to mistakes and inconsistencies</li>
-                          <li><strong>Operational Bottlenecks:</strong> Slow processing times delaying business outcomes</li>
-                          <li><strong>Scaling Limitations:</strong> Inability to handle increasing workloads without proportional headcount</li>
-                          <li><strong>Cross-System Fragmentation:</strong> Data silos and disconnected workflows across enterprise systems</li>
-                          <li><strong>Exception Handling Gaps:</strong> Lack of intelligent routing and escalation for edge cases</li>
+                          <li><strong>Talented people on routine tasks</strong> — Valuable expertise, but a significant portion of the day goes to systematic work</li>
+                          <li><strong>Growing volume, steady headcount</strong> — Looking for ways to scale without proportionally increasing team size</li>
+                          <li><strong>Consistency across processes</strong> — Every invoice, query, and report handled with the same care, every time</li>
+                          <li><strong>Exploring intelligent automation</strong> — Curious about what AI agents could do for your specific operations</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Possible Benefits</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">What You Receive</h3>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Dramatic Efficiency Gains:</strong> Automate end-to-end processes that previously required multiple human touchpoints</li>
-                          <li><strong>Reduced Processing Times:</strong> Tasks completed in minutes instead of hours or days</li>
-                          <li><strong>Lower Operational Costs:</strong> Significant reduction in manual labor for routine processes</li>
-                          <li><strong>Higher Accuracy:</strong> Consistent, error-free execution of complex business rules</li>
-                          <li><strong>24/7 Operations:</strong> AI agents work continuously without fatigue or downtime</li>
-                          <li><strong>Intelligent Escalation:</strong> Adaptive exception handling ensures edge cases are routed correctly</li>
-                          <li><strong>Scalability:</strong> Handle 10x workload increases without proportional resource growth</li>
+                          <li><strong>Process Assessment:</strong> Identifying where AI agents add the most value with the least disruption</li>
+                          <li><strong>Custom AI Agents:</strong> Purpose-built digital workers trained on your processes and business rules</li>
+                          <li><strong>Workflow Integration:</strong> Seamless connection with your existing tools — ERP, CRM, email</li>
+                          <li><strong>Team Enablement:</strong> Training to manage, adjust, and expand automation as needs evolve</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How It Accelerates IP Creation & Revenue Streams</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>Proprietary Agent Development:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Build custom AI agents trained on your unique business processes and domain expertise</li>
-                          <li>Create industry-specific "agent families" that become competitive differentiators</li>
-                          <li>Develop reusable automation patterns that compound value across departments</li>
-                          <li>Generate proprietary workflow intelligence that competitors cannot replicate</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>New Revenue Opportunities:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Automation-as-a-Service:</strong> Package proven agent workflows for industry peers</li>
-                          <li><strong>Operational Excellence:</strong> Freed-up teams can focus on revenue-generating innovation</li>
-                          <li><strong>Faster Service Delivery:</strong> Accelerated processing enables premium service tiers</li>
-                          <li><strong>Data-Driven Insights:</strong> Agent activity generates valuable operational intelligence</li>
-                          <li><strong>Partner Ecosystem:</strong> License domain-specific agents to supply chain partners</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Key Capabilities</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Core Agent Functions:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>End-to-end document processing and classification</li>
-                          <li>Complex customer service workflows spanning multiple systems</li>
-                          <li>Cross-system data reconciliation and validation</li>
-                          <li>Intelligent routing and escalation</li>
-                          <li>Adaptive exception handling</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Industry Focus:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed text-sm sm:text-base">
-                          <li>BFSI: Claims processing, compliance workflows, KYC automation</li>
-                          <li>Healthcare: Patient intake, billing reconciliation, regulatory reporting</li>
-                          <li>Manufacturing: Supply chain orchestration, quality documentation, vendor management</li>
-                          <li>Retail: Order fulfillment, returns processing, inventory reconciliation</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Engagement Approach</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How We Work Together</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          We take a collaborative approach, partnering closely with our clients to co-build transformative solutions. Starting with flexible, industry-agnostic prototypes that can be rapidly customized and tailored to specific vertical markets and unique business requirements. Our strategic vision is to develop and deploy specialized "agent families" for key industries, delivering pre-trained, domain-specific expertise and industry best practices out of the box, dramatically reducing time-to-value.
+                          <strong>Duration:</strong> A focused 6–10 week engagement<br/>
+                          <strong>Your Team + Ours:</strong> A pizza-size squad of 2–3 automation specialists paired with your operations leads<br/>
+                          <strong>Investment:</strong> Starting with 2–3 high-impact processes, with clear ROI metrics to guide expansion
                         </p>
-                      </div>
-                      {/* CTA */}
-                      <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
-                        <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27m%20interested%20in%20your%20Agentic%20Process%20Automation%20solutions.%20I%27d%20like%20to%20get%20a%20free%20AI%20assessment%20for%20my%20business%20processes."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
-                        >
-                          {whatsappSvg}
-                          <span>Get Your Free AI Assessment</span>
-                        </a>
                       </div>
                     </div>
                   )}
@@ -749,92 +668,63 @@ export default function Home() {
                   {expandedCard === 5 && (
                     <div className="space-y-6 sm:space-y-8">
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Purpose of the Accelerator</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Why ClawBot Is Different</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          Kritrim-ai's ClawBot Strategy & Development offering helps MSMEs and enterprises deploy autonomous AI agents on their own infrastructure. Inspired by the open-source ClawBot/OpenClaw movement, we design, build, and deploy self-hosted AI agent systems that operate 24/7 across multiple communication channels — WhatsApp, Slack, Telegram, Discord — executing real tasks autonomously while maintaining complete data sovereignty and privacy.
+                          ClawBot is not a chatbot. It is an autonomous AI agent that understands your business processes, takes initiative, and gets work done — from processing documents to handling customer queries and generating reports. Think of it as a reliable team member who never sleeps, never takes shortcuts, and learns your preferences over time. Our pizza-size team configures ClawBot for your specific workflows.
                         </p>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Business Problem It Solves</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Where MSMEs Often Find Themselves</h3>
+                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">If these sound familiar, ClawBot might be exactly the kind of support your team needs:</p>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Cloud Dependency Trap:</strong> Sensitive business data flowing through third-party AI servers with no control</li>
-                          <li><strong>Reactive AI Limitations:</strong> Current chatbots only respond to questions — they cannot initiate, monitor, or execute autonomously</li>
-                          <li><strong>Fragmented Communication:</strong> AI assistants locked to single platforms, forcing context-switching</li>
-                          <li><strong>Scaling Knowledge Work:</strong> Inability to automate complex, multi-step workflows that require judgment</li>
-                          <li><strong>AI Talent Shortage:</strong> Difficulty building and maintaining autonomous agent infrastructure in-house</li>
-                          <li><strong>Vendor Lock-in:</strong> Dependence on proprietary AI platforms with unpredictable pricing and terms</li>
+                          <li><strong>Wearing many hats</strong> — Your team members juggle multiple roles, and some tasks could be handled by a capable digital colleague</li>
+                          <li><strong>Scaling without scaling costs</strong> — You need more operational capacity but hiring for routine tasks does not make financial sense</li>
+                          <li><strong>Seeking 24/7 responsiveness</strong> — Round-the-clock coverage would strengthen customer relationships</li>
+                          <li><strong>Building for the agentic future</strong> — Jensen Huang at GTC 2026 spoke of 10 million digital workers — and you want that advantage</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Possible Benefits</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">What You Receive</h3>
                         <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Complete Data Sovereignty:</strong> Every conversation, file, and workflow stays on infrastructure you own — no corporate servers mining your interactions</li>
-                          <li><strong>Genuine Task Execution:</strong> Unlike chatbots that merely suggest actions, ClawBot directly executes — shell commands, code, browser control, file management, and system orchestration</li>
-                          <li><strong>Unified Multi-Channel Presence:</strong> Communicate through WhatsApp during commutes, Telegram at your desk, Slack at work — with seamless conversation continuity</li>
-                          <li><strong>24/7 Autonomous Operations:</strong> AI agents that work while you sleep — monitoring, processing, and executing without human prompting</li>
-                          <li><strong>Model-Agnostic Freedom:</strong> Choose your AI backbone — Claude, GPT-4, or completely free local models via Ollama — switch providers without reconfiguring</li>
-                          <li><strong>Extensible Skills Ecosystem:</strong> Access 565+ community-developed skills or build custom integrations for your unique requirements</li>
-                          <li><strong>Defense-Grade Security:</strong> Sandboxed execution, granular permissions, and user-defined trust boundaries — open-source and fully auditable</li>
+                          <li><strong>Custom ClawBot Instance:</strong> Configured for your specific business processes and workflows</li>
+                          <li><strong>Multi-Channel Integration:</strong> Works across email, WhatsApp, CRM — wherever your work happens</li>
+                          <li><strong>Autonomous Task Execution:</strong> Not just suggestions — ClawBot takes action and reports back</li>
+                          <li><strong>Human Oversight Dashboard:</strong> Full transparency with easy controls for your team to guide when needed</li>
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How It Accelerates IP Creation & Revenue Streams</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>Autonomous Agent Development:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Build proprietary ClawBot agents trained on your unique business processes and domain expertise</li>
-                          <li>Create custom skill libraries that become competitive differentiators in your industry</li>
-                          <li>Develop multi-agent orchestration systems where specialized agents collaborate on complex workflows</li>
-                          <li>Generate proprietary workflow intelligence that compounds value over time</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3"><strong>New Revenue Opportunities:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-2 leading-relaxed text-sm sm:text-base">
-                          <li><strong>Agent-as-a-Service:</strong> Package proven ClawBot configurations for industry peers and partners</li>
-                          <li><strong>Operational Excellence:</strong> Freed-up teams focus on revenue-generating innovation while agents handle routine execution</li>
-                          <li><strong>Faster Engineering Cycles:</strong> Engineers start their day with code already written, tested, and security-scanned by AI agents</li>
-                          <li><strong>Privacy-Premium Markets:</strong> Serve government, healthcare, and finance clients who demand on-premise AI</li>
-                          <li><strong>Consulting Revenue:</strong> Internal ClawBot expertise becomes external consulting and implementation services</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Key Capabilities</h3>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Core ClawBot Functions:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed mb-4 text-sm sm:text-base">
-                          <li>Autonomous code generation, testing, and deployment (Crab Agents)</li>
-                          <li>Multi-channel communication orchestration (WhatsApp, Slack, Telegram, Discord, 15+ platforms)</li>
-                          <li>Intelligent inbox management — email categorization, context-aware drafting, and automated responses</li>
-                          <li>DevOps automation — PR reviews, deployments, system monitoring, and troubleshooting</li>
-                          <li>Data analysis — spreadsheet processing, visual reports, and insight extraction</li>
-                          <li>Temporal orchestration — natural language scheduling, conditional reminders, timezone coordination</li>
-                        </ul>
-                        <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-2"><strong>Enterprise Architecture:</strong></p>
-                        <ul className="list-disc list-inside text-gray-700 space-y-1 leading-relaxed text-sm sm:text-base">
-                          <li>Gateway-centric control plane with distributed node system</li>
-                          <li>Docker containerization for secure, isolated deployment</li>
-                          <li>WebSocket-based real-time communication</li>
-                          <li>Markdown-backed persistent memory across sessions</li>
-                          <li>Tailscale integration for secure remote access</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Engagement Approach</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">How We Work Together</h3>
                         <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                          Our ClawBot engagements follow a proven three-phase approach. We begin with a <strong>Discovery Sprint</strong> (2 weeks) to assess your communication workflows, identify high-impact automation opportunities, and design your agent architecture. Next, we execute a <strong>Build & Deploy Phase</strong> (4-6 weeks) where our pizza-size team deploys your self-hosted ClawBot infrastructure, develops custom skills, and integrates with your existing systems. Finally, we provide <strong>Optimization & Scale</strong> support to fine-tune agent performance, expand capabilities, and train your team to manage and extend the system independently. The target operating model: humans design, critique, and decide; AI writes the syntax and stitches systems together.
+                          <strong>Duration:</strong> A focused 4–6 week engagement<br/>
+                          <strong>Your Team + Ours:</strong> A pizza-size squad of 2–3 AI agent specialists paired with your operations team<br/>
+                          <strong>Investment:</strong> Subscription-based pricing — start with one department, expand as you see results
                         </p>
-                      </div>
-                      {/* CTA */}
-                      <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-300">
-                        <a
-                          href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%27m%20interested%20in%20your%20AI-ClawBot%20Strategy%20%26%20Development%20services.%20I%27d%20like%20to%20discuss%20deploying%20autonomous%20AI%20agents%20for%20my%20business."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg w-full sm:w-auto"
-                        >
-                          {whatsappSvg}
-                          <span>Get Your Free ClawBot Assessment</span>
-                        </a>
                       </div>
                     </div>
                   )}
+
+                  {/* PROMINENT CTA SECTION — WhatsApp + Call */}
+                  <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t-2 border-gray-200">
+                    <p className="text-sm font-semibold text-gray-600 mb-4">Ready to explore? Let's have an open conversation — no pressure, no jargon.</p>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href={`https://wa.me/916281145889?text=${encodeURIComponent(`Hello Kritrim-ai, I'm interested in your ${cards[expandedCard - 1].title} offering. I'd like to discuss how it could help my business.`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg"
+                      >
+                        {whatsappSmallSvg}
+                        <span>Chat on WhatsApp</span>
+                      </a>
+                      <a
+                        href="tel:+916281145889"
+                        className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-gray-900 text-white font-bold tracking-wide hover:bg-gray-800 transition-colors rounded-lg"
+                      >
+                        <Phone className="w-5 h-5" />
+                        <span>Call +91 628 114 5889</span>
+                      </a>
+                    </div>
+                  </div>
                 </>
               )}
             </div>

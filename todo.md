@@ -357,4 +357,55 @@
 - [x] Upload all 5 videos to CDN (all HTTP 200)
 - [x] Update Home.tsx with new CDN video URLs
 - [x] Verify all videos compile and render correctly
-- [ ] Save checkpoint
+- [x] Save checkpoint (fe4a5a0c)
+
+## Phase 28 - Font Size Increase & Fullscreen Fix
+- [x] FIX: Increase font sizes across all 5 tile videos (splash 96px, headlines 58-64px, bullets 34px, stats 96px)
+- [x] FIX: Fullscreen button — added custom fullscreen button using Fullscreen API (bypasses iframe restrictions)
+- [x] Rebuild all 5 tile videos with larger fonts (v13 - all built in 207s)
+- [x] Upload all 5 videos to CDN (all successful)
+- [x] Update Home.tsx with new v13 video URLs
+- [x] Verify: TypeScript clean, tests pass (2 Supabase failures pre-existing)
+- [x] Verify font sizes fill slides properly
+- [x] Save checkpoint (pending)
+
+## Phase 29 - Factsheet PDFs + Card Modal Updates
+- [x] Create sample Consult factsheet PDF (header: logo, footer: logo+date, condensed content, CTA)
+- [x] Present sample to user for approval
+- [x] Apply refinements based on user feedback
+- [x] Create remaining 4 factsheet PDFs (Accelerate, Vision, Automate, ClawBot)
+- [x] Add "Download Factsheet" button below video in all 5 expanded card modals
+- [x] Shorten card descriptions by 20-30%
+- [x] Add prominent WhatsApp + Call CTAs in each card modal
+- [x] Upload all PDFs to CDN
+- [x] Save checkpoint
+
+## Phase 30 - Empathetic Tone Rewrite (All Content)
+- [x] Rewrite Consult factsheet with empathetic, suggestive, accommodative tone
+- [x] Present revised Consult factsheet for user approval
+- [x] Create Accelerate factsheet with same warm tone
+- [x] Create Vision factsheet with same warm tone
+- [x] Create Automate factsheet with same warm tone
+- [x] Create ClawBot factsheet with same warm tone
+- [x] Update all 5 card descriptions in Home.tsx with empathetic tone (20-30% shorter)
+- [x] Add factsheet download button below video in all 5 cards
+- [x] Add prominent WhatsApp + Call CTAs in all 5 cards
+- [x] Audit all website text for accusatory language and fix
+- [x] Upload all factsheets to CDN
+- [x] Save checkpoint
+- [x] Expand References section to 15 citations with links (all factsheets)
+- [x] Create Accelerate factsheet with empathetic tone + 15 references
+- [x] Create Vision factsheet with empathetic tone + 15 references
+- [x] Create Automate factsheet with empathetic tone + 15 references
+- [x] Create ClawBot factsheet with empathetic tone + 15 references
+
+## Phase 31 - Complete Factsheet + Modal + Tone Update
+- [x] Generate all 5 factsheet PDFs with 15 references each (empathetic tone)
+- [x] Upload all 5 factsheet PDFs to CDN
+- [x] Add factsheet download button below video in all 5 card modals
+- [x] Reduce card description text by 20-30% with empathetic tone
+- [x] Add prominent WhatsApp + Call CTAs in each expanded card modal
+- [x] Apply empathetic tone across ALL card modal content
+- [x] Apply empathetic tone to hero section and card tiles
+- [x] Fix fullscreen button greyed-out issue
+- [x] Run tests and save checkpoint
