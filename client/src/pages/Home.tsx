@@ -263,8 +263,8 @@ export default function Home() {
               </span>
 
               {/* Description */}
-              <p className="text-sm sm:text-base text-gray-700 leading-relaxed max-w-lg">
-                Kritrim.ai rationalises your AI effort for best productive use of experimentation currency.
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                With 50+ AI PoCs and MVPs delivered, Kritrim.ai helps your teams experiment faster, surface value earlier, and spend their experimentation currency wisely.
               </p>
             </div>
 
