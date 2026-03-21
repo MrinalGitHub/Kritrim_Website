@@ -260,7 +260,7 @@ export default function Home() {
                 {/* Bottom Labels */}
                 <div className="flex flex-col sm:flex-row justify-between items-start gap-2 sm:gap-4 mb-4 sm:mb-8">
                   <span className="text-xs font-bold tracking-widest text-gray-600">
-                    *Average price of PoC/MVP for MSMEs 100+ delivered
+                    *Average price of PoC/MVP for MSMEs
                   </span>
                   <span className="text-xs font-bold tracking-widest text-gray-600">
                     
