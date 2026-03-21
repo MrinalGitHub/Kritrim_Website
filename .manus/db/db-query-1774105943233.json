@@ -1,0 +1,58 @@
+{
+  "query": "SELECT slug, DATE(publishedAt) as published_date FROM resources ORDER BY publishedAt ASC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT slug, DATE(publishedAt) as published_date FROM resources ORDER BY publishedAt ASC;",
+  "rows": [
+    {
+      "slug": "micro-ai-factories-msmes-dont-need-data-centre",
+      "published_date": "2026-03-06"
+    },
+    {
+      "slug": "the-9400-question-what-ai-pilot-actually-costs",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "sovereign-ai-for-the-rest-of-us",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "pharma-distributor-cut-stockouts-34-percent",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "vision-ai-shop-floor-catching-defects",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "automating-invoice-processing-logistics-msme",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "first-ai-pilot-6-weeks-playbook-msme",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "data-readiness-for-ai-less-than-you-think",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "india-isnt-back-office-its-inference-engine",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "stop-calling-it-digital-transformation",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "why-i-left-enterprise-ai-for-msmes",
+      "published_date": "2026-03-21"
+    },
+    {
+      "slug": "evaluate-ai-vendor-not-technical",
+      "published_date": "2026-03-22"
+    }
+  ],
+  "messages": [],
+  "stdout": "slug\tpublished_date\nmicro-ai-factories-msmes-dont-need-data-centre\t2026-03-06\nthe-9400-question-what-ai-pilot-actually-costs\t2026-03-21\nsovereign-ai-for-the-rest-of-us\t2026-03-21\npharma-distributor-cut-stockouts-34-percent\t2026-03-21\nvision-ai-shop-floor-catching-defects\t2026-03-21\nautomating-invoice-processing-logistics-msme\t2026-03-21\nfirst-ai-pilot-6-weeks-playbook-msme\t2026-03-21\ndata-readiness-for-ai-less-than-you-think\t2026-03-21\nindia-isnt-back-office-its-inference-engine\t2026-03-21\nstop-calling-it-digital-transformation\t2026-03-21\nwhy-i-left-enterprise-ai-for-msmes\t2026-03-21\nevaluate-ai-vendor-not-technical\t2026-03-22\n",
+  "stderr": "",
+  "execution_time_ms": 1537
+}

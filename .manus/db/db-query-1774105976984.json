@@ -1,0 +1,58 @@
+{
+  "query": "SELECT title, DATE(publishedAt) as published_date FROM resources ORDER BY publishedAt ASC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT title, DATE(publishedAt) as published_date FROM resources ORDER BY publishedAt ASC;",
+  "rows": [
+    {
+      "title": "Micro AI Factories: Why MSMEs Don't Need a Data Centre to Win at AI",
+      "published_date": "2026-03-06"
+    },
+    {
+      "title": "The $9,400 Question: What an AI Pilot Actually Costs (And What It Shouldn't)",
+      "published_date": "2026-03-08"
+    },
+    {
+      "title": "Sovereign AI for the Rest of Us: Building Intelligence You Actually Own",
+      "published_date": "2026-03-10"
+    },
+    {
+      "title": "How a 12-Person Pharma Distributor Cut Stockouts by 34% with a $7,800 AI Pilot",
+      "published_date": "2026-03-12"
+    },
+    {
+      "title": "Vision AI on the Shop Floor: Catching Defects a QC Team of Three Was Missing",
+      "published_date": "2026-03-14"
+    },
+    {
+      "title": "From 6 Hours to 40 Minutes: Automating Invoice Processing for a Logistics MSME",
+      "published_date": "2026-03-17"
+    },
+    {
+      "title": "Your First AI Pilot in 6 Weeks: A No-Nonsense Playbook for MSME Owners",
+      "published_date": "2026-03-19"
+    },
+    {
+      "title": "How to Evaluate an AI Vendor When You're Not Technical (And Shouldn't Have to Be)",
+      "published_date": "2026-03-22"
+    },
+    {
+      "title": "Data Readiness for AI: What You Actually Need (Spoiler: Less Than You Think)",
+      "published_date": "2026-03-25"
+    },
+    {
+      "title": "India Isn't the World's Back Office Anymore. It's the Inference Engine.",
+      "published_date": "2026-03-28"
+    },
+    {
+      "title": "Stop Calling It 'Digital Transformation.' Call It What It Is: Survival.",
+      "published_date": "2026-04-01"
+    },
+    {
+      "title": "Why I Left Enterprise AI to Build for the Businesses Nobody Talks About",
+      "published_date": "2026-04-04"
+    }
+  ],
+  "messages": [],
+  "stdout": "title\tpublished_date\nMicro AI Factories: Why MSMEs Don't Need a Data Centre to Win at AI\t2026-03-06\nThe $9,400 Question: What an AI Pilot Actually Costs (And What It Shouldn't)\t2026-03-08\nSovereign AI for the Rest of Us: Building Intelligence You Actually Own\t2026-03-10\nHow a 12-Person Pharma Distributor Cut Stockouts by 34% with a $7,800 AI Pilot\t2026-03-12\nVision AI on the Shop Floor: Catching Defects a QC Team of Three Was Missing\t2026-03-14\nFrom 6 Hours to 40 Minutes: Automating Invoice Processing for a Logistics MSME\t2026-03-17\nYour First AI Pilot in 6 Weeks: A No-Nonsense Playbook for MSME Owners\t2026-03-19\nHow to Evaluate an AI Vendor When You're Not Technical (And Shouldn't Have to Be)\t2026-03-22\nData Readiness for AI: What You Actually Need (Spoiler: Less Than You Think)\t2026-03-25\nIndia Isn't the World's Back Office Anymore. It's the Inference Engine.\t2026-03-28\nStop Calling It 'Digital Transformation.' Call It What It Is: Survival.\t2026-04-01\nWhy I Left Enterprise AI to Build for the Businesses Nobody Talks About\t2026-04-04\n",
+  "stderr": "",
+  "execution_time_ms": 1662
+}

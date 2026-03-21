@@ -448,3 +448,7 @@
 - [x] Sample topics inspired by Kritrim-ai themes + LinkedIn post research
 - [x] Test full CRUD flow
 - [x] Save checkpoint
+
+## Phase 36 - Spread Article Dates Across 30 Days
+- [x] Update 12 resource article dates to span Mar 6 - Apr 5, 2026 (15 days back to 15 days forward)
+- [x] Save checkpoint
