@@ -426,3 +426,25 @@
 - [x] Preserve hardcoded admin credentials (admin / P@gguKunju1)
 - [x] Test login flow on Resources page
 - [x] Save checkpoint
+
+## Phase 35 - Full CRUD Resource Management
+- [x] Review current schema, routers, and storage setup
+- [x] Update DB schema for resource file storage (fileUrl, thumbnailUrl, etc.)
+- [x] Add server-side CRUD routers (create, update, delete resources with file upload)
+- [x] Implement file upload to S3/Supabase storage with thumbnail generation
+- [x] Build admin upload form UI (title, description, category, content type, file)
+- [x] Build admin edit/delete UI on resource cards (visible when logged in)
+- [x] Click thumbnail to open/view resource
+- [x] Pre-populate 12 sample artifacts (3 per category: Whitepapers, Case Studies, Guides, Blog Posts)
+- [x] Test full CRUD flow (add, edit, delete)
+- [x] Save checkpoint
+
+## Phase 35b - Resources Page CRUD + LinkedIn-Inspired Sample Content
+- [x] Rewrite Resources.tsx with integrated admin CRUD (add/edit/delete/upload)
+- [x] Admin controls visible only when logged in (admin/P@gguKunju1)
+- [x] Upload form modal for creating new resources with file + thumbnail
+- [x] Edit/Delete overlay on resource card thumbnails when admin
+- [x] Create seed script with 12 personalized artifacts written as Mrinal
+- [x] Sample topics inspired by Kritrim-ai themes + LinkedIn post research
+- [x] Test full CRUD flow
+- [x] Save checkpoint
