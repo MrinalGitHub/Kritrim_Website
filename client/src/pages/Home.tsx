@@ -239,7 +239,7 @@ export default function Home() {
             <div className="lg:col-span-2 flex flex-col gap-6 sm:gap-8 lg:gap-10">
               {/* Main Headline */}
               <h1 className="font-black leading-[1.05] text-gray-900 tracking-tight" style={{fontSize: 'clamp(2.5rem, 7vw, 90px)'}}>
-                Your AI Partner for Pilots & PoCs
+                Affordable, low-risk AI Pilots & PoCs for MSMEs
               </h1>
 
               {/* Large Number */}
@@ -393,7 +393,7 @@ export default function Home() {
                     <img src={LOGO_URL} alt="KriTrim-ai" className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 object-contain" />
                   </div>
                   <h3 className="text-sm sm:text-base font-bold tracking-widest text-white">KRITRIM.AI</h3>
-                  <p className="text-xs text-gray-400 mt-1">Your AI Partner for Pilots & PoCs</p>
+                  <p className="text-xs text-gray-400 mt-1">Affordable, low-risk AI Pilots & PoCs for MSMEs</p>
                 </div>
 
                 <div className="border-t border-gray-700 pt-6">
