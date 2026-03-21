@@ -264,7 +264,7 @@ export default function Home() {
 
               {/* Description */}
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed max-w-lg">
-                Kritrim-ai walks alongside MSMEs, Research Labs, and Startups — helping you navigate the AI landscape with clarity and confidence, at a pace that feels right for your business.
+                Kritrim.ai rationalises your AI effort for best productive use of experimentation currency.
               </p>
             </div>
 

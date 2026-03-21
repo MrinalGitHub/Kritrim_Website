@@ -415,3 +415,7 @@
 - [x] Ensure responsive spacing across laptop, tablet, and mobile
 - [x] Remove empty right-side label span
 - [x] Save checkpoint
+
+## Phase 33 - Restore Original Hero Description
+- [x] Restore original hero description text (remove the rewritten empathetic version)
+- [x] Save checkpoint
