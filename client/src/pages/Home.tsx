@@ -253,7 +253,7 @@ export default function Home() {
                     $9,402
                   </span>
                   <span className="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900">
-                    .52
+                    .52*
                   </span>
                 </div>
 
