@@ -409,3 +409,9 @@
 - [x] Apply empathetic tone to hero section and card tiles
 - [x] Fix fullscreen button greyed-out issue
 - [x] Run tests and save checkpoint
+
+## Phase 32 - Hero Section Spacing Fix
+- [x] Fix inconsistent spacing between headline, price figure, footnote, and description
+- [x] Ensure responsive spacing across laptop, tablet, and mobile
+- [x] Remove empty right-side label span
+- [x] Save checkpoint

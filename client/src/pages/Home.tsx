@@ -233,48 +233,43 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section className="bg-gray-50 border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12">
             {/* Left Column - Main Content */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 flex flex-col gap-6 sm:gap-8 lg:gap-10">
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-6xl lg:text-8xl xl:text-9xl font-black leading-tight mb-8 sm:mb-12 lg:mb-16 text-gray-900 tracking-tight" style={{fontSize: 'clamp(2.5rem, 7vw, 90px)'}}>
+              <h1 className="font-black leading-[1.05] text-gray-900 tracking-tight" style={{fontSize: 'clamp(2.5rem, 7vw, 90px)'}}>
                 Your AI Partner for Pilots & PoCs
               </h1>
 
-              {/* Large Number with Description */}
-              <div className="mb-8">
-                <div className="flex items-baseline gap-2 mb-4 sm:mb-8">
-                  <span className="font-light text-gray-300 tracking-tighter" style={{
-                    WebkitTextStroke: "2px #999",
-                    paintOrder: "stroke fill",
-                    fontSize: 'clamp(60px, 12vw, 170px)'
-                  }}>
-                    $9,402
-                  </span>
-                  <span className="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900">
-                    .52*
-                  </span>
-                </div>
-
-                {/* Bottom Labels */}
-                <div className="flex flex-col sm:flex-row justify-between items-start gap-2 sm:gap-4 mb-4 sm:mb-8">
-                  <span className="text-xs font-bold tracking-widest text-gray-600">
-                    *Average price of PoC/MVP for MSMEs
-                  </span>
-                  <span className="text-xs font-bold tracking-widest text-gray-600">
-                    
-                  </span>
-                </div>
-
-                <p className="text-sm text-gray-700 leading-relaxed max-w-md">
-                  Kritrim-ai walks alongside MSMEs, Research Labs, and Startups — helping you navigate the AI landscape with clarity and confidence, at a pace that feels right for your business.
-                </p>
+              {/* Large Number */}
+              <div className="flex items-baseline gap-1 sm:gap-2">
+                <span className="font-light text-gray-300 tracking-tighter" style={{
+                  WebkitTextStroke: "2px #999",
+                  paintOrder: "stroke fill",
+                  fontSize: 'clamp(60px, 12vw, 170px)',
+                  lineHeight: 1
+                }}>
+                  $9,402
+                </span>
+                <span className="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900">
+                  .52*
+                </span>
               </div>
+
+              {/* Footnote */}
+              <span className="text-xs font-bold tracking-widest text-gray-500">
+                *Average price of PoC/MVP for MSMEs
+              </span>
+
+              {/* Description */}
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed max-w-lg">
+                Kritrim-ai walks alongside MSMEs, Research Labs, and Startups — helping you navigate the AI landscape with clarity and confidence, at a pace that feels right for your business.
+              </p>
             </div>
 
             {/* Right Column - Logo Display (top-right aligned) */}
-            <div className="hidden lg:flex col-span-1 justify-end items-start">
+            <div className="hidden lg:flex col-span-1 justify-end items-start pt-4">
               <img src={LOGO_URL_TRANSPARENT} alt="KriTrim-ai" className="w-48 h-48 xl:w-56 xl:h-56 object-contain opacity-90 drop-shadow-lg" />
             </div>
           </div>
