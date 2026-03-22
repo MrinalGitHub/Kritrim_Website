@@ -79,3 +79,21 @@ export const resources = mysqlTable("resources", {
 
 export type Resource = typeof resources.$inferSelect;
 export type InsertResource = typeof resources.$inferInsert;
+
+// LinkedIn articles table for Recent Posts widget
+export const linkedinArticles = mysqlTable("linkedinArticles", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 500 }).notNull(),
+  url: text("url").notNull(),
+  coverImageUrl: text("coverImageUrl"),
+  publishedAt: timestamp("publishedAt"),
+  /** Display order (lower = shown first) */
+  displayOrder: int("displayOrder").default(0).notNull(),
+  /** Whether to show this article in the widget */
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LinkedinArticle = typeof linkedinArticles.$inferSelect;
+export type InsertLinkedinArticle = typeof linkedinArticles.$inferInsert;

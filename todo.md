@@ -481,3 +481,15 @@
 - [x] Add LinkedIn profile link (https://www.linkedin.com/in/mrinalprofile/)
 - [x] Add thought leadership CTA inviting visitors to LinkedIn posts and Resources page
 - [x] Save checkpoint
+
+## Phase 40 - Recent Posts Widget on About Us Page
+- [x] Extract latest 3 LinkedIn article data (title, thumbnail, link, date)
+- [x] Store LinkedIn articles in database for caching
+- [x] Create server-side tRPC endpoint to serve LinkedIn articles
+- [x] Build Recent Posts widget UI on About Us page
+- [x] Style widget to match the minimalist Kritrim-ai design
+- [x] Admin CRUD endpoints for LinkedIn articles (create, update, delete, listAll)
+- [x] Generated 3 branded cover images for articles
+- [x] Seeded 3 articles into database
+- [x] Wrote 11 vitest tests (all passing)
+- [x] Save checkpoint

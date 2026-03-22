@@ -1,6 +1,91 @@
 import { Link } from "wouter";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { LOGO_URL } from "@/lib/logo";
+import { trpc } from "@/lib/trpc";
+
+function RecentPostsWidget() {
+  const { data: articles, isLoading } = trpc.linkedinArticles.list.useQuery();
+
+  if (isLoading) {
+    return (
+      <section className="bg-white border-b border-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+          <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">THOUGHT LEADERSHIP</span>
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-10 sm:mb-16">Recent Posts by Mrinal</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="animate-pulse">
+                <div className="bg-gray-200 h-48 rounded-lg mb-4"></div>
+                <div className="bg-gray-200 h-4 rounded w-3/4 mb-2"></div>
+                <div className="bg-gray-200 h-3 rounded w-1/2"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!articles || articles.length === 0) return null;
+
+  return (
+    <section className="bg-white border-b border-gray-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 sm:mb-16 gap-4">
+          <div>
+            <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">THOUGHT LEADERSHIP</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">Recent Posts by Mrinal</h2>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/mrinalprofile/recent-activity/all/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-gray-600 hover:text-gray-900 transition-colors"
+          >
+            VIEW ALL ON LINKEDIN
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+          {articles.map((article) => (
+            <a
+              key={article.id}
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+            >
+              <div className="overflow-hidden rounded-lg mb-4 border border-gray-200 group-hover:border-gray-400 transition-colors">
+                {article.coverImageUrl ? (
+                  <img
+                    src={article.coverImageUrl}
+                    alt={article.title}
+                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                    <svg className="w-12 h-12 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                  </div>
+                )}
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug group-hover:text-gray-600 transition-colors mb-2">
+                {article.title}
+              </h3>
+              {article.publishedAt && (
+                <p className="text-xs text-gray-500">
+                  {new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                </p>
+              )}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function About() {
   return (
@@ -270,6 +355,9 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {/* RECENT POSTS - LinkedIn Articles Widget */}
+      <RecentPostsWidget />
 
       {/* CTA SECTION */}
       <section className="bg-gray-900 text-white">

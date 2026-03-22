@@ -1,0 +1,46 @@
+{
+  "query": "SELECT id, title, displayOrder, isActive FROM linkedinArticles ORDER BY displayOrder;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT id, title, displayOrder, isActive FROM linkedinArticles ORDER BY displayOrder;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "AI in EdTech: The Most Practical Use-Case — A Tribute to Educate Girls & Safeena Husain",
+      "displayOrder": "1",
+      "isActive": "1"
+    },
+    {
+      "id": "4",
+      "title": "Why MSMEs Don't Need a Data Strategy — They Need a Decision Strategy",
+      "displayOrder": "1",
+      "isActive": "1"
+    },
+    {
+      "id": "2",
+      "title": "Tech Layoffs 2025: Surging Numbers, Surging Hope",
+      "displayOrder": "2",
+      "isActive": "1"
+    },
+    {
+      "id": "5",
+      "title": "The $9,400 AI Pilot: How We Proved Enterprise AI Doesn't Need Enterprise Budgets",
+      "displayOrder": "2",
+      "isActive": "1"
+    },
+    {
+      "id": "3",
+      "title": "Micro AI Factories: Rethinking How We Build Sovereign AI Infrastructure",
+      "displayOrder": "3",
+      "isActive": "1"
+    },
+    {
+      "id": "6",
+      "title": "Sovereign AI Is Not About Nationalism — It's About Operational Independence",
+      "displayOrder": "3",
+      "isActive": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tdisplayOrder\tisActive\n1\tAI in EdTech: The Most Practical Use-Case — A Tribute to Educate Girls & Safeena Husain\t1\t1\n4\tWhy MSMEs Don't Need a Data Strategy — They Need a Decision Strategy\t1\t1\n2\tTech Layoffs 2025: Surging Numbers, Surging Hope\t2\t1\n5\tThe $9,400 AI Pilot: How We Proved Enterprise AI Doesn't Need Enterprise Budgets\t2\t1\n3\tMicro AI Factories: Rethinking How We Build Sovereign AI Infrastructure\t3\t1\n6\tSovereign AI Is Not About Nationalism — It's About Operational Independence\t3\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1589
+}

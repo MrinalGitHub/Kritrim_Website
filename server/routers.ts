@@ -3,10 +3,25 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
-import { formSubmissions } from "../drizzle/schema";
+import { formSubmissions, linkedinArticles } from "../drizzle/schema";
 import { notifyOwner } from "./_core/notification";
 import { resourceRouter } from "./resourceRouter";
+import { ENV } from "./_core/env";
+import { eq, asc, desc } from "drizzle-orm";
+
+/** Validate admin token (same pattern as resourceRouter) */
+function validateAdminToken(token: string | undefined): boolean {
+  if (!token) return false;
+  try {
+    const decoded = Buffer.from(token, "base64").toString("utf-8");
+    const [username, password] = decoded.split(":");
+    return username === ENV.adminUsername && password === ENV.adminPassword;
+  } catch {
+    return false;
+  }
+}
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -24,6 +39,103 @@ export const appRouter = router({
 
   // Resources router
   resources: resourceRouter,
+
+  // LinkedIn articles router
+  linkedinArticles: router({
+    /** Public: list active articles for the widget (max 3) */
+    list: publicProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(linkedinArticles).where(eq(linkedinArticles.isActive, true)).orderBy(asc(linkedinArticles.displayOrder)).limit(3);
+    }),
+
+    /** Admin: list all articles including inactive */
+    listAll: publicProcedure.query(async ({ ctx }) => {
+      const token = ctx.req.headers["x-admin-token"] as string | undefined;
+      if (!validateAdminToken(token)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
+      }
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(linkedinArticles).orderBy(asc(linkedinArticles.displayOrder));
+    }),
+
+    /** Admin: create a new LinkedIn article */
+    create: publicProcedure
+      .input(
+        z.object({
+          title: z.string().min(1),
+          url: z.string().url(),
+          coverImageUrl: z.string().optional(),
+          publishedAt: z.string().optional(),
+          displayOrder: z.number().default(0),
+          isActive: z.boolean().default(true),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        const token = ctx.req.headers["x-admin-token"] as string | undefined;
+        if (!validateAdminToken(token)) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
+        }
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        await db.insert(linkedinArticles).values({
+          title: input.title,
+          url: input.url,
+          coverImageUrl: input.coverImageUrl || null,
+          publishedAt: input.publishedAt ? new Date(input.publishedAt) : null,
+          displayOrder: input.displayOrder,
+          isActive: input.isActive,
+        });
+        return { success: true };
+      }),
+
+    /** Admin: update an existing LinkedIn article */
+    update: publicProcedure
+      .input(
+        z.object({
+          id: z.number(),
+          title: z.string().min(1).optional(),
+          url: z.string().url().optional(),
+          coverImageUrl: z.string().optional(),
+          publishedAt: z.string().optional(),
+          displayOrder: z.number().optional(),
+          isActive: z.boolean().optional(),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        const token = ctx.req.headers["x-admin-token"] as string | undefined;
+        if (!validateAdminToken(token)) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
+        }
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        const { id, ...data } = input;
+        const updateData: Record<string, unknown> = {};
+        if (data.title !== undefined) updateData.title = data.title;
+        if (data.url !== undefined) updateData.url = data.url;
+        if (data.coverImageUrl !== undefined) updateData.coverImageUrl = data.coverImageUrl;
+        if (data.publishedAt !== undefined) updateData.publishedAt = new Date(data.publishedAt);
+        if (data.displayOrder !== undefined) updateData.displayOrder = data.displayOrder;
+        if (data.isActive !== undefined) updateData.isActive = data.isActive;
+        await db.update(linkedinArticles).set(updateData).where(eq(linkedinArticles.id, id));
+        return { success: true };
+      }),
+
+    /** Admin: delete a LinkedIn article */
+    delete: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        const token = ctx.req.headers["x-admin-token"] as string | undefined;
+        if (!validateAdminToken(token)) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
+        }
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        await db.delete(linkedinArticles).where(eq(linkedinArticles.id, input.id));
+        return { success: true };
+      }),
+  }),
 
   // Form submission router
   contact: router({
