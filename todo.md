@@ -473,3 +473,11 @@
 - [x] Updated footer with full address, phone, WhatsApp
 - [x] Pillar descriptions aligned with empathetic tone from homepage cards
 - [x] Save checkpoint
+
+## Phase 39 - Leadership Section: Profile Photo & LinkedIn Integration
+- [x] Download Mrinal's LinkedIn profile photo
+- [x] Upload photo to CDN
+- [x] Replace MC initials placeholder with actual profile photo
+- [x] Add LinkedIn profile link (https://www.linkedin.com/in/mrinalprofile/)
+- [x] Add thought leadership CTA inviting visitors to LinkedIn posts and Resources page
+- [x] Save checkpoint
