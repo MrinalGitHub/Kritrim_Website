@@ -431,20 +431,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EXPANDED CARD MODAL */}
+      {/* EXPANDED CARD - TRUE FULLSCREEN */}
       {expandedCard !== null && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-white rounded-lg max-w-5xl w-full max-h-[95vh] sm:max-h-[92vh] overflow-y-auto relative">
-            {/* Close Button */}
-            <button
-              onClick={handleCloseExpanded}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
-              <X className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" />
-            </button>
+        <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
+          <div className="w-full min-h-screen relative">
+            {/* Top Bar with Back/Close */}
+            <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-gray-200 px-4 sm:px-8 lg:px-16 py-3 sm:py-4 flex items-center justify-between">
+              <button
+                onClick={handleCloseExpanded}
+                className="inline-flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                BACK
+              </button>
+              <button
+                onClick={handleCloseExpanded}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 sm:w-6 sm:h-6 text-gray-900" />
+              </button>
+            </div>
 
-            {/* Expanded Content */}
-            <div className="p-6 sm:p-10 lg:p-16">
+            {/* Fullscreen Content */}
+            <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-16 py-8 sm:py-12 lg:py-16">
               {expandedCard && (
                 <>
                   <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">

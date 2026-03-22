@@ -528,3 +528,10 @@
 - [x] Test as logged-out third-party user (API returns 200 with 3 articles)
 - [x] 48 tests passing (16 LinkedIn-specific)
 - [x] Save checkpoint
+
+## Phase 46 - Fix Service Card Modals to True Fullscreen
+- [x] Fix all 5 service card modals to open in true fullscreen (not overlay modal)
+- [x] Sticky BACK header bar with close button
+- [x] Content centered with max-w-5xl for readability
+- [x] All 48 tests passing
+- [x] Save checkpoint
