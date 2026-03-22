@@ -5,6 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
 import { LOGO_URL, LOGO_URL_TRANSPARENT } from "@/lib/logo";
+import MobileHeader from "@/components/MobileHeader";
 
 /**
  * DESIGN PHILOSOPHY: Minimalist, Clean, Professional
@@ -220,30 +221,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans">
       {/* HEADER */}
-      <header className="bg-gray-50 border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
-          {/* Top Row: Brand + Logo */}
-          <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
-            <div className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
-              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
-            </div>
-            <div></div>
-          </div>
-
-          {/* Navigation Row */}
-          <div className="flex justify-between items-center">
-            <nav className="flex gap-6 sm:gap-8 lg:gap-12">
-              <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-                ABOUT US
-              </Link>
-              <Link href="/resources" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-                RESOURCES
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <MobileHeader
+        navItems={[
+          { label: "ABOUT US", href: "/about" },
+          { label: "RESOURCES", href: "/resources" },
+        ]}
+      />
 
       {/* HERO SECTION */}
       <section className="bg-gray-50 border-b border-gray-300">
@@ -257,11 +240,11 @@ export default function Home() {
               </h1>
 
               {/* Large Number */}
-              <div className="flex items-baseline gap-1 sm:gap-2">
+              <div className="flex items-baseline gap-1 sm:gap-2 overflow-hidden">
                 <span className="font-light text-gray-300 tracking-tighter" style={{
-                  WebkitTextStroke: "2px #999",
+                  WebkitTextStroke: "1.5px #999",
                   paintOrder: "stroke fill",
-                  fontSize: 'clamp(60px, 12vw, 170px)',
+                  fontSize: 'clamp(48px, 11vw, 170px)',
                   lineHeight: 1
                 }}>
                   $9,402
@@ -484,7 +467,7 @@ export default function Home() {
                 {/* Twitter/X */}
                 <button
                   onClick={() => handleShareTwitter(expandedCard!)}
-                  className="p-2 rounded-full hover:bg-gray-100 transition-colors group"
+                  className="p-2 rounded-full hover:bg-gray-100 transition-colors group hidden sm:block"
                   title="Share on X (Twitter)"
                 >
                   <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors" fill="currentColor" viewBox="0 0 24 24">
@@ -808,14 +791,14 @@ export default function Home() {
                         href={`https://wa.me/916281145889?text=${encodeURIComponent(`Hello Kritrim-ai, I'm interested in your ${cards[expandedCard - 1].title} offering. I'd like to discuss how it could help my business.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-green-600 text-white font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg"
+                        className="inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-8 py-3 sm:py-4 bg-green-600 text-white text-sm sm:text-base font-bold tracking-wide hover:bg-green-700 transition-colors rounded-lg"
                       >
                         {whatsappSmallSvg}
                         <span>Chat on WhatsApp</span>
                       </a>
                       <a
                         href="tel:+916281145889"
-                        className="inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-gray-900 text-white font-bold tracking-wide hover:bg-gray-800 transition-colors rounded-lg"
+                        className="inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-8 py-3 sm:py-4 bg-gray-900 text-white text-sm sm:text-base font-bold tracking-wide hover:bg-gray-800 transition-colors rounded-lg"
                       >
                         <Phone className="w-5 h-5" />
                         <span>Call +91 628 114 5889</span>

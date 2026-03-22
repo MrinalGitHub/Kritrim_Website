@@ -556,4 +556,16 @@
 - [x] Change brand name from KRITRIM.AI to Kritrim-ai everywhere
 - [x] Increase logo size and brand text size on all page headers
 - [x] Ensure consistent sizing across Home, About, Resources, ResourceDetail
+- [x] Save checkpoint
+
+## Phase 50 - Mobile Responsiveness Fix (All Pages)
+- [x] Audit all pages on mobile viewport (375px) and document issues
+- [x] Fix Resources page header: logo + brand overlapping with nav links on mobile
+- [x] Fix Resources page category filter tabs: overflowing/truncated on mobile
+- [x] Fix Home page header mobile layout
+- [x] Fix About page header mobile layout
+- [x] Fix ResourceDetail page header mobile layout
+- [x] Fix Login page header mobile layout
+- [x] Fix any other mobile layout issues found during audit (footers, cards, content sections)
+- [x] Test all pages on mobile viewport after fixes
 - [ ] Save checkpoint

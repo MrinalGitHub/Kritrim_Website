@@ -2,6 +2,7 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link, useLocation } from "wouter";
 import { LOGO_URL } from "@/lib/logo";
+import MobileHeader from "@/components/MobileHeader";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -38,22 +39,14 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* HEADER */}
-      <header className="bg-gray-50 border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
-          <div className="flex justify-between items-center">
-            <Link href="/" className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
-              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
-            </Link>
-            <Link href="/" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-              BACK TO HOME
-            </Link>
-          </div>
-        </div>
-      </header>
+      <MobileHeader
+        navItems={[
+          { label: "HOME", href: "/", isBack: true },
+        ]}
+      />
 
       {/* LOGIN FORM */}
-      <main className="flex-1 flex items-center justify-center px-4 py-16">
+      <main className="flex-1 flex items-center justify-center px-4 sm:px-8 py-8 sm:py-16">
         <div className="w-full max-w-md">
           <div className="text-center mb-10">
             <img src={LOGO_URL} alt="Kritrim-ai" className="h-20 w-20 object-contain mx-auto mb-4" />

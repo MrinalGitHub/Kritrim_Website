@@ -32,6 +32,7 @@ import {
   Check,
   ExternalLink,
 } from "lucide-react";
+import MobileHeader from "@/components/MobileHeader";
 
 const CATEGORIES = [
   { value: "all", label: "All Resources", icon: BookOpen },
@@ -347,37 +348,19 @@ export default function Resources() {
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans">
       {/* Header */}
-      <header className="bg-gray-50 border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
-          <div className="flex justify-between items-center mb-6 sm:mb-8">
-            <Link href="/" className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
-              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
-            </Link>
-            <nav className="flex gap-4 sm:gap-8 lg:gap-12 items-center">
-              <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-                ABOUT US
-              </Link>
-              <Link href="/resources" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600 border-b-2 border-gray-900 pb-1">
-                RESOURCES
-              </Link>
-              {isAdmin ? (
-                <button className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600" onClick={handleLogout}>
-                  LOGOUT
-                </button>
-              ) : (
-                <Link href="/login" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
-                  LOGIN
-                </Link>
-              )}
-            </nav>
-          </div>
-        </div>
-      </header>
+      <MobileHeader
+        navItems={[
+          { label: "ABOUT US", href: "/about" },
+          { label: "RESOURCES", href: "/resources", active: true },
+          isAdmin
+            ? { label: "LOGOUT", href: "#", onClick: handleLogout }
+            : { label: "LOGIN", href: "/login" },
+        ]}
+      />
 
       {/* Hero Section */}
       <section className="bg-gray-50 border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-20">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
             <div>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 text-gray-900 tracking-tight">
@@ -649,21 +632,21 @@ export default function Resources() {
 
       {/* Category Filters */}
       <section className="border-b border-gray-200 bg-white sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12">
-          <div className="flex gap-1 overflow-x-auto py-3 -mx-2 px-2 scrollbar-hide">
+        <div className="max-w-7xl mx-auto px-3 sm:px-8 lg:px-12">
+          <div className="flex gap-1 overflow-x-auto py-3 scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               return (
                 <button
                   key={cat.value}
                   onClick={() => setActiveCategory(cat.value)}
-                  className={`flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-wider rounded-md whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-bold tracking-wider rounded-md whitespace-nowrap transition-colors shrink-0 ${
                     activeCategory === cat.value
                       ? "bg-gray-900 text-white"
                       : "text-gray-600 hover:bg-gray-100"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 hidden sm:block" />
                   {cat.label.toUpperCase()}
                 </button>
               );
@@ -674,7 +657,7 @@ export default function Resources() {
 
       {/* Resources Grid */}
       <section className="py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
               <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
@@ -943,8 +926,8 @@ export default function Resources() {
       )}
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12">
+      <footer className="bg-gray-900 text-white py-8 sm:py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
               <h3 className="text-sm font-bold tracking-wide mb-2">Kritrim-ai</h3>
