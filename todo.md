@@ -463,3 +463,13 @@
 - [x] Add isFeatured field to resources schema + migration
 - [x] Test and verify all changes
 - [x] Save checkpoint
+
+## Phase 38 - About Us Page: Add 5th Pillar (AI ClawBots)
+- [x] Review current About Us page structure and 4 existing pillars
+- [x] Add AI ClawBots as 5th pillar with consistent styling (purple-100 bg)
+- [x] Update heading from "Four Pillars" to "Five Pillars of Enterprise AI"
+- [x] Updated hero description to mention all 5 pillars including ClawBots
+- [x] Responsive layout: 3 pillars top row, 2 bottom row on desktop; stacked on mobile
+- [x] Updated footer with full address, phone, WhatsApp
+- [x] Pillar descriptions aligned with empathetic tone from homepage cards
+- [x] Save checkpoint
