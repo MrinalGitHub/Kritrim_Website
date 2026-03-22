@@ -24,6 +24,8 @@ import {
   Eye,
   EyeOff,
   Image,
+  Award,
+  Star,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -121,6 +123,7 @@ export default function Resources() {
     status: "published" as "draft" | "published",
     author: "",
     tags: "",
+    isFeatured: false,
   });
   const [uploadingFile, setUploadingFile] = useState<number | null>(null);
   const [uploadingThumb, setUploadingThumb] = useState<number | null>(null);
@@ -217,6 +220,7 @@ export default function Resources() {
       status: "published",
       author: "",
       tags: "",
+      isFeatured: false,
     });
   };
 
@@ -231,6 +235,7 @@ export default function Resources() {
       status: resource.status as "draft" | "published",
       author: resource.author || "",
       tags: resource.tags || "",
+      isFeatured: (resource as any).isFeatured || false,
     });
     setShowForm(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -476,6 +481,23 @@ export default function Resources() {
                 />
               </div>
 
+              {/* Editor's Pick Toggle */}
+              <div className="flex items-center gap-3">
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.isFeatured}
+                    onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
+                    className="sr-only peer"
+                  />
+                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-gray-900 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                </label>
+                <div>
+                  <span className="text-xs font-bold tracking-widest text-gray-600">EDITOR'S PICK</span>
+                  <p className="text-xs text-gray-500 mt-0.5">Feature this article at the top with a golden badge</p>
+                </div>
+              </div>
+
               {/* Description */}
               <div>
                 <label className="block text-xs font-bold tracking-widest text-gray-600 mb-2">DESCRIPTION</label>
@@ -660,6 +682,14 @@ export default function Resources() {
                           {isDraft && (
                             <div className="absolute top-2 left-2 px-2 py-1 bg-yellow-400 text-yellow-900 text-xs font-bold rounded">
                               DRAFT
+                            </div>
+                          )}
+
+                          {/* Editor's Pick badge */}
+                          {(resource as any).isFeatured && !isDraft && (
+                            <div className="absolute top-2 left-2 flex items-center gap-1 px-2.5 py-1 bg-amber-500 text-white text-xs font-bold rounded shadow-md">
+                              <Star className="w-3 h-3 fill-current" />
+                              EDITOR'S PICK
                             </div>
                           )}
                         </div>

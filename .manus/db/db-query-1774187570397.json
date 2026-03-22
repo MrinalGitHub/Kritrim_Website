@@ -1,0 +1,94 @@
+{
+  "query": "SELECT id, title, slug, category, contentType FROM resources ORDER BY publishedAt ASC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT id, title, slug, category, contentType FROM resources ORDER BY publishedAt ASC;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Micro AI Factories: Why MSMEs Don't Need a Data Centre to Win at AI",
+      "slug": "micro-ai-factories-msmes-dont-need-data-centre",
+      "category": "whitepaper",
+      "contentType": "writeup"
+    },
+    {
+      "id": "2",
+      "title": "The $9,400 Question: What an AI Pilot Actually Costs (And What It Shouldn't)",
+      "slug": "the-9400-question-what-ai-pilot-actually-costs",
+      "category": "whitepaper",
+      "contentType": "writeup"
+    },
+    {
+      "id": "3",
+      "title": "Sovereign AI for the Rest of Us: Building Intelligence You Actually Own",
+      "slug": "sovereign-ai-for-the-rest-of-us",
+      "category": "whitepaper",
+      "contentType": "writeup"
+    },
+    {
+      "id": "4",
+      "title": "How a 12-Person Pharma Distributor Cut Stockouts by 34% with a $7,800 AI Pilot",
+      "slug": "pharma-distributor-cut-stockouts-34-percent",
+      "category": "case_study",
+      "contentType": "writeup"
+    },
+    {
+      "id": "5",
+      "title": "Vision AI on the Shop Floor: Catching Defects a QC Team of Three Was Missing",
+      "slug": "vision-ai-shop-floor-catching-defects",
+      "category": "case_study",
+      "contentType": "writeup"
+    },
+    {
+      "id": "6",
+      "title": "From 6 Hours to 40 Minutes: Automating Invoice Processing for a Logistics MSME",
+      "slug": "automating-invoice-processing-logistics-msme",
+      "category": "case_study",
+      "contentType": "writeup"
+    },
+    {
+      "id": "7",
+      "title": "Your First AI Pilot in 6 Weeks: A No-Nonsense Playbook for MSME Owners",
+      "slug": "first-ai-pilot-6-weeks-playbook-msme",
+      "category": "guide",
+      "contentType": "writeup"
+    },
+    {
+      "id": "8",
+      "title": "How to Evaluate an AI Vendor When You're Not Technical (And Shouldn't Have to Be)",
+      "slug": "evaluate-ai-vendor-not-technical",
+      "category": "guide",
+      "contentType": "writeup"
+    },
+    {
+      "id": "9",
+      "title": "Data Readiness for AI: What You Actually Need (Spoiler: Less Than You Think)",
+      "slug": "data-readiness-for-ai-less-than-you-think",
+      "category": "guide",
+      "contentType": "writeup"
+    },
+    {
+      "id": "10",
+      "title": "India Isn't the World's Back Office Anymore. It's the Inference Engine.",
+      "slug": "india-isnt-back-office-its-inference-engine",
+      "category": "blog_post",
+      "contentType": "writeup"
+    },
+    {
+      "id": "11",
+      "title": "Stop Calling It 'Digital Transformation.' Call It What It Is: Survival.",
+      "slug": "stop-calling-it-digital-transformation",
+      "category": "blog_post",
+      "contentType": "writeup"
+    },
+    {
+      "id": "12",
+      "title": "Why I Left Enterprise AI to Build for the Businesses Nobody Talks About",
+      "slug": "why-i-left-enterprise-ai-for-msmes",
+      "category": "blog_post",
+      "contentType": "writeup"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tslug\tcategory\tcontentType\n1\tMicro AI Factories: Why MSMEs Don't Need a Data Centre to Win at AI\tmicro-ai-factories-msmes-dont-need-data-centre\twhitepaper\twriteup\n2\tThe $9,400 Question: What an AI Pilot Actually Costs (And What It Shouldn't)\tthe-9400-question-what-ai-pilot-actually-costs\twhitepaper\twriteup\n3\tSovereign AI for the Rest of Us: Building Intelligence You Actually Own\tsovereign-ai-for-the-rest-of-us\twhitepaper\twriteup\n4\tHow a 12-Person Pharma Distributor Cut Stockouts by 34% with a $7,800 AI Pilot\tpharma-distributor-cut-stockouts-34-percent\tcase_study\twriteup\n5\tVision AI on the Shop Floor: Catching Defects a QC Team of Three Was Missing\tvision-ai-shop-floor-catching-defects\tcase_study\twriteup\n6\tFrom 6 Hours to 40 Minutes: Automating Invoice Processing for a Logistics MSME\tautomating-invoice-processing-logistics-msme\tcase_study\twriteup\n7\tYour First AI Pilot in 6 Weeks: A No-Nonsense Playbook for MSME Owners\tfirst-ai-pilot-6-weeks-playbook-msme\tguide\twriteup\n8\tHow to Evaluate an AI Vendor When You're Not Technical (And Shouldn't Have to Be)\tevaluate-ai-vendor-not-technical\tguide\twriteup\n9\tData Readiness for AI: What You Actually Need (Spoiler: Less Than You Think)\tdata-readiness-for-ai-less-than-you-think\tguide\twriteup\n10\tIndia Isn't the World's Back Office Anymore. It's the Inference Engine.\tindia-isnt-back-office-its-inference-engine\tblog_post\twriteup\n11\tStop Calling It 'Digital Transformation.' Call It What It Is: Survival.\tstop-calling-it-digital-transformation\tblog_post\twriteup\n12\tWhy I Left Enterprise AI to Build for the Businesses Nobody Talks About\twhy-i-left-enterprise-ai-for-msmes\tblog_post\twriteup\n",
+  "stderr": "",
+  "execution_time_ms": 2240
+}

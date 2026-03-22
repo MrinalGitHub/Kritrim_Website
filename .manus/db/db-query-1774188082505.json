@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, slug, LEFT(`thumbnailUrl`, 80) as thumb FROM resources ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT id, slug, LEFT(`thumbnailUrl`, 80) as thumb FROM resources ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "slug": "micro-ai-factories-msmes-dont-need-data-centre",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "2",
+      "slug": "the-9400-question-what-ai-pilot-actually-costs",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "3",
+      "slug": "sovereign-ai-for-the-rest-of-us",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "4",
+      "slug": "pharma-distributor-cut-stockouts-34-percent",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "5",
+      "slug": "vision-ai-shop-floor-catching-defects",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "6",
+      "slug": "automating-invoice-processing-logistics-msme",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "7",
+      "slug": "first-ai-pilot-6-weeks-playbook-msme",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "8",
+      "slug": "evaluate-ai-vendor-not-technical",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "9",
+      "slug": "data-readiness-for-ai-less-than-you-think",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "10",
+      "slug": "india-isnt-back-office-its-inference-engine",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "11",
+      "slug": "stop-calling-it-digital-transformation",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    },
+    {
+      "id": "12",
+      "slug": "why-i-left-enterprise-ai-for-msmes",
+      "thumb": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tslug\tthumb\n1\tmicro-ai-factories-msmes-dont-need-data-centre\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n2\tthe-9400-question-what-ai-pilot-actually-costs\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n3\tsovereign-ai-for-the-rest-of-us\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n4\tpharma-distributor-cut-stockouts-34-percent\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n5\tvision-ai-shop-floor-catching-defects\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n6\tautomating-invoice-processing-logistics-msme\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n7\tfirst-ai-pilot-6-weeks-playbook-msme\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n8\tevaluate-ai-vendor-not-technical\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n9\tdata-readiness-for-ai-less-than-you-think\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n10\tindia-isnt-back-office-its-inference-engine\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n11\tstop-calling-it-digital-transformation\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n12\twhy-i-left-enterprise-ai-for-msmes\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/\n",
+  "stderr": "",
+  "execution_time_ms": 1546
+}

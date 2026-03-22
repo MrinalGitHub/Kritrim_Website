@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, slug, LEFT(`thumbnailUrl`, 80) as thumb_preview FROM resources ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT id, slug, LEFT(`thumbnailUrl`, 80) as thumb_preview FROM resources ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "slug": "micro-ai-factories-msmes-dont-need-data-centre",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "2",
+      "slug": "the-9400-question-what-ai-pilot-actually-costs",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "3",
+      "slug": "sovereign-ai-for-the-rest-of-us",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "4",
+      "slug": "pharma-distributor-cut-stockouts-34-percent",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "5",
+      "slug": "vision-ai-shop-floor-catching-defects",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "6",
+      "slug": "automating-invoice-processing-logistics-msme",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "7",
+      "slug": "first-ai-pilot-6-weeks-playbook-msme",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "8",
+      "slug": "evaluate-ai-vendor-not-technical",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "9",
+      "slug": "data-readiness-for-ai-less-than-you-think",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "10",
+      "slug": "india-isnt-back-office-its-inference-engine",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "11",
+      "slug": "stop-calling-it-digital-transformation",
+      "thumb_preview": "NULL"
+    },
+    {
+      "id": "12",
+      "slug": "why-i-left-enterprise-ai-for-msmes",
+      "thumb_preview": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tslug\tthumb_preview\n1\tmicro-ai-factories-msmes-dont-need-data-centre\tNULL\n2\tthe-9400-question-what-ai-pilot-actually-costs\tNULL\n3\tsovereign-ai-for-the-rest-of-us\tNULL\n4\tpharma-distributor-cut-stockouts-34-percent\tNULL\n5\tvision-ai-shop-floor-catching-defects\tNULL\n6\tautomating-invoice-processing-logistics-msme\tNULL\n7\tfirst-ai-pilot-6-weeks-playbook-msme\tNULL\n8\tevaluate-ai-vendor-not-technical\tNULL\n9\tdata-readiness-for-ai-less-than-you-think\tNULL\n10\tindia-isnt-back-office-its-inference-engine\tNULL\n11\tstop-calling-it-digital-transformation\tNULL\n12\twhy-i-left-enterprise-ai-for-msmes\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1564
+}

@@ -160,6 +160,7 @@ export const resourceRouter = router({
         fileName: z.string().optional(),
         fileMimeType: z.string().optional(),
         thumbnailUrl: z.string().optional(),
+        isFeatured: z.boolean().optional(),
       })
     )
     .mutation(async ({ input }) => {

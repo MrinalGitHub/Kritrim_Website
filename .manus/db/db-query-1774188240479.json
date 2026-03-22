@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE resources SET isFeatured = 1 WHERE slug IN ('micro-ai-factories-msmes-dont-need-data-centre', 'pharma-distributor-cut-stockouts-34-percent', 'india-isnt-back-office-its-inference-engine');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute UPDATE resources SET isFeatured = 1 WHERE slug IN ('micro-ai-factories-msmes-dont-need-data-centre', 'pharma-distributor-cut-stockouts-34-percent', 'india-isnt-back-office-its-inference-engine');",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1571
+}

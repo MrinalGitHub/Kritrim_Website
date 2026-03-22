@@ -1,0 +1,1 @@
+ALTER TABLE `resources` ADD `isFeatured` boolean DEFAULT false NOT NULL;

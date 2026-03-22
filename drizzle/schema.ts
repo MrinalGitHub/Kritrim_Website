@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -69,6 +69,8 @@ export const resources = mysqlTable("resources", {
   viewCount: int("viewCount").default(0).notNull(),
   /** Download count for analytics */
   downloadCount: int("downloadCount").default(0).notNull(),
+  /** Whether this resource is featured as Editor's Pick */
+  isFeatured: boolean("isFeatured").default(false).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   /** When the resource was published */

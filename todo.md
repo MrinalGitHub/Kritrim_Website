@@ -452,3 +452,14 @@
 ## Phase 36 - Spread Article Dates Across 30 Days
 - [x] Update 12 resource article dates to span Mar 6 - Apr 5, 2026 (15 days back to 15 days forward)
 - [x] Save checkpoint
+
+## Phase 37 - Thumbnails, Editor's Pick Badges, and Social Share Buttons
+- [x] Generate 12 branded thumbnail images for all resource articles
+- [x] Upload thumbnails to CDN
+- [x] Update database records with thumbnail URLs
+- [x] Add "Editor's Pick" badge to 3 top articles (isFeatured column + DB update)
+- [x] Add LinkedIn/Twitter/WhatsApp share buttons on ResourceDetail page (action bar + bottom CTA)
+- [x] Add Editor's Pick toggle in admin resource form
+- [x] Add isFeatured field to resources schema + migration
+- [x] Test and verify all changes
+- [x] Save checkpoint
