@@ -543,3 +543,11 @@
 - [x] Copy link shows green checkmark confirmation
 - [x] All 48 tests passing
 - [x] Save checkpoint
+
+## Phase 48 - Fix Video Fullscreen Button on Service Cards
+- [x] Root cause: Fullscreen API blocked by iframe permissions policy ("Disallowed by permissions policy")
+- [x] Replaced with CSS-based fullscreen: fixed overlay with z-[100] covering entire viewport
+- [x] Video auto-plays when entering fullscreen, Escape key exits
+- [x] Exit button (Minimize icon) with backdrop blur in top-right corner
+- [x] All 48 tests passing
+- [x] Save checkpoint

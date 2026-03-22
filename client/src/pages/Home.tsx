@@ -125,45 +125,32 @@ export default function Home() {
   };
 
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Listen for fullscreen changes
-  useEffect(() => {
-    const handleFsChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener('fullscreenchange', handleFsChange);
-    document.addEventListener('webkitfullscreenchange', handleFsChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFsChange);
-      document.removeEventListener('webkitfullscreenchange', handleFsChange);
-    };
-  }, []);
-
+  // CSS-based fullscreen toggle (works in iframes where Fullscreen API is blocked)
   const handleFullscreen = useCallback(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    
-    if (!document.fullscreenElement) {
-      // Try container first, then video element
-      const requestFs = el.requestFullscreen || (el as any).webkitRequestFullscreen || (el as any).mozRequestFullScreen || (el as any).msRequestFullscreen;
-      if (requestFs) {
-        requestFs.call(el).catch(() => {
-          // Fallback: try video element directly
-          const video = videoRef.current;
-          if (video) {
-            const vReq = (video as any).webkitEnterFullscreen || video.requestFullscreen;
-            if (vReq) vReq.call(video);
-          }
-        });
-      }
-    } else {
-      const exitFs = document.exitFullscreen || (document as any).webkitExitFullscreen || (document as any).mozCancelFullScreen || (document as any).msExitFullscreen;
-      if (exitFs) exitFs.call(document);
-    }
+    setIsVideoFullscreen(prev => !prev);
   }, []);
+
+  // Close video fullscreen on Escape key
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isVideoFullscreen) {
+        setIsVideoFullscreen(false);
+      }
+    };
+    if (isVideoFullscreen) {
+      document.addEventListener('keydown', handleEsc);
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.removeEventListener('keydown', handleEsc);
+      document.body.style.overflow = '';
+    };
+  }, [isVideoFullscreen]);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -553,7 +540,7 @@ export default function Home() {
                   </h2>
 
                   {/* Service Video with Custom Fullscreen */}
-                  <div ref={containerRef} className="rounded-lg overflow-hidden aspect-video mb-4 sm:mb-6 bg-gray-100 relative group" id="video-container">
+                  <div className="rounded-lg overflow-hidden aspect-video mb-4 sm:mb-6 bg-gray-100 relative group">
                     <video
                       key={expandedCard}
                       ref={videoRef}
@@ -572,11 +559,36 @@ export default function Home() {
                     <button
                       onClick={handleFullscreen}
                       className="absolute top-3 right-3 z-20 bg-black/70 hover:bg-black/90 text-white p-2 rounded-lg transition-all shadow-lg"
-                      title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                      title={isVideoFullscreen ? "Exit Fullscreen" : "Fullscreen"}
                     >
-                      {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+                      {isVideoFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
                     </button>
                   </div>
+
+                  {/* CSS-based Video Fullscreen Overlay */}
+                  {isVideoFullscreen && (
+                    <div className="fixed inset-0 z-[100] bg-black flex items-center justify-center">
+                      <video
+                        key={`fs-${expandedCard}`}
+                        autoPlay
+                        controls
+                        controlsList="nodownload"
+                        playsInline
+                        className="w-full h-full object-contain"
+                        onContextMenu={(e) => e.preventDefault()}
+                      >
+                        <source src={cardVideos[expandedCard]} type="video/mp4" />
+                      </video>
+                      {/* Exit Fullscreen Button */}
+                      <button
+                        onClick={handleFullscreen}
+                        className="absolute top-4 right-4 z-[110] bg-white/20 hover:bg-white/40 text-white p-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
+                        title="Exit Fullscreen"
+                      >
+                        <Minimize className="w-6 h-6" />
+                      </button>
+                    </div>
+                  )}
 
                   {/* Factsheet Download Button */}
                   <div className="mb-8 sm:mb-12">
