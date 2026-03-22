@@ -69,7 +69,7 @@ export default function ResourceDetail() {
   useEffect(() => {
     if (!resource) return;
 
-    document.title = `${resource.title} | Kritrim.ai Resources`;
+    document.title = `${resource.title} | Kritrim-ai Resources`;
 
     const setMeta = (property: string, content: string) => {
       let el = document.querySelector(`meta[property="${property}"]`) as HTMLMetaElement;
@@ -98,7 +98,7 @@ export default function ResourceDetail() {
     setMeta("og:description", resource.description);
     setMeta("og:url", pageUrl);
     setMeta("og:type", contentType === "video" || contentType === "demo" ? "video.other" : "article");
-    setMeta("og:site_name", "Kritrim.ai");
+    setMeta("og:site_name", "Kritrim-ai");
     if (resource.thumbnailUrl) {
       setMeta("og:image", resource.thumbnailUrl);
       setMeta("og:image:width", "1200");
@@ -113,7 +113,7 @@ export default function ResourceDetail() {
     }
 
     return () => {
-      document.title = "Kritrim.ai";
+      document.title = "Kritrim-ai";
     };
   }, [resource]);
 
@@ -191,8 +191,8 @@ export default function ResourceDetail() {
         <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
           <div className="flex justify-between items-center">
             <Link href="/" className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
-              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
+              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
+              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
             </Link>
             <nav className="flex gap-6 sm:gap-12">
               <Link
@@ -477,8 +477,8 @@ export default function ResourceDetail() {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <img src={LOGO_URL} alt="KriTrim-ai" className="h-6 w-6 object-contain" />
-                <h3 className="text-xs font-bold tracking-widest">KRITRIM.AI</h3>
+                <img src={LOGO_URL} alt="Kritrim-ai" className="h-8 w-8 object-contain" />
+                <h3 className="text-sm font-bold tracking-wide">Kritrim-ai</h3>
               </div>
               <p className="text-xs text-gray-500">Your AI Partner for Pilots & PoCs</p>
             </div>

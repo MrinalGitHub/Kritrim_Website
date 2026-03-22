@@ -351,8 +351,8 @@ export default function Resources() {
         <div className="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-8">
           <div className="flex justify-between items-center mb-6 sm:mb-8">
             <Link href="/" className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
-              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
+              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
+              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
             </Link>
             <nav className="flex gap-4 sm:gap-8 lg:gap-12 items-center">
               <Link href="/about" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
@@ -947,7 +947,7 @@ export default function Resources() {
         <div className="max-w-7xl mx-auto px-6 sm:px-12">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
-              <h3 className="text-xs font-bold tracking-widest mb-2">KRITRIM.AI</h3>
+              <h3 className="text-sm font-bold tracking-wide mb-2">Kritrim-ai</h3>
               <p className="text-xs text-gray-500">Affordable, low-risk AI Pilots & PoCs for MSMEs</p>
             </div>
             <p className="text-xs text-gray-500">© Copyrights 2026 Kritrim-ai. All rights reserved.</p>

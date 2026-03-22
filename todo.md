@@ -551,3 +551,9 @@
 - [x] Exit button (Minimize icon) with backdrop blur in top-right corner
 - [x] All 48 tests passing
 - [x] Save checkpoint
+
+## Phase 49 - Fix Logo/Brand Text Sizing + Rename to "Kritrim-ai" Across All Pages
+- [x] Change brand name from KRITRIM.AI to Kritrim-ai everywhere
+- [x] Increase logo size and brand text size on all page headers
+- [x] Ensure consistent sizing across Home, About, Resources, ResourceDetail
+- [ ] Save checkpoint

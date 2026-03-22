@@ -42,8 +42,8 @@ export default function Login() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8">
           <div className="flex justify-between items-center">
             <Link href="/" className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
-              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
+              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
+              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
             </Link>
             <Link href="/" className="text-xs font-bold tracking-widest text-gray-900 hover:text-gray-600">
               BACK TO HOME
@@ -56,7 +56,7 @@ export default function Login() {
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-md">
           <div className="text-center mb-10">
-            <img src={LOGO_URL} alt="KriTrim-ai" className="h-20 w-20 object-contain mx-auto mb-4" />
+            <img src={LOGO_URL} alt="Kritrim-ai" className="h-20 w-20 object-contain mx-auto mb-4" />
             <h2 className="text-3xl font-black text-gray-900 mb-2">Welcome Back</h2>
             <p className="text-sm text-gray-500">Sign in to access your account</p>
           </div>

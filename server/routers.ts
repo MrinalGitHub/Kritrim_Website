@@ -223,7 +223,7 @@ export const appRouter = router({
 
         // Send email notification to owner
         const emailContent = `
-New Form Submission from Kritrim.ai Website
+New Form Submission from Kritrim-ai Website
 
 **Name:** ${input.name}
 **Email:** ${input.email}

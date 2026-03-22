@@ -106,8 +106,8 @@ export default function About() {
           {/* Top Row: Brand Name */}
           <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
             <Link href="/" className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="KriTrim-ai" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
-              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI</span>
+              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
+              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
             </Link>
             <div></div>
           </div>
@@ -135,13 +135,13 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
           <div className="max-w-4xl">
             <span className="text-xs font-bold tracking-widest text-gray-600 block mb-4 sm:mb-6">
-              ABOUT KRITRIM.AI
+              ABOUT KRITRIM-AI
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight mb-8 sm:mb-12 text-gray-900 tracking-tight">
               Rationalising AI for the Enterprise
             </h1>
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl">
-              Kritrim.ai stands at the intersection of strategic AI consulting and hands-on implementation, delivering innovative, enterprise-grade solutions across five pillars — from AI strategy and sovereign deployment to visual inspection, agentic automation, and autonomous ClawBots — that drive meaningful business transformation across industries.
+              Kritrim-ai stands at the intersection of strategic AI consulting and hands-on implementation, delivering innovative, enterprise-grade solutions across five pillars — from AI strategy and sovereign deployment to visual inspection, agentic automation, and autonomous ClawBots — that drive meaningful business transformation across industries.
             </p>
           </div>
         </div>
@@ -406,7 +406,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h3 className="text-xs font-bold tracking-widest text-white mb-2">KRITRIM.AI</h3>
+              <h3 className="text-sm font-bold tracking-wide text-white mb-2">Kritrim-ai</h3>
               <p className="text-xs text-gray-500">Kalinga Block, RV Avaneendra, Hyderabad</p>
               <p className="text-xs text-gray-500">Telangana, India 500049</p>
               <div className="flex items-center gap-4 mt-3">

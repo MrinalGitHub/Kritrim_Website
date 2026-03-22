@@ -190,7 +190,7 @@ export default function Home() {
 
   const getShareText = (cardId: number) => {
     const card = cards[cardId - 1];
-    return `${card.title} — ${card.description} Learn more at Kritrim.ai`;
+    return `${card.title} — ${card.description} Learn more at Kritrim-ai`;
   };
 
   const handleCopyLink = (cardId: number) => {
@@ -225,7 +225,8 @@ export default function Home() {
           {/* Top Row: Brand + Logo */}
           <div className="flex justify-between items-center mb-4 sm:mb-6 lg:mb-8">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold tracking-widest text-gray-900">KRITRIM.AI ©</span>
+              <img src={LOGO_URL} alt="Kritrim-ai" className="h-12 w-12 sm:h-14 sm:w-14 object-contain" />
+              <span className="text-base sm:text-lg font-bold tracking-wide text-gray-900">Kritrim-ai</span>
             </div>
             <div></div>
           </div>
@@ -277,13 +278,13 @@ export default function Home() {
 
               {/* Description */}
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                With 50+ AI PoCs and MVPs delivered, Kritrim.ai helps your teams experiment faster, surface value earlier, and spend their experimentation currency wisely.
+                With 50+ AI PoCs and MVPs delivered, Kritrim-ai helps your teams experiment faster, surface value earlier, and spend their experimentation currency wisely.
               </p>
             </div>
 
             {/* Right Column - Logo Display (top-right aligned) */}
             <div className="hidden lg:flex col-span-1 justify-end items-start pt-4">
-              <img src={LOGO_URL_TRANSPARENT} alt="KriTrim-ai" className="w-48 h-48 xl:w-56 xl:h-56 object-contain opacity-90 drop-shadow-lg" />
+              <img src={LOGO_URL_TRANSPARENT} alt="Kritrim-ai" className="w-48 h-48 xl:w-56 xl:h-56 object-contain opacity-90 drop-shadow-lg" />
             </div>
           </div>
         </div>
@@ -403,9 +404,9 @@ export default function Home() {
                 {/* Prominent Logo */}
                 <div className="flex flex-col items-center mb-8">
                   <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 mb-3">
-                    <img src={LOGO_URL} alt="KriTrim-ai" className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 object-contain" />
+                    <img src={LOGO_URL} alt="Kritrim-ai" className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 object-contain" />
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold tracking-widest text-white">KRITRIM.AI</h3>
+                  <h3 className="text-sm sm:text-base font-bold tracking-wide text-white">Kritrim-ai</h3>
                   <p className="text-xs text-gray-400 mt-1">Affordable, low-risk AI Pilots & PoCs for MSMEs</p>
                 </div>
 
