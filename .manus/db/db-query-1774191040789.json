@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, title, thumbnailUrl FROM resources ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT id, title, thumbnailUrl FROM resources ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Micro AI Factories: Why MSMEs Don't Need a Data Centre to Win at AI",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-01-micro-ai-factories-dJJhGMCFxWPCuXVrjFhMJb.webp"
+    },
+    {
+      "id": "2",
+      "title": "The $9,400 Question: What an AI Pilot Actually Costs (And What It Shouldn't)",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-02-ai-pilot-cost-8fvjqJRrQTcxWjWB3kkPBV.webp"
+    },
+    {
+      "id": "3",
+      "title": "Sovereign AI for the Rest of Us: Building Intelligence You Actually Own",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-03-sovereign-ai-e5LZqfVqWLkVLWZLLqhMXb.webp"
+    },
+    {
+      "id": "4",
+      "title": "How a 12-Person Pharma Distributor Cut Stockouts by 34% with a $7,800 AI Pilot",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-04-pharma-stockouts-NRBxVdvYb2Ey3XRFmKkLCi.webp"
+    },
+    {
+      "id": "5",
+      "title": "Vision AI on the Shop Floor: Catching Defects a QC Team of Three Was Missing",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-05-vision-ai-defects-Uo2Gu8LCuPQHp3Zrm8uqTY.webp"
+    },
+    {
+      "id": "6",
+      "title": "From 6 Hours to 40 Minutes: Automating Invoice Processing for a Logistics MSME",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-06-invoice-automation-X6sf7HzHX58JMGQjdRwqSY.webp"
+    },
+    {
+      "id": "7",
+      "title": "Your First AI Pilot in 6 Weeks: A No-Nonsense Playbook for MSME Owners",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-07-first-ai-pilot-cCS98xvyajQG4z4chxktEk.webp"
+    },
+    {
+      "id": "8",
+      "title": "How to Evaluate an AI Vendor When You're Not Technical (And Shouldn't Have to Be)",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-08-evaluate-vendor-CrBT4hWJFxgz6kfa9azt6E.webp"
+    },
+    {
+      "id": "9",
+      "title": "Data Readiness for AI: What You Actually Need (Spoiler: Less Than You Think)",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-09-data-readiness-KWSwvYDXWuuJyaskvhJ28H.webp"
+    },
+    {
+      "id": "10",
+      "title": "India Isn't the World's Back Office Anymore. It's the Inference Engine.",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-10-india-inference-GEypgpLZXbeHM65PccH6E3.webp"
+    },
+    {
+      "id": "11",
+      "title": "Stop Calling It 'Digital Transformation.' Call It What It Is: Survival.",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-11-digital-transformation-Hu5ydETyUeoRfCpCuFMpdz.webp"
+    },
+    {
+      "id": "12",
+      "title": "Why I Left Enterprise AI to Build for the Businesses Nobody Talks About",
+      "thumbnailUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-12-left-enterprise-etvvKMdoDYinBtZCupMnVb.webp"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tthumbnailUrl\n1\tMicro AI Factories: Why MSMEs Don't Need a Data Centre to Win at AI\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-01-micro-ai-factories-dJJhGMCFxWPCuXVrjFhMJb.webp\n2\tThe $9,400 Question: What an AI Pilot Actually Costs (And What It Shouldn't)\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-02-ai-pilot-cost-8fvjqJRrQTcxWjWB3kkPBV.webp\n3\tSovereign AI for the Rest of Us: Building Intelligence You Actually Own\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-03-sovereign-ai-e5LZqfVqWLkVLWZLLqhMXb.webp\n4\tHow a 12-Person Pharma Distributor Cut Stockouts by 34% with a $7,800 AI Pilot\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-04-pharma-stockouts-NRBxVdvYb2Ey3XRFmKkLCi.webp\n5\tVision AI on the Shop Floor: Catching Defects a QC Team of Three Was Missing\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-05-vision-ai-defects-Uo2Gu8LCuPQHp3Zrm8uqTY.webp\n6\tFrom 6 Hours to 40 Minutes: Automating Invoice Processing for a Logistics MSME\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-06-invoice-automation-X6sf7HzHX58JMGQjdRwqSY.webp\n7\tYour First AI Pilot in 6 Weeks: A No-Nonsense Playbook for MSME Owners\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-07-first-ai-pilot-cCS98xvyajQG4z4chxktEk.webp\n8\tHow to Evaluate an AI Vendor When You're Not Technical (And Shouldn't Have to Be)\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-08-evaluate-vendor-CrBT4hWJFxgz6kfa9azt6E.webp\n9\tData Readiness for AI: What You Actually Need (Spoiler: Less Than You Think)\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-09-data-readiness-KWSwvYDXWuuJyaskvhJ28H.webp\n10\tIndia Isn't the World's Back Office Anymore. It's the Inference Engine.\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-10-india-inference-GEypgpLZXbeHM65PccH6E3.webp\n11\tStop Calling It 'Digital Transformation.' Call It What It Is: Survival.\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-11-digital-transformation-Hu5ydETyUeoRfCpCuFMpdz.webp\n12\tWhy I Left Enterprise AI to Build for the Businesses Nobody Talks About\thttps://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/thumb-12-left-enterprise-etvvKMdoDYinBtZCupMnVb.webp\n",
+  "stderr": "",
+  "execution_time_ms": 1549
+}

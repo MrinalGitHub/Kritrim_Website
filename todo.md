@@ -498,3 +498,11 @@
 - [x] Investigate why Resources page shows "No resources available yet"
 - [x] Fix the issue so all 12 seeded articles display correctly
 - [x] Test and save checkpoint
+
+## Phase 42 - Fix Missing Thumbnails & Dynamic Date Freshness
+- [x] Diagnose which resource thumbnails are broken/missing (IDs 1-5 returning HTTP 403)
+- [x] Generate replacement thumbnails for broken resources (5 new AI-generated images)
+- [x] Update database with new thumbnail URLs
+- [x] Implement dynamic date freshness logic (15-day spread, anchored to 27th, latest 2-3 aligned to current date)
+- [x] 13 new vitest tests for dateFreshness module (all passing)
+- [x] Test and save checkpoint

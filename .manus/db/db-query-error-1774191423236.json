@@ -1,0 +1,8 @@
+{
+  "query": "SELECT id, title, publishedAt, displayOrder FROM resources ORDER BY displayOrder ASC, id ASC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 43HDFALin8ABVVQ.9690d593b39b --database WevfgoFdJDGfdrXi6YDFPz --execute SELECT id, title, publishedAt, displayOrder FROM resources ORDER BY displayOrder ASC, id ASC;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'displayorder' in 'field list'"
+  ]
+}

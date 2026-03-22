@@ -15,6 +15,7 @@ import {
   incrementDownloadCount,
   generateSlug,
 } from "./resourceDb";
+import { applyFreshDates } from "./dateFreshness";
 
 /**
  * Simple admin auth - validates credentials and returns a token.
@@ -77,7 +78,9 @@ export const resourceRouter = router({
         .optional()
     )
     .query(async ({ input }) => {
-      return getPublishedResources(input?.category);
+      const resources = await getPublishedResources(input?.category);
+      // Apply dynamic date freshness: resources come sorted newest-first (desc publishedAt)
+      return applyFreshDates(resources);
     }),
 
   /** Get a single resource by slug (public detail page) */
