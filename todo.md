@@ -513,3 +513,8 @@
 - [x] Add Related Resources section to resource detail pages (3 same-category articles)
 - [x] Write/update tests for all three features (3 new related resources tests)
 - [x] Save checkpoint
+
+## Phase 44 - Replace Profile Photo with Correct High-Quality Image
+- [x] Upload MrinalPic.jpeg to CDN
+- [x] Update About Us page to use the new photo URL
+- [x] Save checkpoint

@@ -248,7 +248,7 @@ export default function About() {
             <div className="bg-gray-50 p-6 sm:p-8 lg:p-10 rounded-lg">
               <div className="mb-6">
                 <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/mrinal-profile-photo_8b6670db.jpg"
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/MrinalPic_63e11baf.jpeg"
                   alt="Mrinal Chakraborty"
                   className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover mb-4 border-2 border-gray-200"
                 />
