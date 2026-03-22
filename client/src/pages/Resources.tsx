@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link, useLocation } from "wouter";
 import { LOGO_URL } from "@/lib/logo";
@@ -27,6 +27,10 @@ import {
   Award,
   Star,
   Clock,
+  Link2,
+  RefreshCw,
+  Check,
+  ExternalLink,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -159,6 +163,9 @@ export default function Resources() {
   const [uploadingFile, setUploadingFile] = useState<number | null>(null);
   const [uploadingThumb, setUploadingThumb] = useState<number | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
+
+  // LinkedIn URL management state
+  const [showLinkedInPanel, setShowLinkedInPanel] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const thumbInputRef = useRef<HTMLInputElement | null>(null);
   const cardFileRefs = useRef<Record<number, HTMLInputElement | null>>({});
@@ -394,19 +401,28 @@ export default function Resources() {
               </div>
             </div>
 
-            {/* Admin: Add Resource button */}
+            {/* Admin buttons */}
             {isAdmin && (
-              <button
-                onClick={() => {
-                  resetForm();
-                  setShowForm(true);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="flex items-center gap-2 px-5 py-3 bg-gray-900 text-white text-sm font-bold tracking-wide rounded-md hover:bg-gray-800 transition-colors shrink-0"
-              >
-                <Plus className="w-4 h-4" />
-                ADD RESOURCE
-              </button>
+              <div className="flex gap-3 shrink-0">
+                <button
+                  onClick={() => setShowLinkedInPanel(true)}
+                  className="flex items-center gap-2 px-5 py-3 border-2 border-[#0A66C2] text-[#0A66C2] text-sm font-bold tracking-wide rounded-md hover:bg-[#0A66C2] hover:text-white transition-colors"
+                >
+                  <Link2 className="w-4 h-4" />
+                  LINKEDIN POSTS
+                </button>
+                <button
+                  onClick={() => {
+                    resetForm();
+                    setShowForm(true);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="flex items-center gap-2 px-5 py-3 bg-gray-900 text-white text-sm font-bold tracking-wide rounded-md hover:bg-gray-800 transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  ADD RESOURCE
+                </button>
+              </div>
             )}
           </div>
         </div>
@@ -919,6 +935,13 @@ export default function Resources() {
         </div>
       </section>
 
+      {/* Admin: LinkedIn URL Management Panel */}
+      {isAdmin && showLinkedInPanel && (
+        <LinkedInUrlPanel
+          onClose={() => setShowLinkedInPanel(false)}
+        />
+      )}
+
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-6 sm:px-12">
@@ -931,6 +954,249 @@ export default function Resources() {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+/**
+ * LinkedIn URL Management Panel
+ * Admin can paste up to 3 LinkedIn post URLs, auto-extract title/description,
+ * and save them. These are displayed on both Resources and About Us pages.
+ */
+function LinkedInUrlPanel({ onClose }: { onClose: () => void }) {
+  const [urls, setUrls] = useState<string[]>(["", "", ""]);
+  const [previews, setPreviews] = useState<
+    Array<{ title: string; description: string } | null>
+  >([null, null, null]);
+  const [extractingIdx, setExtractingIdx] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  const utils = trpc.useUtils();
+  const extractMutation = trpc.linkedinArticles.extractMetadata.useMutation();
+  const saveMutation = trpc.linkedinArticles.saveAll.useMutation({
+    onSuccess: () => {
+      toast.success("LinkedIn posts updated successfully!");
+      utils.linkedinArticles.list.invalidate();
+      onClose();
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  // Load existing articles on mount
+  const { data: existingArticles } = trpc.linkedinArticles.listAll.useQuery();
+
+  useEffect(() => {
+    if (existingArticles && existingArticles.length > 0) {
+      const activeArticles = existingArticles.filter((a) => a.isActive);
+      const newUrls = ["", "", ""];
+      const newPreviews: Array<{ title: string; description: string } | null> = [null, null, null];
+      activeArticles.forEach((article, idx) => {
+        if (idx < 3) {
+          newUrls[idx] = article.url;
+          newPreviews[idx] = {
+            title: article.title,
+            description: article.description || "",
+          };
+        }
+      });
+      setUrls(newUrls);
+      setPreviews(newPreviews);
+    }
+  }, [existingArticles]);
+
+  const handleExtract = async (idx: number) => {
+    const url = urls[idx]?.trim();
+    if (!url) {
+      toast.error("Please enter a LinkedIn URL first");
+      return;
+    }
+    if (!url.includes("linkedin.com")) {
+      toast.error("Please enter a valid LinkedIn URL");
+      return;
+    }
+
+    setExtractingIdx(idx);
+    try {
+      const metadata = await extractMutation.mutateAsync({ url });
+      const newPreviews = [...previews];
+      newPreviews[idx] = {
+        title: metadata.title,
+        description: metadata.description,
+      };
+      setPreviews(newPreviews);
+      toast.success(`Extracted metadata for post ${idx + 1}`);
+    } catch {
+      toast.error("Failed to extract metadata. You can enter title manually.");
+      // Set empty preview so user can edit manually
+      const newPreviews = [...previews];
+      newPreviews[idx] = { title: "", description: "" };
+      setPreviews(newPreviews);
+    }
+    setExtractingIdx(null);
+  };
+
+  const handleSave = () => {
+    const articles = urls
+      .map((url, idx) => {
+        if (!url.trim()) return null;
+        const preview = previews[idx];
+        return {
+          url: url.trim(),
+          title: preview?.title || "LinkedIn Post",
+          description: preview?.description || "",
+        };
+      })
+      .filter(Boolean) as Array<{ url: string; title: string; description: string }>;
+
+    if (articles.length === 0) {
+      toast.error("Please add at least one LinkedIn URL");
+      return;
+    }
+
+    setSaving(true);
+    saveMutation.mutate({ articles });
+  };
+
+  const updatePreviewField = (
+    idx: number,
+    field: "title" | "description",
+    value: string
+  ) => {
+    const newPreviews = [...previews];
+    if (!newPreviews[idx]) {
+      newPreviews[idx] = { title: "", description: "" };
+    }
+    newPreviews[idx]![field] = value;
+    setPreviews(newPreviews);
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center p-4 pt-12 overflow-y-auto">
+      <div className="bg-white rounded-lg w-full max-w-2xl shadow-2xl relative">
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+          <div className="flex items-center gap-3">
+            <svg className="w-6 h-6 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <h2 className="text-lg font-bold text-gray-900">Manage LinkedIn Posts</h2>
+          </div>
+          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+            <X className="w-5 h-5 text-gray-600" />
+          </button>
+        </div>
+
+        {/* Instructions */}
+        <div className="px-6 py-3 bg-blue-50 border-b border-blue-100">
+          <p className="text-sm text-blue-800">
+            Paste up to 3 LinkedIn post URLs below. Click "Extract" to auto-fill the title and description.
+            You can also edit them manually. These posts will appear on the About Us page and anywhere LinkedIn posts are shown.
+          </p>
+        </div>
+
+        {/* URL Inputs */}
+        <div className="p-6 space-y-6 max-h-[65vh] overflow-y-auto">
+          {[0, 1, 2].map((idx) => (
+            <div key={idx} className="border border-gray-200 rounded-lg p-4">
+              <label className="block text-xs font-bold tracking-widest text-gray-600 mb-2">
+                POST {idx + 1}
+              </label>
+
+              {/* URL input + Extract button */}
+              <div className="flex gap-2 mb-3">
+                <input
+                  type="url"
+                  value={urls[idx]}
+                  onChange={(e) => {
+                    const newUrls = [...urls];
+                    newUrls[idx] = e.target.value;
+                    setUrls(newUrls);
+                    // Clear preview when URL changes
+                    const newPreviews = [...previews];
+                    newPreviews[idx] = null;
+                    setPreviews(newPreviews);
+                  }}
+                  placeholder="https://www.linkedin.com/posts/..."
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#0A66C2] focus:border-transparent"
+                />
+                <button
+                  onClick={() => handleExtract(idx)}
+                  disabled={extractingIdx !== null || !urls[idx]?.trim()}
+                  className="px-4 py-2 bg-[#0A66C2] text-white text-xs font-bold rounded-md hover:bg-[#004182] transition-colors disabled:opacity-50 flex items-center gap-1.5 shrink-0"
+                >
+                  {extractingIdx === idx ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <RefreshCw className="w-3.5 h-3.5" />
+                  )}
+                  EXTRACT
+                </button>
+              </div>
+
+              {/* Preview / editable fields */}
+              {previews[idx] && (
+                <div className="space-y-2 bg-gray-50 rounded-md p-3">
+                  <div>
+                    <label className="block text-xs text-gray-500 mb-1">Title</label>
+                    <input
+                      type="text"
+                      value={previews[idx]!.title}
+                      onChange={(e) => updatePreviewField(idx, "title", e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-[#0A66C2]"
+                      placeholder="Post title"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-gray-500 mb-1">Description</label>
+                    <textarea
+                      value={previews[idx]!.description}
+                      onChange={(e) => updatePreviewField(idx, "description", e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-[#0A66C2]"
+                      rows={2}
+                      placeholder="Brief description of the post"
+                    />
+                  </div>
+                  <div className="flex items-center gap-1 text-xs text-green-600">
+                    <Check className="w-3 h-3" />
+                    Ready to save
+                  </div>
+                </div>
+              )}
+
+              {/* Show link to original post */}
+              {urls[idx]?.trim() && (
+                <a
+                  href={urls[idx]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-[#0A66C2] hover:underline mt-2"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  View on LinkedIn
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="flex gap-3 px-6 py-4 border-t border-gray-200">
+          <button
+            onClick={handleSave}
+            disabled={saving || saveMutation.isPending}
+            className="px-6 py-3 bg-gray-900 text-white text-sm font-bold tracking-wide rounded-md hover:bg-gray-800 transition-colors disabled:opacity-50 flex items-center gap-2"
+          >
+            {(saving || saveMutation.isPending) && <Loader2 className="w-4 h-4 animate-spin" />}
+            SAVE LINKEDIN POSTS
+          </button>
+          <button
+            onClick={onClose}
+            className="px-6 py-3 border border-gray-300 text-gray-700 text-sm font-bold tracking-wide rounded-md hover:bg-gray-50 transition-colors"
+          >
+            CANCEL
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

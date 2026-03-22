@@ -518,3 +518,13 @@
 - [x] Upload MrinalPic.jpeg to CDN
 - [x] Update About Us page to use the new photo URL
 - [x] Save checkpoint
+
+## Phase 45 - Fix Phone Number & Simple LinkedIn Admin Panel
+- [x] Fix incorrect phone number in About.tsx footer (+91 628 114 5889 everywhere)
+- [x] Build admin URL input panel: logged-in user pastes 3 LinkedIn URLs on Resources page
+- [x] Server-side OG metadata extraction from LinkedIn URLs (title, description)
+- [x] Update LinkedIn article cards to clean text-based design (no fake thumbnails)
+- [x] Scrape Mrinal's actual latest 3 LinkedIn posts and seed real data
+- [x] Test as logged-out third-party user (API returns 200 with 3 articles)
+- [x] 48 tests passing (16 LinkedIn-specific)
+- [x] Save checkpoint

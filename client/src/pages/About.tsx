@@ -15,9 +15,11 @@ function RecentPostsWidget() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
               <div key={i} className="animate-pulse">
-                <div className="bg-gray-200 h-48 rounded-lg mb-4"></div>
-                <div className="bg-gray-200 h-4 rounded w-3/4 mb-2"></div>
-                <div className="bg-gray-200 h-3 rounded w-1/2"></div>
+                <div className="bg-gray-100 rounded-lg p-6">
+                  <div className="bg-gray-200 h-4 rounded w-3/4 mb-3"></div>
+                  <div className="bg-gray-200 h-3 rounded w-full mb-2"></div>
+                  <div className="bg-gray-200 h-3 rounded w-2/3"></div>
+                </div>
               </div>
             ))}
           </div>
@@ -56,29 +58,37 @@ function RecentPostsWidget() {
               rel="noopener noreferrer"
               className="group block"
             >
-              <div className="overflow-hidden rounded-lg mb-4 border border-gray-200 group-hover:border-gray-400 transition-colors">
-                {article.coverImageUrl ? (
-                  <img
-                    src={article.coverImageUrl}
-                    alt={article.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
-                    <svg className="w-12 h-12 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                  </div>
+              <article className="border border-gray-200 rounded-lg p-6 hover:border-gray-400 hover:shadow-md transition-all h-full flex flex-col">
+                {/* LinkedIn icon + date header */}
+                <div className="flex items-center gap-2 mb-4">
+                  <svg className="w-5 h-5 text-[#0A66C2] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  </svg>
+                  {article.publishedAt && (
+                    <span className="text-xs text-gray-500">
+                      {new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                    </span>
+                  )}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug group-hover:text-gray-600 transition-colors mb-3">
+                  {article.title}
+                </h3>
+
+                {/* Description / brief */}
+                {article.description && (
+                  <p className="text-sm text-gray-600 leading-relaxed mb-4 flex-1 line-clamp-3">
+                    {article.description}
+                  </p>
                 )}
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug group-hover:text-gray-600 transition-colors mb-2">
-                {article.title}
-              </h3>
-              {article.publishedAt && (
-                <p className="text-xs text-gray-500">
-                  {new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                </p>
-              )}
+
+                {/* Read on LinkedIn link */}
+                <div className="flex items-center gap-1 text-xs font-bold text-[#0A66C2] group-hover:gap-2 transition-all mt-auto pt-3 border-t border-gray-100">
+                  READ ON LINKEDIN
+                  <ExternalLink className="w-3 h-3" />
+                </div>
+              </article>
             </a>
           ))}
         </div>
@@ -401,10 +411,10 @@ export default function About() {
               <p className="text-xs text-gray-500">Telangana, India 500049</p>
               <div className="flex items-center gap-4 mt-3">
                 <a
-                  href="tel:+919029019991"
+                  href="tel:+916281145889"
                   className="text-xs text-gray-400 hover:text-white transition-colors"
                 >
-                  +91 902 901 9991
+                  +91 628 114 5889
                 </a>
                 <a
                   href="https://wa.me/916281145889?text=Hello%20Kritrim-ai%2C%20I%20would%20like%20to%20discuss%20AI%20solutions%20for%20my%20business."

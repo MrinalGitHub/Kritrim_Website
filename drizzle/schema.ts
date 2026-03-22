@@ -84,6 +84,8 @@ export type InsertResource = typeof resources.$inferInsert;
 export const linkedinArticles = mysqlTable("linkedinArticles", {
   id: int("id").autoincrement().primaryKey(),
   title: varchar("title", { length: 500 }).notNull(),
+  /** Short description / content brief extracted from OG metadata */
+  description: text("description"),
   url: text("url").notNull(),
   coverImageUrl: text("coverImageUrl"),
   publishedAt: timestamp("publishedAt"),

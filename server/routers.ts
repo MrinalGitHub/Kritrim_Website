@@ -11,6 +11,7 @@ import { resourceRouter } from "./resourceRouter";
 import { ENV } from "./_core/env";
 import { eq, asc, desc } from "drizzle-orm";
 import { applyFreshDates } from "./dateFreshness";
+import { extractOGMetadata } from "./ogExtractor";
 import type { TrpcContext } from "./_core/context";
 
 /** Validate admin token (same pattern as resourceRouter) */
@@ -74,11 +75,59 @@ export const appRouter = router({
       return db.select().from(linkedinArticles).orderBy(asc(linkedinArticles.displayOrder));
     }),
 
+    /** Admin: extract OG metadata from a LinkedIn URL */
+    extractMetadata: publicProcedure
+      .input(z.object({ url: z.string().url() }))
+      .mutation(async ({ input, ctx }) => {
+        assertAdmin(ctx);
+        const metadata = await extractOGMetadata(input.url);
+        return metadata;
+      }),
+
+    /** Admin: save/update all 3 LinkedIn articles at once */
+    saveAll: publicProcedure
+      .input(
+        z.object({
+          articles: z.array(
+            z.object({
+              url: z.string().url(),
+              title: z.string().min(1),
+              description: z.string().optional(),
+            })
+          ).min(1).max(3),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        assertAdmin(ctx);
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+        // Deactivate all existing articles
+        await db.update(linkedinArticles).set({ isActive: false });
+
+        // Insert/update the new articles
+        for (let i = 0; i < input.articles.length; i++) {
+          const article = input.articles[i];
+          await db.insert(linkedinArticles).values({
+            title: article.title,
+            description: article.description || null,
+            url: article.url,
+            coverImageUrl: null,
+            publishedAt: new Date(),
+            displayOrder: i + 1,
+            isActive: true,
+          });
+        }
+
+        return { success: true };
+      }),
+
     /** Admin: create a new LinkedIn article */
     create: publicProcedure
       .input(
         z.object({
           title: z.string().min(1),
+          description: z.string().optional(),
           url: z.string().url(),
           coverImageUrl: z.string().optional(),
           publishedAt: z.string().optional(),
@@ -92,6 +141,7 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
         await db.insert(linkedinArticles).values({
           title: input.title,
+          description: input.description || null,
           url: input.url,
           coverImageUrl: input.coverImageUrl || null,
           publishedAt: input.publishedAt ? new Date(input.publishedAt) : null,
@@ -107,6 +157,7 @@ export const appRouter = router({
         z.object({
           id: z.number(),
           title: z.string().min(1).optional(),
+          description: z.string().optional(),
           url: z.string().url().optional(),
           coverImageUrl: z.string().optional(),
           publishedAt: z.string().optional(),
@@ -121,6 +172,7 @@ export const appRouter = router({
         const { id, ...data } = input;
         const updateData: Record<string, unknown> = {};
         if (data.title !== undefined) updateData.title = data.title;
+        if (data.description !== undefined) updateData.description = data.description;
         if (data.url !== undefined) updateData.url = data.url;
         if (data.coverImageUrl !== undefined) updateData.coverImageUrl = data.coverImageUrl;
         if (data.publishedAt !== undefined) updateData.publishedAt = new Date(data.publishedAt);

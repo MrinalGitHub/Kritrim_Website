@@ -209,6 +209,81 @@ describe("linkedinArticles", () => {
     });
   });
 
+  describe("saveAll (admin)", () => {
+    it("should save multiple LinkedIn articles at once", async () => {
+      const caller = createAdminCaller();
+      const result = await caller.linkedinArticles.saveAll({
+        articles: [
+          {
+            url: "https://www.linkedin.com/feed/update/urn:li:activity:test1/",
+            title: "Test SaveAll Article 1",
+            description: "Description for article 1",
+          },
+          {
+            url: "https://www.linkedin.com/feed/update/urn:li:activity:test2/",
+            title: "Test SaveAll Article 2",
+            description: "Description for article 2",
+          },
+        ],
+      });
+
+      expect(result.success).toBe(true);
+
+      // Verify the new articles are active
+      const publicCaller = createPublicCaller();
+      const listed = await publicCaller.linkedinArticles.list();
+      expect(listed.length).toBe(2);
+      expect(listed[0].title).toBe("Test SaveAll Article 1");
+      expect(listed[1].title).toBe("Test SaveAll Article 2");
+
+      // Track for cleanup
+      const db = await getDb();
+      if (db) {
+        const rows = await db.select().from(linkedinArticles).where(eq(linkedinArticles.isActive, true));
+        rows.forEach((r) => testArticleIds.push(r.id));
+      }
+    });
+
+    it("should reject saveAll without admin token", async () => {
+      const caller = createPublicCaller();
+      await expect(
+        caller.linkedinArticles.saveAll({
+          articles: [{ url: "https://www.linkedin.com/test/", title: "Hack", description: "" }],
+        })
+      ).rejects.toThrow("Invalid admin credentials");
+    });
+
+    it("should reject saveAll with more than 3 articles", async () => {
+      const caller = createAdminCaller();
+      await expect(
+        caller.linkedinArticles.saveAll({
+          articles: [
+            { url: "https://www.linkedin.com/1/", title: "A", description: "" },
+            { url: "https://www.linkedin.com/2/", title: "B", description: "" },
+            { url: "https://www.linkedin.com/3/", title: "C", description: "" },
+            { url: "https://www.linkedin.com/4/", title: "D", description: "" },
+          ],
+        })
+      ).rejects.toThrow();
+    });
+  });
+
+  describe("extractMetadata (admin)", () => {
+    it("should reject extractMetadata without admin token", async () => {
+      const caller = createPublicCaller();
+      await expect(
+        caller.linkedinArticles.extractMetadata({ url: "https://www.linkedin.com/test/" })
+      ).rejects.toThrow("Invalid admin credentials");
+    });
+
+    it("should reject extractMetadata with invalid URL", async () => {
+      const caller = createAdminCaller();
+      await expect(
+        caller.linkedinArticles.extractMetadata({ url: "not-a-url" })
+      ).rejects.toThrow();
+    });
+  });
+
   describe("listAll (admin)", () => {
     it("should return all articles including inactive ones", async () => {
       const caller = createAdminCaller();

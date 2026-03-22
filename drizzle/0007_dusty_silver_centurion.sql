@@ -1,0 +1,1 @@
+ALTER TABLE `linkedinArticles` ADD `description` text;
