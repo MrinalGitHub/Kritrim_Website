@@ -9,6 +9,7 @@ import {
   getPublishedResources,
   getResourceBySlug,
   getResourceById,
+  getRelatedResources,
   updateResource,
   deleteResource,
   incrementViewCount,
@@ -94,6 +95,14 @@ export const resourceRouter = router({
       // Increment view count asynchronously
       incrementViewCount(resource.id).catch(() => {});
       return resource;
+    }),
+
+  /** Get related resources by category (excluding current) */
+  related: publicProcedure
+    .input(z.object({ id: z.number(), category: z.string() }))
+    .query(async ({ input }) => {
+      const related = await getRelatedResources(input.id, input.category, 3);
+      return applyFreshDates(related);
     }),
 
   /** Track a download */

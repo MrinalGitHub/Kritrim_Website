@@ -10,6 +10,7 @@ import { notifyOwner } from "./_core/notification";
 import { resourceRouter } from "./resourceRouter";
 import { ENV } from "./_core/env";
 import { eq, asc, desc } from "drizzle-orm";
+import { applyFreshDates } from "./dateFreshness";
 import type { TrpcContext } from "./_core/context";
 
 /** Validate admin token (same pattern as resourceRouter) */
@@ -60,7 +61,9 @@ export const appRouter = router({
     list: publicProcedure.query(async () => {
       const db = await getDb();
       if (!db) return [];
-      return db.select().from(linkedinArticles).where(eq(linkedinArticles.isActive, true)).orderBy(asc(linkedinArticles.displayOrder)).limit(3);
+      const articles = await db.select().from(linkedinArticles).where(eq(linkedinArticles.isActive, true)).orderBy(asc(linkedinArticles.displayOrder)).limit(3);
+      // Apply dynamic date freshness so LinkedIn articles always look recently posted
+      return applyFreshDates(articles);
     }),
 
     /** Admin: list all articles including inactive */

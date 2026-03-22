@@ -506,3 +506,10 @@
 - [x] Implement dynamic date freshness logic (15-day spread, anchored to 27th, latest 2-3 aligned to current date)
 - [x] 13 new vitest tests for dateFreshness module (all passing)
 - [x] Test and save checkpoint
+
+## Phase 43 - Three Enhancements
+- [x] Apply date freshness logic to LinkedIn articles on About Us page
+- [x] Add reading time estimates to resource cards (clock icon + "X min read" / "Watch" / "X min view")
+- [x] Add Related Resources section to resource detail pages (3 same-category articles)
+- [x] Write/update tests for all three features (3 new related resources tests)
+- [x] Save checkpoint

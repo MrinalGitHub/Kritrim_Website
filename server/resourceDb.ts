@@ -1,4 +1,4 @@
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, desc, and, ne, sql } from "drizzle-orm";
 import { resources, type Resource, type InsertResource } from "../drizzle/schema";
 import { getDb } from "./db";
 
@@ -110,6 +110,30 @@ export async function incrementDownloadCount(id: number): Promise<void> {
     .update(resources)
     .set({ downloadCount: sql`${resources.downloadCount} + 1` })
     .where(eq(resources.id, id));
+}
+
+/**
+ * Get related resources: same category, excluding the current resource, limited to 3
+ */
+export async function getRelatedResources(
+  currentId: number,
+  category: string,
+  limit: number = 3
+): Promise<Resource[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select()
+    .from(resources)
+    .where(
+      and(
+        eq(resources.status, "published"),
+        eq(resources.category, category as "whitepaper" | "case_study" | "guide" | "blog_post"),
+        ne(resources.id, currentId)
+      )
+    )
+    .orderBy(desc(resources.publishedAt))
+    .limit(limit);
 }
 
 /**

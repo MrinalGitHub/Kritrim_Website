@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link, useParams } from "wouter";
 import { LOGO_URL } from "@/lib/logo";
@@ -17,6 +17,8 @@ import {
   BookOpen,
   Play,
   PenTool,
+  ArrowRight,
+  Clock,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -439,6 +441,14 @@ export default function ResourceDetail() {
           </div>
         </div>
 
+        {/* Related Resources */}
+        {resource && (
+          <RelatedResources
+            resourceId={resource.id}
+            category={resource.category}
+          />
+        )}
+
         {/* WhatsApp CTA */}
         <div className="bg-green-50 border border-green-200 rounded-lg p-8 text-center mb-10">
           <h3 className="text-xl font-bold text-gray-900 mb-3">
@@ -476,6 +486,157 @@ export default function ResourceDetail() {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+/**
+ * Estimate reading time based on content length.
+ */
+function estimateReadingTime(
+  content: string | null | undefined,
+  description: string | null | undefined,
+  contentType: string
+): string {
+  if (contentType === "video" || contentType === "demo") return "Watch";
+  const text = content || description || "";
+  const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(2, Math.ceil(wordCount / 200));
+  if (contentType === "whitepaper") return `${Math.max(5, minutes)} min read`;
+  if (contentType === "infographic") return "2 min view";
+  return `${minutes} min read`;
+}
+
+/**
+ * Related Resources section component.
+ * Fetches up to 3 resources in the same category, excluding the current one.
+ */
+function RelatedResources({
+  resourceId,
+  category,
+}: {
+  resourceId: number;
+  category: string;
+}) {
+  const queryInput = useMemo(
+    () => ({ id: resourceId, category }),
+    [resourceId, category]
+  );
+  const { data: related, isLoading } = trpc.resources.related.useQuery(queryInput);
+
+  if (isLoading) {
+    return (
+      <div className="mb-10 pt-8 border-t border-gray-200">
+        <h3 className="text-xs font-bold tracking-widest text-gray-600 mb-6">
+          RELATED RESOURCES
+        </h3>
+        <div className="flex justify-center py-8">
+          <Loader2 className="w-6 h-6 animate-spin text-gray-300" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!related || related.length === 0) return null;
+
+  return (
+    <div className="mb-10 pt-8 border-t border-gray-200">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-xs font-bold tracking-widest text-gray-600">
+          RELATED RESOURCES
+        </h3>
+        <Link
+          href="/resources"
+          className="text-xs font-bold tracking-widest text-gray-500 hover:text-gray-900 flex items-center gap-1 transition-colors"
+        >
+          VIEW ALL <ArrowRight className="w-3 h-3" />
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {related.map((item) => {
+          const ContentIcon =
+            contentTypeIcons[item.contentType || "writeup"] || FileText;
+          const contentLabel =
+            contentTypeLabels[item.contentType || "writeup"] || "Article";
+          return (
+            <Link
+              key={item.id}
+              href={`/resources/${item.slug}`}
+              className="group block"
+            >
+              <article className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-all h-full flex flex-col">
+                {/* Thumbnail */}
+                <div className="aspect-[16/9] bg-gray-100 overflow-hidden">
+                  {item.thumbnailUrl ? (
+                    <img
+                      src={item.thumbnailUrl}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <FileText className="w-10 h-10 text-gray-300" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="p-4 flex-1 flex flex-col">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span
+                      className={`px-2 py-0.5 text-[10px] font-bold rounded ${
+                        categoryColors[item.category] ||
+                        "bg-gray-100 text-gray-600"
+                      }`}
+                    >
+                      {item.category.replace("_", " ").toUpperCase()}
+                    </span>
+                    <span className="flex items-center gap-1 text-[10px] font-medium text-gray-500">
+                      <ContentIcon className="w-2.5 h-2.5" />
+                      {contentLabel}
+                    </span>
+                  </div>
+
+                  <h4 className="text-sm font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-gray-600 transition-colors">
+                    {item.title}
+                  </h4>
+
+                  <p className="text-xs text-gray-500 line-clamp-2 flex-1 mb-3">
+                    {item.description}
+                  </p>
+
+                  <div className="flex items-center justify-between text-[10px] text-gray-400 pt-2 border-t border-gray-100">
+                    <div className="flex items-center gap-1">
+                      {item.publishedAt && (
+                        <span>
+                          {new Date(item.publishedAt).toLocaleDateString(
+                            "en-US",
+                            { month: "short", day: "numeric", year: "numeric" }
+                          )}
+                        </span>
+                      )}
+                      <span className="flex items-center gap-0.5">
+                        <span>·</span>
+                        <Clock className="w-2.5 h-2.5" />
+                        <span>
+                          {estimateReadingTime(
+                            item.content,
+                            item.description,
+                            item.contentType || "writeup"
+                          )}
+                        </span>
+                      </span>
+                    </div>
+                    <span className="font-bold text-gray-900 flex items-center gap-0.5 group-hover:gap-1 transition-all">
+                      READ <ArrowRight className="w-2.5 h-2.5" />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }

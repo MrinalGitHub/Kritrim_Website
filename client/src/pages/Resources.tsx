@@ -26,6 +26,7 @@ import {
   Image,
   Award,
   Star,
+  Clock,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -72,6 +73,36 @@ const contentTypeLabels: Record<string, string> = {
   infographic: "Infographic",
   whitepaper: "PDF",
 };
+
+/**
+ * Estimate reading time based on content length.
+ * Average reading speed: ~200 words per minute.
+ * Falls back to description length with a minimum of 2 min.
+ */
+function estimateReadingTime(
+  content: string | null | undefined,
+  description: string | null | undefined,
+  contentType: string
+): string {
+  // Video/demo types show watch time instead
+  if (contentType === "video" || contentType === "demo") {
+    return "Watch";
+  }
+
+  const text = content || description || "";
+  const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(2, Math.ceil(wordCount / 200));
+
+  // Cap at reasonable reading times based on content type
+  if (contentType === "whitepaper") {
+    return `${Math.max(5, minutes)} min read`;
+  }
+  if (contentType === "infographic") {
+    return "2 min view";
+  }
+
+  return `${minutes} min read`;
+}
 
 function getAcceptedFileTypes(contentType: string): string {
   switch (contentType) {
@@ -725,7 +756,7 @@ export default function Resources() {
                           </p>
 
                           <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-                            <div className="text-xs text-gray-500">
+                            <div className="text-xs text-gray-500 flex items-center gap-1 flex-wrap">
                               {resource.author && <span>{resource.author}</span>}
                               {resource.author && resource.publishedAt && <span> · </span>}
                               {resource.publishedAt && (
@@ -737,6 +768,11 @@ export default function Resources() {
                                   })}
                                 </span>
                               )}
+                              <span className="flex items-center gap-0.5 text-gray-400">
+                                <span>·</span>
+                                <Clock className="w-3 h-3" />
+                                <span>{estimateReadingTime(resource.content, resource.description, resource.contentType)}</span>
+                              </span>
                             </div>
                             <span className="text-xs font-bold text-gray-900 flex items-center gap-1 group-hover:gap-2 transition-all">
                               {ctaText} <ArrowRight className="w-3 h-3" />

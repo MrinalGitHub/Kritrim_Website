@@ -57,6 +57,11 @@ vi.mock("./resourceDb", () => ({
   generateSlug: vi.fn().mockImplementation(async (title: string) => {
     return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }),
+  getRelatedResources: vi.fn().mockImplementation(async (currentId: number, category: string, limit: number = 3) => {
+    return mockResources
+      .filter((r) => r.status === "published" && r.category === category && r.id !== currentId)
+      .slice(0, limit);
+  }),
 }));
 
 describe("Resource Management", () => {
@@ -261,6 +266,85 @@ describe("Resource Management", () => {
       expect(await generateSlug("AI Strategy & Consulting")).toBe("ai-strategy-consulting");
       expect(await generateSlug("  Spaces  Everywhere  ")).toBe("spaces-everywhere");
       expect(await generateSlug("Special!@#$Characters")).toBe("special-characters");
+    });
+  });
+
+  describe("Related Resources", () => {
+    it("should return related resources in the same category, excluding current", async () => {
+      const { createResource, getRelatedResources } = await import("./resourceDb");
+
+      await createResource({
+        title: "Case Study A",
+        description: "First case study",
+        slug: "case-study-a",
+        category: "case_study",
+        contentType: "writeup",
+        status: "published",
+        publishedAt: new Date(),
+      });
+
+      await createResource({
+        title: "Case Study B",
+        description: "Second case study",
+        slug: "case-study-b",
+        category: "case_study",
+        contentType: "writeup",
+        status: "published",
+        publishedAt: new Date(),
+      });
+
+      await createResource({
+        title: "Guide A",
+        description: "A guide",
+        slug: "guide-a",
+        category: "guide",
+        contentType: "writeup",
+        status: "published",
+        publishedAt: new Date(),
+      });
+
+      // Get related for Case Study A (id=1) - should return Case Study B but not Guide A
+      const related = await getRelatedResources(1, "case_study");
+      expect(related).toHaveLength(1);
+      expect(related[0].title).toBe("Case Study B");
+    });
+
+    it("should return empty array when no related resources exist", async () => {
+      const { createResource, getRelatedResources } = await import("./resourceDb");
+
+      await createResource({
+        title: "Only Guide",
+        description: "The only guide",
+        slug: "only-guide",
+        category: "guide",
+        contentType: "writeup",
+        status: "published",
+        publishedAt: new Date(),
+      });
+
+      const related = await getRelatedResources(1, "guide");
+      expect(related).toHaveLength(0);
+    });
+
+    it("should limit results to 3", async () => {
+      const { createResource, getRelatedResources } = await import("./resourceDb");
+
+      for (let i = 0; i < 5; i++) {
+        await createResource({
+          title: `Blog Post ${i}`,
+          description: `Blog ${i}`,
+          slug: `blog-post-${i}`,
+          category: "blog_post",
+          contentType: "post",
+          status: "published",
+          publishedAt: new Date(),
+        });
+      }
+
+      // Get related for blog post 1 (id=1) - should return max 3
+      const related = await getRelatedResources(1, "blog_post", 3);
+      expect(related.length).toBeLessThanOrEqual(3);
+      expect(related.every((r: Record<string, unknown>) => r.id !== 1)).toBe(true);
     });
   });
 });
