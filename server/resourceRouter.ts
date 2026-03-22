@@ -31,8 +31,13 @@ function validateAdminToken(token: string | undefined): boolean {
   }
 }
 
-/** Admin-gated procedure using simple token auth */
+/** Admin-gated procedure: accepts either simple token auth OR OAuth admin role */
 const simpleAdminProcedure = publicProcedure.use(async (opts) => {
+  // Allow OAuth-authenticated admin users
+  if (opts.ctx.user && opts.ctx.user.role === "admin") {
+    return opts.next({ ctx: opts.ctx });
+  }
+  // Fall back to simple token auth
   const token = opts.ctx.req.headers["x-admin-token"] as string | undefined;
   if (!validateAdminToken(token)) {
     throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });

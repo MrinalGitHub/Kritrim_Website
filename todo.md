@@ -493,3 +493,8 @@
 - [x] Seeded 3 articles into database
 - [x] Wrote 11 vitest tests (all passing)
 - [x] Save checkpoint
+
+## Phase 41 - Bug Fix: Empty Resources Page
+- [x] Investigate why Resources page shows "No resources available yet"
+- [x] Fix the issue so all 12 seeded articles display correctly
+- [x] Test and save checkpoint

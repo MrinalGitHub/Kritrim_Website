@@ -10,6 +10,7 @@ import { notifyOwner } from "./_core/notification";
 import { resourceRouter } from "./resourceRouter";
 import { ENV } from "./_core/env";
 import { eq, asc, desc } from "drizzle-orm";
+import type { TrpcContext } from "./_core/context";
 
 /** Validate admin token (same pattern as resourceRouter) */
 function validateAdminToken(token: string | undefined): boolean {
@@ -20,6 +21,19 @@ function validateAdminToken(token: string | undefined): boolean {
     return username === ENV.adminUsername && password === ENV.adminPassword;
   } catch {
     return false;
+  }
+}
+
+/** Check if request is from an admin (OAuth admin role OR simple token) */
+function assertAdmin(ctx: TrpcContext): void {
+  // Allow OAuth-authenticated admin users
+  if (ctx.user && ctx.user.role === "admin") {
+    return;
+  }
+  // Fall back to simple token auth
+  const token = ctx.req.headers["x-admin-token"] as string | undefined;
+  if (!validateAdminToken(token)) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
   }
 }
 
@@ -51,10 +65,7 @@ export const appRouter = router({
 
     /** Admin: list all articles including inactive */
     listAll: publicProcedure.query(async ({ ctx }) => {
-      const token = ctx.req.headers["x-admin-token"] as string | undefined;
-      if (!validateAdminToken(token)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
-      }
+      assertAdmin(ctx);
       const db = await getDb();
       if (!db) return [];
       return db.select().from(linkedinArticles).orderBy(asc(linkedinArticles.displayOrder));
@@ -73,10 +84,7 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ input, ctx }) => {
-        const token = ctx.req.headers["x-admin-token"] as string | undefined;
-        if (!validateAdminToken(token)) {
-          throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
-        }
+        assertAdmin(ctx);
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
         await db.insert(linkedinArticles).values({
@@ -104,10 +112,7 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ input, ctx }) => {
-        const token = ctx.req.headers["x-admin-token"] as string | undefined;
-        if (!validateAdminToken(token)) {
-          throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
-        }
+        assertAdmin(ctx);
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
         const { id, ...data } = input;
@@ -126,10 +131,7 @@ export const appRouter = router({
     delete: publicProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input, ctx }) => {
-        const token = ctx.req.headers["x-admin-token"] as string | undefined;
-        if (!validateAdminToken(token)) {
-          throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin credentials" });
-        }
+        assertAdmin(ctx);
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
         await db.delete(linkedinArticles).where(eq(linkedinArticles.id, input.id));
