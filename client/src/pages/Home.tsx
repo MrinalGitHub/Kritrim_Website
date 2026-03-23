@@ -163,6 +163,71 @@ export default function Home() {
       }
       el.setAttribute("content", content);
     });
+
+    // Inject page-specific JSON-LD (ProfessionalService for Home)
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Kritrim-ai",
+      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/og-home_5171076b.png",
+      "description": "Affordable, low-risk AI Pilots & PoCs for MSMEs. Your AI Partner for Pilots & PoCs starting at $9,402.",
+      "url": "https://kritrim-ai.com",
+      "telephone": "+91-628-114-5889",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kalinga Block, RV Avaneendra",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "500049",
+        "addressCountry": "IN"
+      },
+      "priceRange": "From $9,402",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "AI Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "AI Strategy & Consulting", "description": "Free consultation over your current AS-IS process with a clear AI action plan." }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Sovereign AI & LCNC Accelerators", "description": "Build AI capabilities with data sovereignty, compliance, and team independence." }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "AI-Powered Visual Inspection", "description": "Vision AI solutions for inspection and fault detection." }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Agentic Process Automation", "description": "Digital colleagues that handle repetitive work reliably." }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "ClawBot Strategy & Development", "description": "Your first autonomous AI team member working alongside your people 24/7." }
+          }
+        ]
+      }
+    };
+
+    let scriptEl = document.querySelector('script[data-jsonld="home"]') as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement("script");
+      scriptEl.type = "application/ld+json";
+      scriptEl.setAttribute("data-jsonld", "home");
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify(jsonLd);
+
+    return () => {
+      scriptEl?.remove();
+    };
   }, []);
 
   // Close video fullscreen on Escape key

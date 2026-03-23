@@ -129,6 +129,50 @@ export default function About() {
       }
       el.setAttribute("content", content);
     });
+
+    // Inject page-specific JSON-LD (AboutPage schema)
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About Kritrim-ai",
+      "description": "Kritrim-ai stands at the intersection of strategic AI consulting and hands-on implementation, delivering innovative, enterprise-grade solutions that drive meaningful business transformation.",
+      "url": "https://kritrim-ai.com/about",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Kritrim-ai",
+        "description": "AI transformation partner helping MSMEs, Research Labs & Startups adopt AI affordably through pilots and proofs-of-concept.",
+        "foundingDate": "2024",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kalinga Block, RV Avaneendra",
+          "addressLocality": "Hyderabad",
+          "addressRegion": "Telangana",
+          "postalCode": "500049",
+          "addressCountry": "IN"
+        },
+        "knowsAbout": [
+          "AI Strategy & Consulting",
+          "Sovereign AI & LCNC Accelerators",
+          "AI-Powered Visual Inspection",
+          "Agentic Process Automation",
+          "ClawBot Strategy & Development"
+        ],
+        "slogan": "Rationalising AI for the Enterprise"
+      }
+    };
+
+    let scriptEl = document.querySelector('script[data-jsonld="about"]') as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement("script");
+      scriptEl.type = "application/ld+json";
+      scriptEl.setAttribute("data-jsonld", "about");
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify(jsonLd);
+
+    return () => {
+      scriptEl?.remove();
+    };
   }, []);
 
   return (

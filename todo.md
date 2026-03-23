@@ -598,4 +598,14 @@
 - [x] Add OG meta tags to About page
 - [x] Add fallback OG meta tags in index.html for non-JS crawlers
 - [x] Test meta tags render correctly
+- [x] Save checkpoint
+
+## Phase 54 - JSON-LD Structured Data for SEO
+- [x] Create Organization schema (name, logo, url, contactPoint, sameAs)
+- [x] Create Service schemas for all 5 services (Consult, Accelerate, Vision, Automate, ClawBot)
+- [x] Create WebSite schema with publisher
+- [x] Add JSON-LD to index.html as static fallback for crawlers
+- [x] Add dynamic JSON-LD injection via useEffect on Home page (ProfessionalService + OfferCatalog)
+- [x] Add dynamic JSON-LD injection via useEffect on About page (AboutPage schema)
+- [x] Validate JSON-LD structure with vitest (18 tests pass)
 - [ ] Save checkpoint
