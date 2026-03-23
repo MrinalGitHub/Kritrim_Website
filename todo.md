@@ -608,4 +608,14 @@
 - [x] Add dynamic JSON-LD injection via useEffect on Home page (ProfessionalService + OfferCatalog)
 - [x] Add dynamic JSON-LD injection via useEffect on About page (AboutPage schema)
 - [x] Validate JSON-LD structure with vitest (18 tests pass)
+- [x] Save checkpoint
+
+## Phase 55 - Scrolling Client Logo Ribbon
+- [x] Search and download logos for Neuro Alert, Alcon, Relanto.io, Locuz-SHI
+- [x] Upload logos via manus-upload-file --webdev
+- [x] Create scrolling marquee ribbon component with shortened client text
+- [x] Place ribbon above "Let's Explore Together" section on Home page
+- [x] Test on desktop and mobile viewports
 - [ ] Save checkpoint
+- [x] Remove backgrounds from all 4 client logos (Neuro Alert, Alcon, Relanto.io, Locuz-SHI)
+- [x] Re-upload transparent logos and update ClientLogoRibbon component

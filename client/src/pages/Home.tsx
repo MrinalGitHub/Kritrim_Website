@@ -7,6 +7,7 @@ import { Link, useLocation } from "wouter";
 import { LOGO_URL, LOGO_URL_TRANSPARENT } from "@/lib/logo";
 import MobileHeader from "@/components/MobileHeader";
 import FloatingActions from "@/components/FloatingActions";
+import ClientLogoRibbon from "@/components/ClientLogoRibbon";
 
 /**
  * DESIGN PHILOSOPHY: Minimalist, Clean, Professional
@@ -400,6 +401,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* CLIENT LOGO RIBBON */}
+      <ClientLogoRibbon />
 
       {/* BOTTOM SECTION - Split Layout */}
       <section className="bg-white border-b border-gray-300">
