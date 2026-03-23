@@ -33,6 +33,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import MobileHeader from "@/components/MobileHeader";
+import FloatingActions from "@/components/FloatingActions";
 
 const CATEGORIES = [
   { value: "all", label: "All Resources", icon: BookOpen },
@@ -937,6 +938,9 @@ export default function Resources() {
           </div>
         </div>
       </footer>
+
+      {/* Floating WhatsApp + Back to Top */}
+      <FloatingActions whatsappMessage="Hello Kritrim-ai, I was browsing your Resources page and would like to discuss AI solutions." />
     </div>
   );
 }

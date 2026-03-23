@@ -3,6 +3,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { LOGO_URL } from "@/lib/logo";
 import { trpc } from "@/lib/trpc";
 import MobileHeader from "@/components/MobileHeader";
+import FloatingActions from "@/components/FloatingActions";
 
 function RecentPostsWidget() {
   const { data: articles, isLoading } = trpc.linkedinArticles.list.useQuery();
@@ -413,6 +414,9 @@ export default function About() {
           </div>
         </div>
       </footer>
+
+      {/* Floating WhatsApp + Back to Top */}
+      <FloatingActions whatsappMessage="Hello Kritrim-ai, I visited your About page and would like to discuss AI solutions for my business." />
     </div>
   );
 }

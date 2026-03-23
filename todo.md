@@ -568,4 +568,16 @@
 - [x] Fix Login page header mobile layout
 - [x] Fix any other mobile layout issues found during audit (footers, cards, content sections)
 - [x] Test all pages on mobile viewport after fixes
+- [x] Save checkpoint
+
+## Phase 51 - Sticky WhatsApp FAB & Back-to-Top Button (Mobile)
+- [x] Create shared FloatingActions component with WhatsApp FAB and Back-to-top button
+- [x] WhatsApp FAB: green, bottom-right corner, visible on mobile, sticky
+- [x] Back-to-top button: appears after scrolling down, smooth scroll to top
+- [x] Integrate FloatingActions into Home page
+- [x] Integrate FloatingActions into About page
+- [x] Integrate FloatingActions into Resources page
+- [x] Integrate FloatingActions into ResourceDetail page
+- [x] Integrate FloatingActions into Login page
+- [x] Test on mobile viewport
 - [ ] Save checkpoint

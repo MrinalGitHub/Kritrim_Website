@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import MobileHeader from "@/components/MobileHeader";
+import FloatingActions from "@/components/FloatingActions";
 
 const categoryLabels: Record<string, string> = {
   whitepaper: "Whitepaper",
@@ -469,6 +470,9 @@ export default function ResourceDetail() {
           </div>
         </div>
       </footer>
+
+      {/* Floating WhatsApp + Back to Top */}
+      <FloatingActions />
     </div>
   );
 }

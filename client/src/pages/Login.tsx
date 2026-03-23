@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { Link, useLocation } from "wouter";
 import { LOGO_URL } from "@/lib/logo";
 import MobileHeader from "@/components/MobileHeader";
+import FloatingActions from "@/components/FloatingActions";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -113,6 +114,9 @@ export default function Login() {
           </div>
         </div>
       </main>
+
+      {/* Floating WhatsApp + Back to Top */}
+      <FloatingActions whatsappMessage="Hi Kritrim-ai, I need access to the platform." />
     </div>
   );
 }

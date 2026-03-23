@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
 import { LOGO_URL, LOGO_URL_TRANSPARENT } from "@/lib/logo";
 import MobileHeader from "@/components/MobileHeader";
+import FloatingActions from "@/components/FloatingActions";
 
 /**
  * DESIGN PHILOSOPHY: Minimalist, Clean, Professional
@@ -811,6 +812,9 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* Floating WhatsApp + Back to Top */}
+      <FloatingActions />
     </div>
   );
 }
