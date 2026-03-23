@@ -101,6 +101,9 @@ jspm_packages/
 tmp/
 temp/
 
+# Manus logs
+.manus-logs/
+
 # Database
 *.db
 *.sqlite
