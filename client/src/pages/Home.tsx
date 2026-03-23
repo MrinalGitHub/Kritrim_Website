@@ -135,6 +135,36 @@ export default function Home() {
     setIsVideoFullscreen(prev => !prev);
   }, []);
 
+  // Set OG meta tags for social sharing
+  useEffect(() => {
+    document.title = "Kritrim-ai | Affordable AI Pilots & PoCs for MSMEs";
+
+    const metaTags: Record<string, string> = {
+      "og:title": "Kritrim-ai | Affordable AI Pilots & PoCs for MSMEs",
+      "og:description": "Your AI Partner for Pilots & PoCs. Affordable, low-risk AI solutions starting at $9,402 for MSMEs, Research Labs & Startups.",
+      "og:image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/og-home_5171076b.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:type": "website",
+      "og:site_name": "Kritrim-ai",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Kritrim-ai | Affordable AI Pilots & PoCs for MSMEs",
+      "twitter:description": "Your AI Partner for Pilots & PoCs. Affordable, low-risk AI solutions starting at $9,402.",
+      "twitter:image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/og-home_5171076b.png",
+    };
+
+    Object.entries(metaTags).forEach(([property, content]) => {
+      const attr = property.startsWith("twitter:") ? "name" : "property";
+      let el = document.querySelector(`meta[${attr}="${property}"]`) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, property);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    });
+  }, []);
+
   // Close video fullscreen on Escape key
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { LOGO_URL } from "@/lib/logo";
@@ -100,6 +101,36 @@ function RecentPostsWidget() {
 }
 
 export default function About() {
+  // Set OG meta tags for social sharing
+  useEffect(() => {
+    document.title = "About Kritrim-ai | AI Transformation Partner";
+
+    const metaTags: Record<string, string> = {
+      "og:title": "About Kritrim-ai | AI Transformation Partner",
+      "og:description": "Helping MSMEs, Research Labs & Startups adopt AI affordably. Learn about our mission, team, and approach to AI transformation.",
+      "og:image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/og-about_893ce5ec.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:type": "website",
+      "og:site_name": "Kritrim-ai",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "About Kritrim-ai | AI Transformation Partner",
+      "twitter:description": "Helping MSMEs, Research Labs & Startups adopt AI affordably.",
+      "twitter:image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029485756/WevfgoFdJDGfdrXi6YDFPz/og-about_893ce5ec.png",
+    };
+
+    Object.entries(metaTags).forEach(([property, content]) => {
+      const attr = property.startsWith("twitter:") ? "name" : "property";
+      let el = document.querySelector(`meta[${attr}="${property}"]`) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, property);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    });
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans">
       {/* HEADER */}
