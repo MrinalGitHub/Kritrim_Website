@@ -10,6 +10,7 @@ import Resources from "./pages/Resources";
 import ResourceDetail from "./pages/ResourceDetail";
 import AdminResources from "./pages/AdminResources";
 import Login from "./pages/Login";
+import CookieConsent from "./components/CookieConsent";
 
 function Router() {
   return (
@@ -34,6 +35,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <CookieConsent />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

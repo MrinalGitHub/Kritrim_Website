@@ -580,4 +580,12 @@
 - [x] Integrate FloatingActions into ResourceDetail page
 - [x] Integrate FloatingActions into Login page
 - [x] Test on mobile viewport
+- [x] Save checkpoint
+
+## Phase 52 - GDPR Cookie Consent Banner
+- [x] Create shared CookieConsent component with accept/decline buttons
+- [x] Persist consent choice in localStorage so banner doesn't reappear
+- [x] Integrate CookieConsent into App.tsx (global, not per-page)
+- [x] Style banner for both mobile and desktop viewports
+- [x] Test banner appearance and localStorage persistence
 - [ ] Save checkpoint
